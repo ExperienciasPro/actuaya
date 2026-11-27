@@ -1,6 +1,7 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { StorageService } from './storage.service';
 import { Auth, GoogleAuthProvider, signInWithPopup } from '@angular/fire/auth';
+import { environment } from '../../../environments/environment';
 
 export type UserSubscriptionStatus = 'trial' | 'active' | 'expired';
 
@@ -189,8 +190,8 @@ export class UserService {
         // Fallback: If they just cleared cache, fetch from server to ensure we don't duplicate them
         try {
           // Avoid circular dependency with DataSyncService by making a raw fetch
-          const response = await fetch(`https://app.actuaya.co/api/data?key=um_users&_t=${Date.now()}`, {
-             headers: { 'X-Auth-Token': 'd8f7632145b2062f854b79032549a0b1c9441a7d653782d71', 'ngsw-bypass': 'true' },
+          const response = await fetch(`${environment.apiUrl}/data?key=um_users&_t=${Date.now()}`, {
+             headers: { 'X-Auth-Token': environment.authToken, 'ngsw-bypass': 'true' },
              cache: 'no-store'
           });
           if (response.ok) {
@@ -304,10 +305,10 @@ export class UserService {
       isActive: baseUser?.isActive ?? true,
       createdAt: baseUser?.createdAt || now.toISOString(),
       lastLogin: baseUser?.lastLogin,
-      // Subscription: new users start with 30-day trial
-      subscriptionStatus: baseUser?.subscriptionStatus ?? data.subscriptionStatus ?? 'trial',
-      trialEndsAt: baseUser?.trialEndsAt ?? data.trialEndsAt ?? this.calculateTrialEnd(now),
-      subscriptionActivatedByAdmin: baseUser?.subscriptionActivatedByAdmin ?? data.subscriptionActivatedByAdmin ?? false,
+      // Subscription: new users start with 30-day trial; explicit updates take precedence over stale baseUser
+      subscriptionStatus: data.subscriptionStatus ?? baseUser?.subscriptionStatus ?? 'trial',
+      trialEndsAt: data.trialEndsAt ?? baseUser?.trialEndsAt ?? this.calculateTrialEnd(now),
+      subscriptionActivatedByAdmin: data.subscriptionActivatedByAdmin ?? baseUser?.subscriptionActivatedByAdmin ?? false,
       updatedAt: now.toISOString(),
       posMode: data.posMode ?? baseUser?.posMode,
     };
@@ -533,10 +534,17 @@ export class UserService {
   refreshActiveProfileFromList(): void {
     const current = this.profile();
     if (!current) return;
-    const updated = this.getUserById(current.id);
+    let updated = this.getUserById(current.id);
+    if (!updated && current.email) {
+      const emailLower = current.email.toLowerCase().trim();
+      updated = this.getAllUsers().find(u => (u.email || '').toLowerCase().trim() === emailLower);
+    }
     if (updated && JSON.stringify(updated) !== JSON.stringify(current)) {
       // Evita sobreescribir un perfil real activo con un placeholder vacío de la lista
       if (updated.name !== 'Usuario ActuaYa' || current.name === 'Usuario ActuaYa') {
+        if (updated.id !== current.id) {
+          this.storage.setActiveUser(updated.id);
+        }
         this.setActiveProfile(updated);
       }
     }

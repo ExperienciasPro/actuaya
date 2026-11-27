@@ -494,6 +494,7 @@ export class DataSyncService {
         const finalList = [...deleted, ...noEmail, ...Array.from(byEmail.values())];
         this.storage.setUnscoped('um_users', finalList);
         this.userService.reloadUsersFromStorage();
+        this.userService.refreshActiveProfileFromList();
         console.log(`[DataSync] Lista de usuarios sincronizada: ${finalList.length} usuarios (de ${mergedMap.size} pre-dedup)`);
       }
     } catch (e: any) {
@@ -520,6 +521,7 @@ export class DataSyncService {
         headers: {
           'Content-Type': 'application/json',
           'X-Auth-Token': this.AUTH_TOKEN,
+          'ngsw-bypass': 'true',
         },
         body: JSON.stringify({ um_users: users }),
       });
@@ -712,8 +714,9 @@ export class DataSyncService {
       if (localUsers[i]?.id) localMap.set(localUsers[i].id, i);
     }
 
-    // Fields the frontend may not have but the server does (set via admin panel or API scripts)
+    // Fields the frontend may not have or that were updated by an admin on another device/session
     const SERVER_PROTECTED_FIELDS = ['password', 'email', 'phone', 'companyName', 'occupation'];
+    const SUBSCRIPTION_FIELDS = ['subscriptionStatus', 'trialEndsAt', 'subscriptionActivatedByAdmin', 'isActive', 'role'];
 
     for (let i = 0; i < localUsers.length; i++) {
       const localUser = localUsers[i];
@@ -721,7 +724,7 @@ export class DataSyncService {
       const serverUser = serverMap.get(localUser.id);
       if (!serverUser) continue;
 
-      // If server version is MORE RECENT, prefer ALL its protected fields
+      // If server version is MORE RECENT, prefer ALL its protected and subscription fields
       const serverTime = new Date(serverUser.updatedAt || 0).getTime();
       const localTime = new Date(localUser.updatedAt || 0).getTime();
 
@@ -730,6 +733,18 @@ export class DataSyncService {
         // Case 2: server is more recently updated → use server's value
         if (serverUser[field] && (!localUser[field] || serverTime > localTime)) {
           localUsers[i][field] = serverUser[field];
+        }
+      }
+
+      // Preserve admin-activated subscriptions or newer subscription states from server
+      // so a client with stale localStorage doesn't overwrite their own upgraded license on save
+      const serverHasActiveSub = serverUser.subscriptionActivatedByAdmin || serverUser.subscriptionStatus === 'active';
+      const localHasActiveSub = localUser.subscriptionActivatedByAdmin || localUser.subscriptionStatus === 'active';
+      if (serverTime > localTime || (serverHasActiveSub && !localHasActiveSub)) {
+        for (const field of SUBSCRIPTION_FIELDS) {
+          if (serverUser[field] !== undefined) {
+            localUsers[i][field] = serverUser[field];
+          }
         }
       }
     }

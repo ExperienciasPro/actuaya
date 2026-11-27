@@ -840,9 +840,9 @@ export class SubscribersComponent {
     const durationLabel = months ? `por ${months} mes(es)` : 'indefinidamente';
     this.showToast(`💎 Suscripción activada ${durationLabel} para ${user.name}`);
 
-    // CRITICAL: Save to server IMMEDIATELY and WAIT for completion
+    // CRITICAL: Save to server IMMEDIATELY and WAIT for completion (force=true bypasses initial sync flag)
     try {
-      await this.dataSyncService.saveToServer();
+      await this.dataSyncService.saveToServer(true);
       console.log('[Subscribers] Suscripción guardada exitosamente en servidor');
     } catch (err) {
       console.error('[Subscribers] Error guardando suscripción en servidor:', err);
@@ -871,7 +871,7 @@ export class SubscribersComponent {
 
       // CRITICAL: Save to server IMMEDIATELY and WAIT for completion
       try {
-        await this.dataSyncService.saveToServer();
+        await this.dataSyncService.saveToServer(true);
         console.log('[Subscribers] Desactivación guardada exitosamente en servidor');
       } catch (err) {
         console.error('[Subscribers] Error guardando desactivación en servidor:', err);

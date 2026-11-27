@@ -295,9 +295,10 @@ export class LoginComponent implements OnInit {
           ]);
         } catch (e) { console.warn('[Login] Sync after login failed:', e); }
         this.mockSubService.checkAndUpdateStatus();
+        const freshUser = this.userService.profile() || user;
 
         // Redirigir de inmediato al dashboard
-        if (user.subscriptionStatus === 'expired' && user.role !== 'superadmin') {
+        if (freshUser.subscriptionStatus === 'expired' && freshUser.role !== 'superadmin') {
           this.router.navigate(['/subscription-required']);
         } else if (!this.userService.isOnboarded()) {
           this.router.navigate(['/completar-perfil']);
@@ -330,8 +331,9 @@ export class LoginComponent implements OnInit {
           ]);
         } catch (e) { console.warn('[Login] Sync after Google login failed:', e); }
         this.mockSubService.checkAndUpdateStatus();
+        const freshUser = this.userService.profile() || user;
 
-        if (user.subscriptionStatus === 'expired' && user.role !== 'superadmin') {
+        if (freshUser.subscriptionStatus === 'expired' && freshUser.role !== 'superadmin') {
           this.router.navigate(['/subscription-required']);
         } else if (!this.userService.isProfileComplete()) {
           // Google users with incomplete profile → complete profile first

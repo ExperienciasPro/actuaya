@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../core/services/user.service';
+import { DataSyncService } from '../../core/services/data-sync.service';
+import { MockSubscriptionService } from '../../core/services/mock-subscription.service';
 
 @Component({
   selector: 'um-subscription-required',
@@ -47,8 +49,8 @@ import { UserService } from '../../core/services/user.service';
 
           <div class="sub-alternatives">
             <p class="alt-text">¿Ya realizaste el pago? El administrador activará tu cuenta en breve.</p>
-            <button class="btn-outline" (click)="refreshStatus()">
-              🔄 Verificar mi estado
+            <button class="btn-outline" [disabled]="isChecking()" (click)="refreshStatus()">
+              {{ isChecking() ? '⏳ Verificando en el servidor...' : '🔄 Verificar mi estado' }}
             </button>
           </div>
 
@@ -285,26 +287,49 @@ import { UserService } from '../../core/services/user.service';
     }
   `],
 })
-export class SubscriptionRequiredComponent {
+export class SubscriptionRequiredComponent implements OnInit {
   private router = inject(Router);
   private userService = inject(UserService);
+  private dataSync = inject(DataSyncService);
+  private mockSubService = inject(MockSubscriptionService);
 
   userName = this.userService.firstName() || 'Usuario';
+  isChecking = signal(false);
 
-  async refreshStatus(): Promise<void> {
-    // Re-read profile from storage (in case admin activated it)
-    const userId = this.userService.profile()?.id;
-    if (userId) {
-      const fresh = this.userService.getUserById(userId);
-      if (fresh && fresh.subscriptionStatus !== 'expired') {
-        // Admin activated it! Refresh and redirect
-        await this.userService.saveProfile(fresh);
+  async ngOnInit(): Promise<void> {
+    // Auto-check against the server on load in case the admin already renewed the subscription
+    await this.refreshStatus(true);
+  }
+
+  async refreshStatus(silent = false): Promise<void> {
+    if (this.isChecking()) return;
+    this.isChecking.set(true);
+
+    try {
+      // 1. Download latest user list from server (bypasses Service Worker cache in Chrome)
+      await this.dataSync.syncUserList();
+      this.userService.reloadUsersFromStorage();
+      this.userService.refreshActiveProfileFromList();
+
+      // 2. Validate expiration date against current time
+      this.mockSubService.checkAndUpdateStatus();
+
+      // 3. Re-read updated profile
+      const current = this.userService.profile();
+      if (current && current.subscriptionStatus !== 'expired') {
+        await this.userService.saveProfile(current);
         this.router.navigate(['/d/dashboard']);
         return;
       }
+    } catch (e) {
+      console.warn('[SubscriptionRequired] Error verificando estado en el servidor:', e);
+    } finally {
+      this.isChecking.set(false);
     }
-    // Still expired — show message
-    alert('Tu suscripción aún no ha sido activada. Contacta al administrador.');
+
+    if (!silent) {
+      alert('Tu suscripción aún no ha sido activada. Contacta al administrador.');
+    }
   }
 
   logout(): void {

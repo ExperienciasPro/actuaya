@@ -28,6 +28,9 @@ export const subscriptionGuard: CanActivateFn = () => {
     return true;
   }
 
+  // Sincronizar con la lista local de usuarios por si acaba de actualizarse desde el servidor
+  userService.refreshActiveProfileFromList();
+
   // Check and auto-update trial → expired if needed
   mockSubService.checkAndUpdateStatus();
 
