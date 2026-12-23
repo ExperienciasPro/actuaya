@@ -379,37 +379,63 @@ export class ModulePickerComponent {
       ],
     },
     {
-      id: 'operations',
-      icon: '⚙️',
-      title: 'Operaciones & Equipo',
-      subtitle: 'Gestión interna eficiente',
+      id: 'restaurantes',
+      icon: '🍽️',
+      title: 'Restaurantes y Gastronomía',
+      subtitle: 'Control de mesas, menú QR, turnos y operación gastronómica',
       modules: [
         {
-          id: 'inventory',
-          icon: '📦',
-          name: 'Control de Inventario',
-          tagline: 'Stock inteligente',
-          description: 'Control de existencias con alertas de stock mínimo y trazabilidad de movimientos.',
-          example: 'Recibes una alerta de que solo quedan 5 unidades de tu producto estrella.',
-          color: '#d35400'
+          id: 'pos_gastro',
+          icon: '🍽️',
+          name: 'POS Restaurante',
+          tagline: 'Mesas, comandas y cuentas abiertas',
+          description: 'Gestiona tu salón con plano de mesas interactivo, cuentas abiertas, propinas y cierre de caja diario.',
+          example: 'Abres la mesa 4, agregas platos y al final divides la cuenta o aplicas propina en segundos.',
+          color: '#1A318C'
         },
         {
           id: 'menu_digital',
-          icon: '🍽️',
+          icon: '📱',
           name: 'Menú Digital',
-          tagline: 'Tu carta online en segundos',
-          description: 'Crea y gestiona el menú de tu restaurante o bar. Ultra personalizable, ligero y fácil de actualizar. Tus clientes lo ven instantáneamente.',
+          tagline: 'Tu carta online con QR',
+          description: 'Crea y gestiona el menú de tu restaurante, café o bar. Actualiza precios y disponibilidad en tiempo real.',
           example: 'Actualizas el plato del día y tus clientes lo ven al instante escaneando el QR de la mesa.',
-          color: '#e67e22'
+          color: '#F4790F'
         },
         {
           id: 'shifts',
           icon: '🕐',
           name: 'Gestión de Turnos',
           tagline: 'Horarios sin conflictos',
-          description: 'Organiza los horarios de tu equipo por semanas o meses. Evita cruces y simplifica la comunicación.',
-          example: 'Asignas el turno de la mañana a Juan y el de la tarde a María de lunes a viernes.',
-          color: '#2980b9'
+          description: 'Organiza los horarios de tu equipo de cocina y servicio por semanas o meses sin cruces.',
+          example: 'Asignas el turno de almuerzo y noche para meseros y cocina en una sola vista.',
+          color: '#2E4FC4'
+        }
+      ],
+    },
+    {
+      id: 'retail',
+      icon: '🛒',
+      title: 'Comercio y Retail',
+      subtitle: 'Punto de venta rápido, inventario y control de caja',
+      modules: [
+        {
+          id: 'pos_retail',
+          icon: '🛒',
+          name: 'POS Retail',
+          tagline: 'Caja ágil para tiendas y comercios',
+          description: 'Punto de venta rápido para tiendas, minimarkets y puntos físicos con control de medios de pago y tickets.',
+          example: 'Registras una venta en mostrador y el stock y los reportes diarios se actualizan al instante.',
+          color: '#F4790F'
+        },
+        {
+          id: 'inventory',
+          icon: '📦',
+          name: 'Control de Inventario',
+          tagline: 'Stock inteligente',
+          description: 'Control de existencias con alertas de stock mínimo, entradas, salidas y valorización de inventario.',
+          example: 'Recibes una alerta automática cuando quedan pocas unidades de tu producto de mayor rotación.',
+          color: '#1A318C'
         }
       ],
     },

@@ -192,6 +192,140 @@ export const SECTORS_DATA: SectorConfig[] = [
     },
   },
   {
+    slug: 'restaurantes-y-gastronomia',
+    name: 'Restaurantes y Gastronomía',
+    shortName: 'Restaurantes',
+    icon: 'restaurant',
+    status: 'disponible',
+    statusLabel: 'Disponible ahora',
+    focus: 'Restaurantes, cafés, bares y negocios gastronómicos que necesitan agilizar mesas, menú y operación diaria.',
+    headline: 'POS Restaurante, menú digital con QR, turnos de personal y reportes operativos en un solo lugar.',
+    operationalProblem:
+      'Operar un restaurante entre comandas sueltas, cartas desactualizadas, turnos desordenados y cierres manuales genera demoras en salón y fugas de margen.',
+    features: [
+      'POS Restaurante con plano de mesas interactivo, cuentas abiertas, pedidos y control de propinas.',
+      'Menú Digital público con código QR para actualizar platos, precios y disponibilidad al instante.',
+      'Gestión de turnos y horarios del equipo de cocina y salón sin cruces ni confusiones.',
+      'Control de inventario de insumos con alertas de stock mínimo y trazabilidad de salidas.',
+      'Reportes diarios de ventas, ticket promedio y productos más vendidos conectados a caja.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Cruza ventas diarias del POS con egresos, compras de insumos y flujo de caja real.',
+      },
+      {
+        moduleName: 'Productividad y Equipos',
+        benefit: 'Estandariza metas diarias, tareas de apertura/cierre y seguimiento del equipo.',
+      },
+    ],
+    ctaPrimary: 'Ver solución para Restaurantes',
+    ctaSecondary: 'Solicitar demo',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, tengo un restaurante/negocio gastronómico y quiero ver una demo del módulo de Restaurantes.',
+    heroPreview: {
+      boardTitle: 'Operación en salón · Restaurantes',
+      boardSubtitle: 'POS Restaurante + Menú Digital QR en vivo',
+      metrics: [
+        { label: 'Mesas activas', value: '16', trend: '4 por cerrar', tone: 'green' },
+        { label: 'Ticket promedio', value: '$68k', trend: '+12% hoy', tone: 'purple' },
+        { label: 'Menú QR activo', value: '64', trend: 'Platos al día', tone: 'amber' },
+      ],
+      items: [
+        {
+          code: 'MESA-08',
+          title: 'Cuenta abierta · 4 comensales · Salón Principal',
+          meta: 'Comanda enviada a cocina · Propina sugerida activa',
+          badge: 'En servicio',
+          badgeTone: 'purple',
+        },
+        {
+          code: 'QR-MENU',
+          title: 'Carta Digital actualizada · Especial del mediodía',
+          meta: 'Publicado en actuaya.co/menu · Visible al instante en mesas',
+          badge: 'Publicado',
+          badgeTone: 'green',
+        },
+        {
+          code: 'TUR-02',
+          title: 'Turno tarde-noche · Cocina y meseros confirmados',
+          meta: '6 personas en turno · Reporte de cierre conectado',
+          badge: 'Al día',
+          badgeTone: 'amber',
+        },
+      ],
+      footerNote: 'POS Restaurante, Menú QR y Turnos sincronizados en tiempo real',
+      syncedModule: 'Sincronizado con Finanzas + Reportes',
+    },
+  },
+  {
+    slug: 'comercio-y-retail',
+    name: 'Comercio y Retail',
+    shortName: 'Comercio y Retail',
+    icon: 'storefront',
+    status: 'disponible',
+    statusLabel: 'Disponible ahora',
+    focus: 'Tiendas físicas, minimarkets, distribuidoras y comercios con punto de venta e inventario activo.',
+    headline: 'POS Retail ágil, control de inventario en tiempo real y reportes de rotación conectados a tu caja.',
+    operationalProblem:
+      'Vender en mostrador sin descontar inventario automáticamente ni medir rotación real genera quiebres de stock, descuadres de caja y compras a ciegas.',
+    features: [
+      'POS Retail rápido para caja registradora, ventas de mostrador y múltiples medios de pago.',
+      'Control de inventario en tiempo real con entradas, salidas y alertas automáticas de stock mínimo.',
+      'Valorización de inventario y ranking de productos más vendidos por periodo.',
+      'Catálogo de productos y cotizaciones profesionales listas para enviar por WhatsApp.',
+      'Reportes operativos diarios, semanales y mensuales de ventas, transacciones y ticket promedio.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Conoce utilidad real, flujo de caja diario y margen por línea de producto sin doble digitación.',
+      },
+      {
+        moduleName: 'Marketing y Seguimiento',
+        benefit: 'Activa campañas de reactivación y seguimiento a clientes frecuentes o cotizaciones pendientes.',
+      },
+    ],
+    ctaPrimary: 'Ver solución para Retail',
+    ctaSecondary: 'Solicitar demo',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, tengo una empresa de comercio/retail y quiero ver una demo de POS Retail e Inventario.',
+    heroPreview: {
+      boardTitle: 'Punto de venta e inventario · Retail',
+      boardSubtitle: 'POS Retail + Control de Stock en vivo',
+      metrics: [
+        { label: 'Ventas hoy', value: '48', trend: 'Caja cuadrada', tone: 'green' },
+        { label: 'Referencias', value: '412', trend: 'Stock en línea', tone: 'purple' },
+        { label: 'Alertas mínimo', value: '5', trend: 'Reponer pronto', tone: 'amber' },
+      ],
+      items: [
+        {
+          code: 'POS-904',
+          title: 'Venta mostrador · 6 artículos · Transferencia',
+          meta: 'Inventario descontado automáticamente · Recibo generado',
+          badge: 'Cerrada',
+          badgeTone: 'green',
+        },
+        {
+          code: 'INV-019',
+          title: 'Alerta stock mínimo · Ref. SKU-408 (4 uds)',
+          meta: 'Top 10 producto en rotación · Sugerencia de reposición',
+          badge: 'Stock bajo',
+          badgeTone: 'amber',
+        },
+        {
+          code: 'REP-DIA',
+          title: 'Reporte operativo del día · Ticket promedio +9%',
+          meta: 'Consolidado por categoría y medio de pago',
+          badge: 'Actualizado',
+          badgeTone: 'purple',
+        },
+      ],
+      footerNote: 'Cada venta en POS descuenta inventario y actualiza tus reportes al instante',
+      syncedModule: 'Sincronizado con Finanzas + Catálogo',
+    },
+  },
+  {
     slug: 'inmobiliarias-y-propiedades',
     name: 'Inmobiliarias y Administración de Propiedades',
     shortName: 'Inmobiliarias',
@@ -379,65 +513,6 @@ export const SECTORS_DATA: SectorConfig[] = [
       ],
       footerNote: 'Presupuesto, avance en obra y actas de entrega en un solo flujo',
       syncedModule: 'Sincronizado con Project Manager + Finanzas',
-    },
-  },
-  {
-    slug: 'restaurantes-y-gastronomia',
-    name: 'Restaurantes y Gastronomía',
-    shortName: 'Restaurantes',
-    icon: 'restaurant',
-    status: 'proximamente',
-    statusLabel: 'Próximamente',
-    focus: 'Restaurantes, cocinas ocultas, cafés y negocios gastronómicos que buscan proteger su margen.',
-    headline: 'Controla el costo real de cada plato, tus insumos y mermas antes de que afecten la caja.',
-    operationalProblem:
-      'Vender mucho no garantiza rentabilidad cuando suben los insumos, no se costean recetas actualizadas y las mermas diarias pasan desapercibidas.',
-    features: [
-      'Control de recetas estándar y costo real por plato actualizado con el precio de compra.',
-      'Gestión de insumos críticos, inventarios por cocina y alertas de reposición.',
-      'Registro diario de mermas y desperdicios para identificar fugas de margen.',
-      'Control de compras, órdenes a proveedores y variación histórica de precios.',
-    ],
-    suiteConnections: [
-      {
-        moduleName: 'Finanzas y Contabilidad Operativa',
-        benefit: 'Cruza ventas diarias con el costo real de materia prima y compras a proveedores.',
-      },
-      {
-        moduleName: 'Productividad y Equipos',
-        benefit: 'Estandariza checklists de apertura, cierre e inventario por turno en cocina y salón.',
-      },
-    ],
-    ctaPrimary: 'Notificarme cuando abra acceso',
-    ctaSecondary: 'Contarnos tu operación',
-    whatsappMessage:
-      'Hola equipo de ActuaYa, tengo un negocio de restaurantes/gastronomía y quiero conocer cuándo estará disponible el módulo.',
-    heroPreview: {
-      boardTitle: 'Costos e insumos · Gastronomía',
-      boardSubtitle: 'Vista preliminar · En hoja de ruta',
-      metrics: [
-        { label: 'Food cost real', value: '29.4%', trend: 'Meta <= 32%', tone: 'green' },
-        { label: 'Insumos bajo mín.', value: '4', trend: 'Orden sugerida', tone: 'amber' },
-        { label: 'Recetas costeadas', value: '64', trend: 'Margen al día', tone: 'purple' },
-      ],
-      items: [
-        {
-          code: 'REC-018',
-          title: 'Lomo en reducción · Alerta alza proveedor +9%',
-          meta: 'Costo actual $14.800 · Margen bruto 66%',
-          badge: 'Revisar costo',
-          badgeTone: 'amber',
-        },
-        {
-          code: 'INV-104',
-          title: 'Cierre de inventario y merma · Cocina Principal',
-          meta: 'Merma del día 1.2% · Orden de compra lista',
-          badge: 'Controlado',
-          badgeTone: 'green',
-        },
-      ],
-      footerNote: 'Recetas, compras y mermas conectadas con tu rentabilidad diaria',
-      syncedModule: 'Sincronizado con Finanzas + Equipos',
     },
   },
 ];

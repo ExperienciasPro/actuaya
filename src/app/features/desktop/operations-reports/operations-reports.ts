@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { POSService } from '../../../core/services/pos.service';
 import { ProductCatalogService } from '../../../core/services/product-catalog.service';
 import { InventoryService } from '../../../core/services/inventory.service';
@@ -13,7 +13,7 @@ import { InventoryService } from '../../../core/services/inventory.service';
   template: `
     <div class="reports-page animate-fadeInUp">
       <div class="page-header">
-        <h1>📊 Reportes de Operaciones</h1>
+        <h1>📊 {{ pageHeading() }}</h1>
         <div class="period-pills">
           <button
             [class.active]="period() === 'today'"
@@ -198,9 +198,24 @@ import { InventoryService } from '../../../core/services/inventory.service';
   `
 })
 export class OperationsReportsComponent {
+  private route = inject(ActivatedRoute);
   pos = inject(POSService);
   productService = inject(ProductCatalogService);
   inventoryService = inject(InventoryService);
+
+  sector = signal<string | null>(this.route.snapshot.queryParamMap.get('sector'));
+  pageHeading = computed(() => {
+    const s = this.sector();
+    if (s === 'restaurante') return 'Reportes Restaurante';
+    if (s === 'retail') return 'Reportes Retail';
+    return 'Reportes de Operaciones';
+  });
+
+  constructor() {
+    this.route.queryParamMap.subscribe((params) => {
+      this.sector.set(params.get('sector'));
+    });
+  }
 
   period = signal<'today' | 'week' | 'month'>('today');
 

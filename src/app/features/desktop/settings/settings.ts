@@ -283,13 +283,18 @@ export class SettingsComponent {
       ],
     },
     {
-      id: 'operations', icon: '⚙️', title: 'Operaciones & Equipo',
+      id: 'restaurantes', icon: '🍽️', title: 'Restaurantes y Gastronomía',
       modules: [
-        { id: 'inventory', icon: '📦', name: 'Control de Inventario', desc: 'Existencias con alertas de stock mínimo' },
-        { id: 'menu_digital', icon: '🍽️', name: 'Menú Digital', desc: 'Carta digital para bares, restaurantes y cafés' },
-        { id: 'shifts', icon: '🕐', name: 'Gestión de Turnos', desc: 'Horarios del equipo por semanas o meses' },
-        { id: 'pos_retail', icon: '🛒', name: 'POS Retail', desc: 'Caja registradora para tiendas, minimarkets y ventas rápidas' },
-        { id: 'pos_gastro', icon: '🍽️', name: 'POS Restaurante', desc: 'Plano de mesas, cuentas abiertas y propinas para bares y restaurantes' },
+        { id: 'pos_gastro', icon: '🍽️', name: 'POS Restaurante', desc: 'Plano de mesas, cuentas abiertas, pedidos y propinas para bares y restaurantes' },
+        { id: 'menu_digital', icon: '📱', name: 'Menú Digital', desc: 'Carta digital con código QR actualizable al instante' },
+        { id: 'shifts', icon: '🕐', name: 'Gestión de Turnos', desc: 'Horarios del equipo de cocina y salón por semanas o meses' },
+      ],
+    },
+    {
+      id: 'retail', icon: '🛒', title: 'Comercio y Retail',
+      modules: [
+        { id: 'pos_retail', icon: '🛒', name: 'POS Retail', desc: 'Caja registradora rápida para tiendas, minimarkets y puntos de venta' },
+        { id: 'inventory', icon: '📦', name: 'Control de Inventario', desc: 'Existencias, entradas, salidas y alertas automáticas de stock mínimo' },
       ],
     },
     {

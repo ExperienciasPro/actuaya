@@ -724,6 +724,8 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
               <h4>Plataforma</h4>
               <ul>
                 <li><a routerLink="/sectores/climatizacion-y-mantenimiento">Mantenimiento y Climatización</a></li>
+                <li><a routerLink="/sectores/restaurantes-y-gastronomia">Restaurantes y Gastronomía</a></li>
+                <li><a routerLink="/sectores/comercio-y-retail">Comercio y Retail</a></li>
                 <li><a routerLink="/login">Iniciar sesión</a></li>
                 <li><a routerLink="/welcome">Crear cuenta</a></li>
               </ul>

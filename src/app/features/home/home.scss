@@ -892,7 +892,7 @@ $max-width: 1220px;
 // ═══════════════════════════════════════════
 .sector-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-bottom: 28px;
 

@@ -19,6 +19,7 @@ interface NavItem {
   icon: string;
   iconKey?: string;
   route: string;
+  queryParams?: Record<string, string>;
   moduleId?: string | string[];
 }
 
@@ -88,7 +89,9 @@ interface NavItem {
                   [class.drag-over-item]="dragOverItemIdx()?.si === si && dragOverItemIdx()?.ii === ii && dragType() === 'item'"
                   [class.dragging-item]="draggingItemIdx()?.si === si && draggingItemIdx()?.ii === ii"
                   [routerLink]="item.route"
+                  [queryParams]="item.queryParams ?? null"
                   routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: !!item.queryParams }"
                   [attr.title]="!isExpanded() && !isMobile() ? item.label : null"
                   draggable="true"
                   (dragstart)="onItemDragStart($event, si, ii)"
@@ -117,7 +120,9 @@ interface NavItem {
                 <a
                   class="nav-item admin-item"
                   [routerLink]="item.route"
+                  [queryParams]="item.queryParams ?? null"
                   routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: !!item.queryParams }"
                   (click)="onNavClick()"
                 >
                   <span class="nav-icon">{{ item.iconKey ? themeService.getIcon(item.iconKey) : item.icon }}</span>
@@ -551,14 +556,20 @@ export class DesktopLayoutComponent implements OnInit {
         ],
       },
       {
-        title: 'Operaciones',
+        title: 'Restaurantes y Gastronomía',
         items: [
-          { label: 'Inventario', icon: '📦', iconKey: 'inventory', route: '/d/inventory', moduleId: 'inventory' },
+          { label: 'POS Restaurante', icon: '🍽️', iconKey: 'menu', route: '/d/pos-gastro', moduleId: 'pos_gastro' },
           { label: 'Menú Digital', icon: '🍽️', iconKey: 'menu', route: '/d/menu', moduleId: 'menu_digital' },
           { label: 'Turnos', icon: '🕐', iconKey: 'shifts', route: '/d/shifts', moduleId: 'shifts' },
+          { label: 'Reportes Restaurante', icon: '📊', iconKey: 'analytics', route: '/d/operations-reports', queryParams: { sector: 'restaurante' }, moduleId: ['pos_gastro', 'menu_digital'] },
+        ],
+      },
+      {
+        title: 'Comercio y Retail',
+        items: [
           { label: 'POS Retail', icon: '🛒', iconKey: 'inventory', route: '/d/pos-retail', moduleId: 'pos_retail' },
-          { label: 'POS Restaurante', icon: '🍽️', iconKey: 'menu', route: '/d/pos-gastro', moduleId: 'pos_gastro' },
-          { label: 'Reportes Operaciones', icon: '📊', iconKey: 'analytics', route: '/d/operations-reports', moduleId: ['inventory', 'pos_retail', 'pos_gastro'] },
+          { label: 'Inventario', icon: '📦', iconKey: 'inventory', route: '/d/inventory', moduleId: 'inventory' },
+          { label: 'Reportes Retail', icon: '📊', iconKey: 'analytics', route: '/d/operations-reports', queryParams: { sector: 'retail' }, moduleId: ['pos_retail', 'inventory'] },
         ],
       },
     ];
