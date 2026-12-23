@@ -2,36 +2,50 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>ActuaYa — Software operativo a la medida de tu sector empresarial</title>
+    <title>ActuaYa — Sistema operativo B2B adaptado a la operación de tu sector</title>
     <meta
       name="description"
-      content="ActuaYa diseña módulos operativos exclusivos para nichos de mercado y sectores empresariales —mantenimiento técnico, inmobiliarias, talleres automotrices, instalaciones, gastronomía y más—, conectados con finanzas, marketing y proyectos."
+      content="Planifica en el escritorio, ejecuta en el móvil. Configuramos el flujo especializado de tu sector empresarial conectado con gestión administrativa e implementación acompañada."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1A318C" />
+    <meta name="theme-color" content="#0E1D56" />
     <meta name="color-scheme" content="light" />
+    <meta name="robots" content="index, follow" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="canonical" href="https://actuaya.co/" />
 
-    <!-- Open Graph / WhatsApp Preview -->
+    <!-- Open Graph / WhatsApp / LinkedIn Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content="ActuaYa" />
     <meta property="og:url" content="https://actuaya.co/" />
-    <meta property="og:title" content="ActuaYa — Software operativo a la medida de tu sector empresarial" />
+    <meta
+      property="og:title"
+      content="ActuaYa — El sistema operativo adaptado a la forma en que trabaja tu sector"
+    />
     <meta
       property="og:description"
-      content="Deja atrás el software genérico, los Excels sueltos y el desorden de archivos. En ActuaYa creamos módulos operativos exclusivos para cada sector empresarial."
+      content="Planifica en el escritorio, ejecuta en el móvil. Deja atrás la operación fragmentada entre Excel y chats con un módulo configurado para tu industria."
     />
-    <meta property="og:image" content="https://actuaya.co/assets/icons/apple-touch-icon-v4.png" />
+    <meta property="og:image" content="https://actuaya.co/assets/images/og-actuaya-b2b.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="ActuaYa — Planifica en el escritorio, ejecuta en el móvil"
+    />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ActuaYa — Software operativo a la medida de tu sector empresarial" />
+    <meta
+      name="twitter:title"
+      content="ActuaYa — El sistema operativo adaptado a la forma en que trabaja tu sector"
+    />
     <meta
       name="twitter:description"
-      content="Módulos operativos diseñados exclusivamente para cada nicho y sector empresarial, conectados con finanzas, marketing y proyectos en una sola plataforma."
+      content="Planifica en el escritorio, ejecuta en el móvil. Módulo especializado de tu sector + gestión administrativa + implementación acompañada."
     />
+    <meta name="twitter:image" content="https://actuaya.co/assets/images/og-actuaya-b2b.png" />
 
     <base href="/" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -62,8 +76,8 @@
       />
     </noscript>
 
-    <!-- Datos estructurados SEO -->
-    <script type="application/ld+json">
+    <!-- Datos estructurados SEO B2B -->
+    <script type="application/ld+json" id="actuaya-jsonld">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -71,102 +85,20 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, iOS, Android",
         "url": "https://actuaya.co/",
-        "description": "Software operativo modular diseñado para nichos de mercado y sectores empresariales: mantenimiento de equipos y servicio técnico, restaurantes y gastronomía, comercio y retail, inmobiliarias, talleres automotrices e instalaciones.",
+        "description": "Plataforma operativa B2B configurada por sector empresarial: planifica en el escritorio, ejecuta en el móvil con gestión empresarial integrada e implementación acompañada.",
         "areaServed": "CO"
       }
     </script>
+    <script>
+      (function () {
+        var p = window.location && window.location.pathname ? window.location.pathname : '/';
+        if (p !== '/' && p.indexOf('/sectores/') !== 0 && p.indexOf('/resumen-ejecutivo') !== 0) {
+          document.documentElement.classList.add('is-internal-route');
+        }
+      })();
+    </script>
   </head>
   <body>
-    <um-root>
-      <!-- Shell inicial semántico y ligero (reemplazado instantáneamente al montar Angular) -->
-      <style>
-        .boot-shell {
-          min-height: 100vh;
-          background: linear-gradient(180deg, #F4F6FB 0%, #FFFFFF 100%);
-          color: #0E1730;
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          display: flex;
-          flex-direction: column;
-        }
-        .boot-nav {
-          height: 72px;
-          border-bottom: 1px solid #e2e8f0;
-          display: flex;
-          align-items: center;
-          padding: 0 24px;
-          max-width: 1200px;
-          width: 100%;
-          margin: 0 auto;
-          box-sizing: border-box;
-        }
-        .boot-nav img {
-          height: 34px;
-          width: auto;
-        }
-        .boot-hero {
-          max-width: 1200px;
-          width: 100%;
-          margin: 0 auto;
-          padding: 64px 24px;
-          box-sizing: border-box;
-        }
-        .boot-badge {
-          display: inline-block;
-          background: rgba(244, 121, 15, 0.12);
-          color: #D66000;
-          font-size: 13px;
-          font-weight: 700;
-          padding: 6px 14px;
-          border-radius: 999px;
-          margin-bottom: 18px;
-        }
-        .boot-hero h1 {
-          font-size: clamp(28px, 4vw, 46px);
-          line-height: 1.12;
-          margin: 0 0 16px;
-          max-width: 680px;
-          font-weight: 800;
-        }
-        .boot-hero p {
-          font-size: 16px;
-          line-height: 1.65;
-          color: #475569;
-          max-width: 600px;
-          margin: 0 0 24px;
-        }
-        .boot-bar {
-          width: 160px;
-          height: 4px;
-          border-radius: 999px;
-          background: #e2e8f0;
-          overflow: hidden;
-        }
-        .boot-bar::after {
-          content: '';
-          display: block;
-          width: 50%;
-          height: 100%;
-          background: linear-gradient(90deg, #1A318C, #F4790F);
-          animation: bootSlide 1.1s ease-in-out infinite;
-        }
-        @keyframes bootSlide {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(220%); }
-        }
-      </style>
-      <div class="boot-shell">
-        <div class="boot-nav">
-          <img src="/assets/icons/logo-full.png" alt="ActuaYa — Software operativo por sector" />
-        </div>
-        <main class="boot-hero">
-          <span class="boot-badge">Módulos diseñados para cada sector empresarial</span>
-          <h1>Tecnología a la medida de la operación de tu sector empresarial.</h1>
-          <p>
-            Deja atrás el software genérico, los Excels sueltos y el desorden de archivos. En ActuaYa creamos módulos operativos exclusivos para cada sector empresarial.
-          </p>
-          <div class="boot-bar" aria-hidden="true"></div>
-        </main>
-      </div>
-    </um-root>
+    <um-root><!--ACTUAYA_SSG_OUTLET--></um-root>
   </body>
 </html>

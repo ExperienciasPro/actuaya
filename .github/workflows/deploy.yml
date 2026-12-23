@@ -37,8 +37,8 @@ jobs:
       - name: 📦 Instalar dependencias Angular
         run: npm install --legacy-peer-deps
 
-      - name: 🚀 Build producción
-        run: npx ng build --configuration production
+      - name: 🚀 Build producción + SSG Prerender
+        run: npm run build
 
       - name: 📂 Copiar build al directorio web
         run: |

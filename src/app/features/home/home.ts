@@ -2,64 +2,78 @@ import {
   Component,
   signal,
   computed,
+  OnInit,
   AfterViewInit,
   OnDestroy,
   ElementRef,
+  HostListener,
   inject,
-  NgZone,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LOGO_FULL, LOGO_WHITE } from '../../core/constants/logo.constants';
+import { SeoService } from '../../core/services/seo.service';
 import {
-  SECTORS_DATA,
-  CUSTOM_SECTOR_CARD,
-  COMPLEMENTARY_MODULES,
-  INTEGRATION_FLOWS,
+  ARCHITECTURE_HEADER,
+  ARCHITECTURE_LAYERS,
   BEFORE_AFTER_DATA,
-  PLANS_DATA,
-  FAQ_DATA,
+  BEFORE_AFTER_HEADER,
+  CLOSING_CONTENT,
+  COMPLEMENTARY_MODULES,
   CONTACT_CONFIG,
+  CUSTOM_SECTOR_CARD,
+  DESKTOP_MOBILE_TOUR_HEADER,
+  FAQ_DATA,
+  FAQ_HEADER,
+  FIT_FILTER_DATA,
+  FIT_FILTER_HEADER,
+  HEADER_NAV,
+  HERO_CONTENT,
+  HOME_SEO,
+  IMPACT_HEADER,
+  IMPACT_SCENARIOS,
+  IMPLEMENTATION_HEADER,
+  IMPLEMENTATION_STEPS,
+  SECTORS_DATA,
   SectorConfig,
-  PlanConfig,
   buildWhatsAppUrl,
-} from './data/sectors.data';
+} from './data/landing-content.data';
+import { DesktopMobileTourComponent } from './components/desktop-mobile-tour/desktop-mobile-tour';
+import { B2bLeadFormComponent } from './components/b2b-lead-form/b2b-lead-form';
 import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/demo-modal';
 
-/**
- * ═══════════════════════════════════════════════════════════════
- * HomeComponent — Frontend Público ActuaYa (SaaS Vertical Modular)
- * ═══════════════════════════════════════════════════════════════
- *
- * Identidad alineada al logotipo oficial ActuaYa:
- *   • Azul Cobalto Real (#1A318C) — "actúa"
- *   • Naranja Acción (#F4790F)    — "ya."
- *   • Porcelana Arquitectónica (#F4F6FB)
- *
- * Técnicas visuales:
- *   • Glassmorphism (navbar flotante, badges de telemetría, paneles)
- *   • Soft Neumorphism (tabs táctiles, pozos métricos, tarjetas)
- *   • Scroll Parallax ligero (--scroll-y vía rAF)
- *   • Text Reveal editorial con máscara de línea
- *   • Expand fluido (CSS grid-template-rows 0fr -> 1fr)
- *   • 3 ilustraciones 3D a medida en paleta oficial
- */
+interface PresentationSlide {
+  id: string;
+  label: string;
+}
+
 @Component({
   selector: 'um-home',
   standalone: true,
-  imports: [RouterLink, CommonModule, DemoModalComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    DesktopMobileTourComponent,
+    B2bLeadFormComponent,
+    DemoModalComponent,
+  ],
   template: `
-    <div class="landing" id="inicio" [class.is-scrolled]="isScrolled()">
-      <!-- Capas ambientales con Parallax sutil -->
-      <div class="parallax-backdrop" aria-hidden="true">
+    <div
+      class="landing"
+      id="inicio"
+      [class.is-scrolled]="isScrolled()"
+      [class.is-presentation]="presentationMode()"
+    >
+      <!-- Fondo arquitectónico sobrio -->
+      <div class="ambient-canvas" aria-hidden="true">
         <div class="blueprint-grid"></div>
-        <div class="ambient-orb orb-navy"></div>
-        <div class="ambient-orb orb-orange"></div>
+        <div class="ambient-glow glow-navy"></div>
+        <div class="ambient-glow glow-orange"></div>
       </div>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 1: NAVBAR (GLASSMORPHISM) -->
-      <!-- ══════════════════════════════════════ -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- HEADER / NAVEGACIÓN CONSULTIVA B2B -->
+      <!-- ══════════════════════════════════════════════════ -->
       <nav class="nav" [class.scrolled]="isScrolled()" aria-label="Navegación principal">
         <div class="nav-inner">
           <a class="nav-logo" routerLink="/" (click)="closeMobileMenu()">
@@ -67,16 +81,19 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
           </a>
 
           <div class="nav-links">
-            <a href="#sectores" (click)="scrollTo($event, 'sectores')">Sectores</a>
-            <a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">Cómo funciona</a>
-            <a href="#modulos-complementarios" (click)="scrollTo($event, 'modulos-complementarios')">Módulos complementarios</a>
-            <a href="#planes" (click)="scrollTo($event, 'planes')">Planes</a>
+            @for (link of headerNav.links; track link.fragment) {
+              <a [href]="'#' + link.fragment" (click)="scrollTo($event, link.fragment)">
+                {{ link.label }}
+              </a>
+            }
           </div>
 
           <div class="nav-actions">
-            <a class="btn-nav-login" routerLink="/login">Iniciar sesión</a>
-            <button type="button" class="btn-nav-cta" (click)="openDemoModal('demo')">
-              Solicitar demo
+            <a class="btn-nav-client" [routerLink]="headerNav.clientAccessRoute">
+              {{ headerNav.clientAccessLabel }}
+            </a>
+            <button type="button" class="btn-nav-cta" (click)="scrollToClosing()">
+              {{ headerNav.primaryCtaLabel }}
             </button>
             <button
               type="button"
@@ -92,14 +109,27 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
 
         <div class="mobile-drawer-wrap" [class.is-open]="mobileMenuOpen()">
           <div class="mobile-drawer">
-            <a href="#sectores" (click)="scrollTo($event, 'sectores')">Sectores</a>
-            <a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">Cómo funciona</a>
-            <a href="#modulos-complementarios" (click)="scrollTo($event, 'modulos-complementarios')">Módulos complementarios</a>
-            <a href="#planes" (click)="scrollTo($event, 'planes')">Planes</a>
-            <a href="#faq" (click)="scrollTo($event, 'faq')">Preguntas frecuentes</a>
+            @for (link of headerNav.links; track link.fragment) {
+              <a [href]="'#' + link.fragment" (click)="scrollTo($event, link.fragment)">
+                {{ link.label }}
+              </a>
+            }
+            <a routerLink="/resumen-ejecutivo" (click)="closeMobileMenu()">
+              Resumen ejecutivo (1 página)
+            </a>
             <div class="mobile-drawer-actions">
-              <a class="btn-outline-full" routerLink="/login" (click)="closeMobileMenu()">Iniciar sesión</a>
-              <button type="button" class="btn-primary-full" (click)="closeMobileMenu(); openDemoModal('demo')">
+              <a
+                class="btn-outline-sm"
+                [routerLink]="headerNav.clientAccessRoute"
+                (click)="closeMobileMenu()"
+              >
+                {{ headerNav.clientAccessLabel }}
+              </a>
+              <button
+                type="button"
+                class="btn-primary-sm"
+                (click)="closeMobileMenu(); scrollToClosing()"
+              >
                 Solicitar demo
               </button>
             </div>
@@ -107,472 +137,475 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
         </div>
       </nav>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 2: HERO (PROPUESTA VERTICAL) -->
-      <!-- ══════════════════════════════════════ -->
-      <header class="hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <span class="hero-badge reveal revealed">
-              <span class="badge-dot"></span>
-              Módulos diseñados para cada sector empresarial
-            </span>
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 1: HERO CONSULTIVO + SELECTOR DE NICHOS -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <header class="hero-section" id="bloque-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow-pill">
+                <span class="dot"></span>
+                {{ hero.badge }}
+              </span>
 
-            <h1 class="hero-title">
-              <span class="line-mask"><span class="line-in d1">Tecnología a la medida</span></span>
-              <span class="line-mask"><span class="line-in d2">de la operación de tu</span></span>
-              <span class="line-mask"><span class="line-in d3 brand-highlight">sector empresarial.</span></span>
-            </h1>
+              <h1 class="hero-title">{{ hero.title }}</h1>
+              <p class="hero-subtitle">{{ hero.subtitle }}</p>
 
-            <p class="hero-subtitle reveal revealed delay-1">
-              Deja atrás el software genérico, los Excels sueltos y el desorden de archivos. En ActuaYa creamos módulos operativos exclusivos para cada sector empresarial.
-            </p>
+              <div class="hero-ctas">
+                <button type="button" class="btn-cta-orange" (click)="scrollToClosing()">
+                  <span>{{ hero.ctaPrimary }}</span>
+                  <span class="material-symbols-rounded">arrow_forward</span>
+                </button>
+                <a
+                  href="#sectores"
+                  class="btn-cta-secondary"
+                  (click)="scrollTo($event, 'sectores')"
+                >
+                  <span>{{ hero.ctaSecondary }}</span>
+                  <span class="material-symbols-rounded">arrow_downward</span>
+                </a>
+              </div>
 
-            <div class="hero-actions reveal revealed delay-2">
-              <a class="btn-action-lg" href="#sectores" (click)="scrollTo($event, 'sectores')">
-                Explorar soluciones por sector
-                <span class="material-symbols-rounded">arrow_downward</span>
-              </a>
+              @if (!presentationMode()) {
+                <div class="hero-sales-tools">
+                  <a
+                    class="exec-brief-link"
+                    [routerLink]="['/resumen-ejecutivo', activeSector().slug]"
+                  >
+                    <span class="material-symbols-rounded">description</span>
+                    <span>{{ hero.executiveSummaryLinkLabel }}</span>
+                  </a>
+                </div>
+              }
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-art-card">
+                <img
+                  src="/assets/images/actuaya-hero-platform.jpg"
+                  alt="ActuaYa: planeación en escritorio conectada con ejecución móvil por sector empresarial"
+                  class="hero-art-img"
+                />
+                <div class="hero-art-bar">
+                  <span class="bar-item">
+                    <span class="material-symbols-rounded">desktop_windows</span>
+                    Planeación en escritorio
+                  </span>
+                  <span class="bar-sep material-symbols-rounded">sync_alt</span>
+                  <span class="bar-item">
+                    <span class="material-symbols-rounded">smartphone</span>
+                    Ejecución en móvil
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Visual derecho: Ilustración editorial 3D multi-sector -->
-          <div class="hero-visual reveal-right revealed delay-1">
-            <div class="hero-illustration-stage parallax-card">
-              <img
-                src="/assets/images/actuaya-hero-platform.jpg"
-                alt="Ecosistema modular ActuaYa: plataforma central conectada a módulos para mantenimiento, retail, restaurantes, inmobiliarias y talleres automotrices"
-                class="hero-illustration-img"
-              />
+          <!-- Selector Rápido e Interactivo de Nichos -->
+          <div class="niche-selector-block" id="sectores">
+            <div class="selector-head">
+              <span class="selector-kicker">{{ hero.selectorEyebrow }}</span>
+              <button
+                type="button"
+                class="copy-sector-btn"
+                (click)="copyActiveSectorLink()"
+                title="Copiar enlace directo a este sector para compartir por WhatsApp o correo"
+              >
+                <span class="material-symbols-rounded">
+                  {{ copiedSectorLink() ? 'check' : 'content_copy' }}
+                </span>
+                <span>
+                  {{
+                    copiedSectorLink()
+                      ? 'Enlace del sector copiado'
+                      : 'Copiar enlace de ' + activeSector().shortName
+                  }}
+                </span>
+              </button>
+            </div>
+
+            <div class="niche-tabs" role="tablist" aria-label="Sectores empresariales">
+              @for (sec of sectors; track sec.slug) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="niche-tab"
+                  [class.active]="activeSectorSlug() === sec.slug"
+                  [attr.aria-selected]="activeSectorSlug() === sec.slug"
+                  (click)="selectSector(sec.slug)"
+                >
+                  <span class="material-symbols-rounded niche-icon">{{ sec.icon }}</span>
+                  <span class="niche-tab-text">
+                    <strong>{{ sec.shortName }}</strong>
+                    <small [class]="'st-' + sec.status">{{ sec.statusLabel }}</small>
+                  </span>
+                </button>
+              }
+            </div>
+
+            <!-- Vista Previa Ejecutiva del Sector Seleccionado -->
+            @if (activeSector(); as sec) {
+              <div class="niche-preview-card" role="tabpanel">
+                <div class="preview-main">
+                  <div class="preview-meta-row">
+                    <span class="status-tag" [class]="'status-' + sec.status">
+                      {{ sec.statusLabel }}
+                    </span>
+                    <span class="focus-summary">{{ sec.focus }}</span>
+                  </div>
+
+                  <h2>{{ sec.name }}</h2>
+                  <p class="preview-headline">{{ sec.headline }}</p>
+
+                  <!-- Dolor operativo principal -->
+                  <div class="pain-callout">
+                    <span class="material-symbols-rounded">report_problem</span>
+                    <div>
+                      <strong>Dolor operativo que resuelve:</strong>
+                      <p>{{ sec.operationalProblem }}</p>
+                    </div>
+                  </div>
+
+                  <!-- Sincronía Escritorio + Móvil del sector -->
+                  <div class="sync-columns">
+                    <div class="sync-box">
+                      <div class="sync-box-title">
+                        <span class="material-symbols-rounded">desktop_windows</span>
+                        <strong>Qué controlas en Escritorio</strong>
+                      </div>
+                      <p>{{ sec.desktopControlSummary }}</p>
+                    </div>
+
+                    <div class="sync-box">
+                      <div class="sync-box-title">
+                        <span class="material-symbols-rounded">smartphone</span>
+                        <strong>Qué reporta tu equipo en Móvil</strong>
+                      </div>
+                      <p>{{ sec.mobileReportSummary }}</p>
+                    </div>
+                  </div>
+
+                  <div class="preview-actions">
+                    <a class="btn-navy-solid" [routerLink]="['/sectores', sec.slug]">
+                      <span>Explorar página de {{ sec.shortName }}</span>
+                      <span class="material-symbols-rounded">arrow_forward</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-outline-navy"
+                      (click)="scrollToClosing()"
+                    >
+                      <span>{{ sec.ctaSecondary }}</span>
+                    </button>
+                    <a
+                      class="btn-text-link"
+                      [routerLink]="['/resumen-ejecutivo', sec.slug]"
+                    >
+                      <span class="material-symbols-rounded">picture_as_pdf</span>
+                      <span>Ficha 1 pág. para socios</span>
+                    </a>
+                  </div>
+                </div>
+
+                <aside class="preview-aside">
+                  <div class="sector-visual-frame">
+                    <img
+                      [src]="sec.illustration"
+                      [alt]="sec.illustrationAlt"
+                      loading="lazy"
+                    />
+                    <div class="visual-caption">
+                      <span class="material-symbols-rounded">{{ sec.illustrationIcon }}</span>
+                      <span>{{ sec.illustrationCaption }}</span>
+                    </div>
+                  </div>
+
+                  <div class="connected-chips">
+                    <span class="chips-label">Conectado sin reprocesos con:</span>
+                    <div class="chips-row">
+                      @for (conn of sec.suiteConnections; track conn.moduleName) {
+                        <span class="suite-pill">{{ conn.moduleName }}</span>
+                      }
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            }
+
+            <!-- Franja consultiva para otros nichos B2B -->
+            <div class="custom-niche-strip">
+              <div class="strip-copy">
+                <span class="material-symbols-rounded">tune</span>
+                <div>
+                  <strong>{{ customSectorCard.title }}</strong>
+                  <p>{{ customSectorCard.description }}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-strip-cta"
+                (click)="openDemoModal('sector-nuevo', 'Otro sector (a la medida)')"
+              >
+                {{ customSectorCard.ctaLabel }}
+                <span class="material-symbols-rounded">arrow_forward</span>
+              </button>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 3: SOLUCIONES POR SECTOR -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="section section-porcelain" id="sectores">
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 2: EL "ANTES Y DESPUÉS" OPERATIVO -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="section section-white" id="antes-despues">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-badge orange">MÓDULOS EXCLUSIVOS POR SECTOR Y NICHO</span>
-            <h2 class="reveal-heading">
-              <span class="line-mask"><span>Un módulo diseñado exactamente para cómo opera tu sector.</span></span>
-            </h2>
-            <p>
-              No forzamos software genérico sobre tu negocio. Desarrollamos módulos verticales exclusivos para distintos nichos de mercado y seguimos sumando nuevos sectores empresariales dentro del mismo ecosistema.
-            </p>
+          <div class="section-header">
+            <span class="section-kicker">{{ beforeAfterHeader.badge }}</span>
+            <h2>{{ beforeAfterHeader.title }}</h2>
+            <p>{{ beforeAfterHeader.subtitle }}</p>
           </div>
 
-          <!-- Selector neumórfico por pestañas (Bloque 2 con aire visual) -->
-          <div class="sector-tabs-hint-wrap reveal delay-1">
-            <div class="sector-tabs-hint">
-              <span class="hint-icon material-symbols-rounded">touch_app</span>
-              <span>Selecciona un sector para desplegar su módulo y ver cómo funciona</span>
-              <span class="hint-arrow material-symbols-rounded">keyboard_arrow_down</span>
+          <div class="contrast-grid">
+            <div class="contrast-card is-before">
+              <div class="contrast-head">
+                <span class="contrast-tag">{{ beforeAfterHeader.beforeColTag }}</span>
+                <h3>{{ beforeAfterHeader.beforeColTitle }}</h3>
+              </div>
+              <ul>
+                @for (item of beforeAfter; track item.area) {
+                  <li>
+                    <span class="material-symbols-rounded icon-no">cancel</span>
+                    <div>
+                      <strong>{{ item.area }}</strong>
+                      <p>{{ item.traditional }}</p>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="contrast-card is-after">
+              <div class="contrast-head">
+                <span class="contrast-tag">{{ beforeAfterHeader.afterColTag }}</span>
+                <h3>{{ beforeAfterHeader.afterColTitle }}</h3>
+              </div>
+              <ul>
+                @for (item of beforeAfter; track item.area) {
+                  <li>
+                    <span class="material-symbols-rounded icon-yes">check_circle</span>
+                    <div>
+                      <strong>{{ item.area }}</strong>
+                      <p>{{ item.actuaya }}</p>
+                    </div>
+                  </li>
+                }
+              </ul>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div class="sector-tabs reveal delay-1" role="tablist" aria-label="Sectores empresariales">
-            @for (sec of sectors; track sec.slug) {
-              <button
-                type="button"
-                role="tab"
-                class="sector-tab"
-                [class.active]="activeSectorSlug() === sec.slug"
-                [class.is-available]="sec.status === 'disponible'"
-                [attr.aria-selected]="activeSectorSlug() === sec.slug"
-                (click)="selectSector(sec.slug)"
-              >
-                <span class="material-symbols-rounded tab-icon">{{ sec.icon }}</span>
-                <span class="tab-copy">
-                  <span class="tab-name">{{ sec.shortName }}</span>
-                  <span class="tab-status" [class]="'st-' + sec.status">{{ sec.statusLabel }}</span>
-                </span>
-                <span class="material-symbols-rounded tab-arrow">
-                  {{ activeSectorSlug() === sec.slug ? 'expand_less' : 'expand_more' }}
-                </span>
-              </button>
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 3: ARQUITECTURA DE VALOR EN 3 CAPAS -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="section section-porcelain" id="arquitectura">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker orange">{{ architectureHeader.badge }}</span>
+            <h2>{{ architectureHeader.title }}</h2>
+            <p>{{ architectureHeader.subtitle }}</p>
+          </div>
+
+          <div class="layers-stack">
+            @for (layer of architectureLayers; track layer.layerNumber) {
+              <article class="layer-card" [class]="'tone-' + layer.tone">
+                <div class="layer-badge-col">
+                  <span class="layer-number">{{ layer.layerNumber }}</span>
+                  <span class="material-symbols-rounded layer-icon">{{ layer.icon }}</span>
+                </div>
+                <div class="layer-body">
+                  <span class="layer-tag">{{ layer.tag }}</span>
+                  <h3>{{ layer.title }}</h3>
+                  <p>{{ layer.description }}</p>
+                </div>
+                <ul class="layer-points">
+                  @for (pt of layer.items; track pt) {
+                    <li>
+                      <span class="material-symbols-rounded">done</span>
+                      <span>{{ pt }}</span>
+                    </li>
+                  }
+                </ul>
+              </article>
             }
           </div>
 
-          <!-- Bloque 3: Se despliega con animación de entrada al seleccionar un sector en el Bloque 2 -->
-          <div class="spotlight-expand-wrap" [class.is-open]="!!activeSector()" id="sector-detail-panel">
-            <div class="spotlight-expand-inner">
-              @for (sec of selectedSectorList(); track sec.slug) {
-                <div class="sector-spotlight spotlight-animate-in" role="tabpanel">
-                  <button
-                    type="button"
-                    class="spotlight-close"
-                    aria-label="Cerrar detalle del sector"
-                    (click)="closeSector()"
-                  >
-                    <span class="material-symbols-rounded">close</span>
-                  </button>
-
-                  <div class="spotlight-main">
-                    <div class="spotlight-top">
-                      <span class="status-pill" [class]="'status-' + sec.status">
-                        @if (sec.status === 'disponible') {
-                          <span class="pulse-dot"></span>
-                        }
-                        {{ sec.statusLabel }}
-                      </span>
-                    </div>
-
-                    <h3>{{ sec.name }}</h3>
-                    <p class="spotlight-headline">{{ sec.headline }}</p>
-
-                    <ul class="spotlight-quick-grid">
-                      @for (item of sec.quickHighlights; track item) {
-                        <li>
-                          <span class="feat-check material-symbols-rounded">check_circle</span>
-                          <span>{{ item }}</span>
-                        </li>
-                      }
-                    </ul>
-
-                    <div class="spotlight-suite-strip">
-                      <span class="suite-strip-label">
-                        <span class="material-symbols-rounded">hub</span>
-                        Conectado con:
-                      </span>
-                      @for (conn of sec.suiteConnections; track conn.moduleName) {
-                        <span class="suite-chip">{{ conn.moduleName }}</span>
-                      }
-                    </div>
-
-                    <div class="spotlight-actions">
-                      @if (sec.status === 'disponible') {
-                        <a class="btn-navy-lg" [routerLink]="['/sectores', sec.slug]">
-                          {{ sec.ctaPrimary }}
-                          <span class="material-symbols-rounded">arrow_forward</span>
-                        </a>
-                      } @else {
-                        <a class="btn-navy-lg" [routerLink]="['/sectores', sec.slug]">
-                          Ver alcance completo
-                          <span class="material-symbols-rounded">arrow_forward</span>
-                        </a>
-                        <button
-                          type="button"
-                          class="btn-action-outline-lg"
-                          (click)="openDemoModal('demo', sec.name, sec.ctaPrimary)"
-                        >
-                          {{ sec.ctaPrimary }}
-                        </button>
-                      }
+          <!-- Módulos Transversales de Respaldo -->
+          <div class="transversal-bar">
+            <div class="transversal-bar-head">
+              <strong>Módulos transversales disponibles para conectar con tu operación:</strong>
+              <span>Se activan según la etapa y madurez de tu empresa, sin migrar de plataforma.</span>
+            </div>
+            <div class="transversal-grid">
+              @for (mod of transversalModules; track mod.id) {
+                <div class="transversal-card">
+                  <div class="t-head">
+                    <span class="material-symbols-rounded">{{ mod.icon }}</span>
+                    <div>
+                      <strong>{{ mod.name }}</strong>
+                      <small>{{ mod.tag }}</small>
                     </div>
                   </div>
-
-                  <aside class="spotlight-side">
-                    <div class="side-illustration-card">
-                      <img
-                        [src]="sec.illustration"
-                        [alt]="sec.illustrationAlt"
-                        loading="lazy"
-                      />
-                      <div class="side-caption">
-                        <span class="material-symbols-rounded">{{ sec.illustrationIcon }}</span>
-                        <span>{{ sec.illustrationCaption }}</span>
-                      </div>
-                    </div>
-                  </aside>
+                  <p>{{ mod.description }}</p>
                 </div>
               }
             </div>
           </div>
-
-          <!-- Tarjeta final «¿Tu sector tiene una operación específica?» -->
-          <div class="custom-sector-banner reveal delay-3">
-            <div class="custom-sector-copy">
-              <span class="custom-icon material-symbols-rounded">tune</span>
-              <div>
-                <h3>{{ customSector.title }}</h3>
-                <p>{{ customSector.description }}</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="btn-navy-lg"
-              (click)="openDemoModal('sector-nuevo', 'Otro sector (a la medida)', customSector.ctaLabel)"
-            >
-              {{ customSector.ctaLabel }}
-              <span class="material-symbols-rounded">arrow_forward</span>
-            </button>
-          </div>
         </div>
       </section>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 4: NÚCLEO VERTICAL + SUITE -->
-      <!-- ══════════════════════════════════════ -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 4: RECORRIDO VISUAL "ESCRITORIO + MÓVIL" -->
+      <!-- ══════════════════════════════════════════════════ -->
       <section class="section section-white" id="como-funciona">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-badge navy">ARQUITECTURA MODULAR CONECTADA</span>
-            <h2 class="reveal-heading">
-              <span class="line-mask"><span>Núcleo Vertical + Suite Complementaria</span></span>
-            </h2>
-            <p>
-              Primero ordenas el corazón operativo de tu sector. Luego conectas finanzas, marketing y proyectos sobre la misma información, sin volver a digitar nada.
-            </p>
+          <div class="section-header">
+            <span class="section-kicker">{{ tourHeader.badge }}</span>
+            <h2>{{ tourHeader.title }}</h2>
+            <p>{{ tourHeader.subtitle }}</p>
           </div>
 
-          <!-- Ilustración editorial 3D de la arquitectura con Parallax -->
-          <div class="arch-visual-stage reveal delay-1">
-            <div class="arch-visual-frame parallax-media">
-              <img
-                src="/assets/images/actuaya-architecture-hub.jpg"
-                alt="Arquitectura modular ActuaYa: núcleo vertical sectorial conectado con finanzas, marketing, proyectos y equipos"
-                loading="lazy"
-              />
-            </div>
-            <div class="arch-core-overlay">
-              <span class="layer-step">CAPA 1 · EL CORAZÓN DE TU NEGOCIO</span>
-              <h3>Módulo Sectorial (Diseñado exclusivamente para tu nicho)</h3>
-              <p>
-                Cada industria tiene reglas propias. Construimos módulos específicos para la operación real de cada nicho empresarial: órdenes de servicio, contratos, recepción de vehículos, obras, costos o entregas con evidencia.
-              </p>
-              <div class="layer-pills">
-                <span>Flujos propios de tu nicho</span>
-                <span>Operación en tiempo real</span>
-                <span>App móvil para tu equipo</span>
-                <span>Reportes y actas automáticas</span>
-                <span>Trazabilidad de clientes y activos</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Conector bidireccional -->
-          <div class="layer-connector reveal delay-1" aria-hidden="true">
-            <div class="connector-line"></div>
-            <div class="connector-pill">
-              <span class="material-symbols-rounded">sync</span>
-              <span>Sincronización en tiempo real · Cero doble digitación</span>
-            </div>
-            <div class="connector-line"></div>
-          </div>
-
-          <!-- Capa 2: Suite Complementaria con tarjetas Expandibles -->
-          <div class="layer-suite reveal delay-2" id="modulos-complementarios">
-            <div class="suite-head">
-              <div>
-                <span class="layer-step secondary">CAPA 2 · GESTIÓN EMPRESARIAL CONECTADA</span>
-                <h3>Herramientas complementarias integradas a tu operación</h3>
-                <p>Haz clic en cada módulo para expandir cómo se conecta con tu operación diaria.</p>
-              </div>
-            </div>
-
-            <div class="suite-grid">
-              @for (mod of complementaryModules; track mod.id) {
-                <article
-                  class="suite-card"
-                  [class.is-expanded]="expandedSuiteId() === mod.id"
-                  (click)="toggleSuiteExpand(mod.id)"
-                  tabindex="0"
-                  role="button"
-                  [attr.aria-expanded]="expandedSuiteId() === mod.id"
-                  (keydown.enter)="toggleSuiteExpand(mod.id)"
-                  (keydown.space)="$event.preventDefault(); toggleSuiteExpand(mod.id)"
-                >
-                  <div class="suite-card-top">
-                    <span class="suite-icon material-symbols-rounded">{{ mod.icon }}</span>
-                    <span class="suite-tag">{{ mod.tag }}</span>
-                  </div>
-                  <h4>{{ mod.name }}</h4>
-                  <p>{{ mod.description }}</p>
-
-                  <div class="suite-expand-hint">
-                    <span>{{ expandedSuiteId() === mod.id ? 'Ocultar detalle' : 'Ver capacidades' }}</span>
-                    <span class="material-symbols-rounded">expand_more</span>
-                  </div>
-
-                  <div class="expand-box" [class.open]="expandedSuiteId() === mod.id">
-                    <div class="expand-box-inner">
-                      <ul class="suite-highlights">
-                        @for (hl of mod.highlights; track hl) {
-                          <li>{{ hl }}</li>
-                        }
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              }
-            </div>
-          </div>
-
-          <!-- 3 Micro-flujos visuales concretos -->
-          <div class="flows-block reveal delay-2">
-            <h3 class="flows-title">Así se conectan en la práctica</h3>
-            <div class="flows-grid">
-              @for (flow of integrationFlows; track flow.id) {
-                <div class="flow-card">
-                  <div class="flow-node trigger">
-                    <span class="material-symbols-rounded">{{ flow.triggerIcon }}</span>
-                    <div>
-                      <small>{{ flow.triggerArea }}</small>
-                      <strong>{{ flow.triggerLabel }}</strong>
-                    </div>
-                  </div>
-                  <div class="flow-arrow" aria-hidden="true">
-                    <span class="material-symbols-rounded">arrow_forward</span>
-                  </div>
-                  <div class="flow-node result">
-                    <span class="material-symbols-rounded">{{ flow.resultIcon }}</span>
-                    <div>
-                      <small>{{ flow.resultArea }}</small>
-                      <strong>{{ flow.resultLabel }}</strong>
-                    </div>
-                  </div>
-                </div>
-              }
-            </div>
-          </div>
+          <um-desktop-mobile-tour />
         </div>
       </section>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 5: ANTES VS. CON ACTUAYA -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="section section-porcelain" id="impacto">
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 6: PROCESO DE IMPLEMENTACIÓN EN 4 PASOS -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="section section-porcelain" id="implementacion">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-badge orange">IMPACTO OPERATIVO TANGIBLE</span>
-            <h2 class="reveal-heading">
-              <span class="line-mask"><span>Antes vs. Con ActuaYa</span></span>
-            </h2>
-            <p>
-              La diferencia entre perseguir información en chats o dirigir tu operación con datos trazables y rentabilidad clara.
-            </p>
+          <div class="section-header">
+            <span class="section-kicker orange">{{ implementationHeader.badge }}</span>
+            <h2>{{ implementationHeader.title }}</h2>
+            <p>{{ implementationHeader.subtitle }}</p>
           </div>
 
-          <div class="impact-layout reveal delay-1">
-            <div class="impact-visual-card parallax-media">
-              <img
-                src="/assets/images/actuaya-ops-clarity.jpg"
-                alt="Transformación de hojas sueltas y desorden en tarjetas operativas ordenadas con ActuaYa"
-                loading="lazy"
-              />
-              <div class="impact-caption">
-                <span class="impact-pill before">Excel + WhatsApp</span>
-                <span class="material-symbols-rounded">arrow_forward</span>
-                <span class="impact-pill after">Control en ActuaYa</span>
-              </div>
-            </div>
-
-            <div class="compare-stack">
-              <div class="compare-panel panel-before">
-                <div class="panel-header">
-                  <span class="panel-icon material-symbols-rounded">cancel</span>
-                  <div>
-                    <span class="panel-eyebrow">Operación tradicional</span>
-                    <h3>Excel suelto + WhatsApp</h3>
-                  </div>
+          <div class="implementation-grid">
+            @for (step of implementationSteps; track step.number) {
+              <article class="impl-card">
+                <div class="impl-top">
+                  <span class="impl-num">{{ step.number }}</span>
+                  <span class="material-symbols-rounded impl-icon">{{ step.icon }}</span>
                 </div>
-                <ul>
-                  @for (row of beforeAfter; track row.traditional) {
-                    <li>
-                      <span class="material-symbols-rounded">close</span>
-                      <span>{{ row.traditional }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
-
-              <div class="compare-panel panel-after">
-                <div class="panel-header">
-                  <span class="panel-icon material-symbols-rounded">verified</span>
-                  <div>
-                    <span class="panel-eyebrow">Operación centralizada</span>
-                    <h3>Con ActuaYa</h3>
-                  </div>
-                </div>
-                <ul>
-                  @for (row of beforeAfter; track row.actuaya) {
-                    <li>
-                      <span class="material-symbols-rounded">check_circle</span>
-                      <span>{{ row.actuaya }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 6: MODALIDADES Y PLANES -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="section section-white" id="planes">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-badge navy">MODALIDADES DE IMPLEMENTACIÓN</span>
-            <h2 class="reveal-heading">
-              <span class="line-mask"><span>Empieza por tu operación y escala a tu ritmo.</span></span>
-            </h2>
-            <p>
-              Sin licencias infladas ni módulos que nunca usas. Configuramos el alcance según el tamaño de tu equipo y tus procesos.
-            </p>
-          </div>
-
-          <div class="plans-grid">
-            @for (plan of plans; track plan.id; let idx = $index) {
-              <article
-                class="plan-card reveal"
-                [class.recommended]="plan.recommended"
-                [class.delay-1]="idx === 1"
-                [class.delay-2]="idx === 2"
-              >
-                <div class="plan-top">
-                  @if (plan.badge) {
-                    <span class="plan-badge" [class.badge-rec]="plan.recommended">{{ plan.badge }}</span>
-                  }
-                  <h3>{{ plan.name }}</h3>
-                  <p class="plan-subtitle">{{ plan.subtitle }}</p>
-                </div>
-
-                <div class="plan-pricing">
-                  <strong>{{ plan.priceLabel }}</strong>
-                  <span>{{ plan.priceNote }}</span>
-                </div>
-
-                <ul class="plan-features">
-                  @for (feat of plan.features; track feat) {
-                    <li>
-                      <span class="material-symbols-rounded">check</span>
-                      <span>{{ feat }}</span>
-                    </li>
-                  }
-                </ul>
-
-                <button
-                  type="button"
-                  [class]="plan.recommended ? 'btn-action-full' : 'btn-navy-outline-full'"
-                  (click)="openPlanModal(plan)"
-                >
-                  {{ plan.ctaLabel }}
-                  <span class="material-symbols-rounded">arrow_forward</span>
-                </button>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+                <div class="impl-deliverable">{{ step.deliverable }}</div>
               </article>
             }
           </div>
         </div>
       </section>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 7: PREGUNTAS FRECUENTES (EXPAND FLUIDO) -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="section section-porcelain" id="faq">
-        <div class="container faq-container">
-          <div class="section-header reveal">
-            <span class="section-badge orange">PREGUNTAS FRECUENTES</span>
-            <h2 class="reveal-heading">
-              <span class="line-mask"><span>Respuestas directas antes de empezar</span></span>
-            </h2>
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 7: FILTRO "PARA QUIÉN SÍ ES / PARA QUIÉN NO ES" -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="section section-white" id="para-quien">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">{{ fitFilterHeader.badge }}</span>
+            <h2>{{ fitFilterHeader.title }}</h2>
+            <p>{{ fitFilterHeader.subtitle }}</p>
           </div>
 
-          <div class="faq-list reveal delay-1">
+          <div class="fit-grid">
+            <div class="fit-card fit-yes">
+              <div class="fit-head">
+                <span class="material-symbols-rounded">verified</span>
+                <div>
+                  <h3>{{ fitFilter.yesTitle }}</h3>
+                  <span>{{ fitFilter.yesSubtitle }}</span>
+                </div>
+              </div>
+              <ul>
+                @for (pt of fitFilter.yesPoints; track pt) {
+                  <li>
+                    <span class="material-symbols-rounded">check_circle</span>
+                    <span>{{ pt }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="fit-card fit-no">
+              <div class="fit-head">
+                <span class="material-symbols-rounded">do_not_disturb_on</span>
+                <div>
+                  <h3>{{ fitFilter.noTitle }}</h3>
+                  <span>{{ fitFilter.noSubtitle }}</span>
+                </div>
+              </div>
+              <ul>
+                @for (pt of fitFilter.noPoints; track pt) {
+                  <li>
+                    <span class="material-symbols-rounded">remove_circle_outline</span>
+                    <span>{{ pt }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 8: ESCENARIOS DE IMPACTO (RETO → SOLUCIÓN → RESULTADO) -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="section section-porcelain" id="impacto">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker orange">{{ impactHeader.badge }}</span>
+            <h2>{{ impactHeader.title }}</h2>
+            <p>{{ impactHeader.subtitle }}</p>
+          </div>
+
+          <div class="scenarios-grid">
+            @for (sc of impactScenarios; track sc.id) {
+              <article class="scenario-card">
+                <span class="scenario-context">{{ sc.sectorContext }}</span>
+
+                <div class="scenario-block">
+                  <span class="sc-label label-risk">Reto operativo</span>
+                  <p>{{ sc.challenge }}</p>
+                </div>
+
+                <div class="scenario-block">
+                  <span class="sc-label label-action">Cómo se resuelve con ActuaYa</span>
+                  <p>{{ sc.solution }}</p>
+                </div>
+
+                <div class="scenario-block is-outcome">
+                  <span class="sc-label label-result">Resultado observable</span>
+                  <p>{{ sc.expectedOutcome }}</p>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 9: PREGUNTAS FRECUENTES PARA DECISORES B2B -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="section section-white" id="faq">
+        <div class="container faq-container">
+          <div class="section-header">
+            <span class="section-kicker">{{ faqHeader.badge }}</span>
+            <h2>{{ faqHeader.title }}</h2>
+            <p>{{ faqHeader.subtitle }}</p>
+          </div>
+
+          <div class="faq-list">
             @for (item of faqs; track item.question; let idx = $index) {
               <div class="faq-item" [class.open]="openFaqIndex() === idx">
                 <button
@@ -582,122 +615,192 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                   (click)="toggleFaq(idx)"
                 >
                   <span>{{ item.question }}</span>
-                  <span class="faq-chevron-wrap">
-                    <span class="material-symbols-rounded faq-chevron">expand_more</span>
+                  <span class="material-symbols-rounded">
+                    {{ openFaqIndex() === idx ? 'remove' : 'add' }}
                   </span>
                 </button>
-                <div class="expand-box" [class.open]="openFaqIndex() === idx">
-                  <div class="expand-box-inner">
-                    <div class="faq-answer">
-                      <p>{{ item.answer }}</p>
-                    </div>
+                @if (openFaqIndex() === idx) {
+                  <div class="faq-answer">
+                    <p>{{ item.answer }}</p>
                   </div>
-                </div>
+                }
               </div>
             }
           </div>
         </div>
       </section>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- SECCIÓN 8: CTA FINAL Y FOOTER -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="closing">
-        <div class="container">
-          <div class="closing-card reveal">
-            <div class="closing-glow" aria-hidden="true"></div>
-            <span class="closing-eyebrow">DIAGNÓSTICO OPERATIVO GRATUITO</span>
-            <h2>Ordena la operación de tu empresa con tecnología diseñada para tu sector.</h2>
-            <p>
-              Revisamos tus procesos, formatos actuales y oportunidades de control en una sesión práctica de 20 minutos —ya sea sobre un módulo activo o diseñando el vertical de tu nicho.
-            </p>
-            <div class="closing-actions">
-              <button
-                type="button"
-                class="btn-action-xl"
-                (click)="openDemoModal('demo', activeSector()?.name ?? sectors[0].name, 'Diagnóstico gratuito')"
-              >
-                Agendar diagnóstico gratuito
-                <span class="material-symbols-rounded">arrow_forward</span>
-              </button>
-              <a
-                class="btn-glass-xl"
-                [href]="advisorWhatsAppUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="material-symbols-rounded">chat</span>
-                Hablar con un asesor
-              </a>
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- BLOQUE 10: CIERRE CONSULTIVO + CALIFICACIÓN B2B -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section class="closing-section" id="contacto">
+        <div class="container closing-grid">
+          <div class="closing-copy">
+            <span class="closing-kicker">{{ closing.badge }}</span>
+            <h2>{{ closing.title }}</h2>
+            <p class="closing-lead">{{ closing.subtitle }}</p>
+
+            <ul class="closing-trust">
+              @for (pt of closing.trustPoints; track pt) {
+                <li>
+                  <span class="material-symbols-rounded">check_circle</span>
+                  <span>{{ pt }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="closing-direct-box">
+              <span class="direct-label">
+                ¿Prefieres escribirnos ahora sobre <strong>{{ activeSector().shortName }}</strong>?
+              </span>
+              <div class="direct-buttons">
+                <a
+                  class="btn-wa-closing"
+                  [href]="activeSectorWhatsAppUrl()"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="material-symbols-rounded">chat</span>
+                  <span>Hablar por WhatsApp ({{ contact.whatsappDisplay }})</span>
+                </a>
+                <a
+                  class="btn-brief-closing"
+                  [routerLink]="['/resumen-ejecutivo', activeSector().slug]"
+                >
+                  <span class="material-symbols-rounded">description</span>
+                  <span>Descargar resumen ejecutivo (1 pág.)</span>
+                </a>
+              </div>
             </div>
+          </div>
+
+          <div class="closing-form-col">
+            @if (presentationMode() && !showFormInPresentation()) {
+              <div class="presentation-closing-card">
+                <span class="material-symbols-rounded">present_to_all</span>
+                <h3>Siguiente paso de nuestra reunión</h3>
+                <p>
+                  Definamos el alcance inicial para <strong>{{ activeSector().shortName }}</strong>,
+                  los archivos de Excel a migrar y la fecha de arranque con tu equipo.
+                </p>
+                <button
+                  type="button"
+                  class="btn-cta-orange"
+                  (click)="showFormInPresentation.set(true)"
+                >
+                  <span>Registrar datos de calificación</span>
+                  <span class="material-symbols-rounded">assignment</span>
+                </button>
+                <a
+                  class="btn-brief-inline"
+                  [routerLink]="['/resumen-ejecutivo', activeSector().slug]"
+                >
+                  Abrir ficha ejecutiva de 1 página para enviar a socios →
+                </a>
+              </div>
+            } @else {
+              <um-b2b-lead-form [selectedSectorName]="activeSector().shortName" />
+            }
           </div>
         </div>
       </section>
 
-      <footer class="landing-footer">
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- FOOTER INSTITUCIONAL B2B -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <footer class="footer">
         <div class="container">
           <div class="footer-grid">
             <div class="footer-brand">
-              <a class="footer-logo" href="#inicio" (click)="scrollTo($event, 'inicio')">
-                <img class="footer-logo-img" [src]="logoWhite" alt="ActuaYa" />
-              </a>
+              <img [src]="logoWhite" alt="ActuaYa" class="footer-logo" />
               <p>
-                Plataforma tecnológica modular especializada por sectores empresariales. Operación en campo conectada con finanzas, marketing y proyectos.
+                Plataforma operativa B2B configurada para la realidad de cada sector empresarial.
+                Planifica en el escritorio, ejecuta en el móvil.
               </p>
             </div>
 
-            <div class="footer-links-col">
-              <h4>Navegación</h4>
-              <ul>
-                <li><a href="#sectores" (click)="scrollTo($event, 'sectores')">Sectores</a></li>
-                <li><a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">Cómo funciona</a></li>
-                <li><a href="#modulos-complementarios" (click)="scrollTo($event, 'modulos-complementarios')">Módulos complementarios</a></li>
-                <li><a href="#planes" (click)="scrollTo($event, 'planes')">Planes</a></li>
-                <li><a href="#faq" (click)="scrollTo($event, 'faq')">Preguntas frecuentes</a></li>
-              </ul>
+            <div class="footer-col">
+              <h4>Soluciones por sector</h4>
+              @for (sec of sectors; track sec.slug) {
+                <a [routerLink]="['/sectores', sec.slug]">{{ sec.shortName }}</a>
+              }
             </div>
 
-            <div class="footer-links-col">
-              <h4>Plataforma</h4>
-              <ul>
-                <li><a routerLink="/sectores/mantenimiento-de-equipos">Mantenimiento de Equipos</a></li>
-                <li><a routerLink="/sectores/restaurantes-y-gastronomia">Restaurantes y Gastronomía</a></li>
-                <li><a routerLink="/sectores/comercio-y-retail">Comercio y Retail</a></li>
-                <li><a routerLink="/login">Iniciar sesión</a></li>
-                <li><a routerLink="/welcome">Crear cuenta</a></li>
-              </ul>
+            <div class="footer-col">
+              <h4>Recursos comerciales</h4>
+              <a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">
+                Recorrido Escritorio + Móvil
+              </a>
+              <a href="#implementacion" (click)="scrollTo($event, 'implementacion')">
+                Proceso de implementación
+              </a>
+              <a routerLink="/resumen-ejecutivo">Resumen ejecutivo imprimible</a>
+              <a [routerLink]="headerNav.clientAccessRoute">Acceso clientes</a>
             </div>
 
-            <div class="footer-links-col">
-              <h4>Contacto</h4>
-              <ul>
-                <li class="footer-info">
-                  <span class="material-symbols-rounded">location_on</span>
-                  <span>{{ contact.location }}</span>
-                </li>
-                <li>
-                  <a class="footer-contact-link" [href]="advisorWhatsAppUrl" target="_blank" rel="noopener noreferrer">
-                    <span class="material-symbols-rounded">chat</span>
-                    <span>WhatsApp: {{ contact.whatsappDisplay }}</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="footer-contact-link" [href]="'mailto:' + contact.email">
-                    <span class="material-symbols-rounded">mail</span>
-                    <span>{{ contact.email }}</span>
-                  </a>
-                </li>
-              </ul>
+            <div class="footer-col">
+              <h4>Contacto comercial</h4>
+              <a [href]="advisorWhatsAppUrl" target="_blank" rel="noopener noreferrer">
+                WhatsApp: {{ contact.whatsappDisplay }}
+              </a>
+              <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+              <span>{{ contact.location }}</span>
             </div>
           </div>
 
           <div class="footer-bottom">
-            <p>© 2026 ActuaYa. Todos los derechos reservados.</p>
+            <span>© {{ currentYear }} ActuaYa · Todos los derechos reservados.</span>
+            <button
+              type="button"
+              class="btn-presentation-toggle"
+              (click)="togglePresentationMode()"
+            >
+              <span class="material-symbols-rounded">
+                {{ presentationMode() ? 'close_fullscreen' : 'slideshow' }}
+              </span>
+              <span>
+                {{ presentationMode() ? 'Salir de modo presentación' : 'Modo presentación' }}
+              </span>
+            </button>
           </div>
         </div>
       </footer>
 
-      <!-- Modal de solicitud de demo / piloto / nuevo sector -->
+      <!-- Barra flotante sutil exclusiva del Modo Presentación (?presentacion=true) -->
+      @if (presentationMode()) {
+        <div class="presenter-dock" role="region" aria-label="Controles de modo presentación">
+          <span class="presenter-label">
+            Presentación · {{ activeSlideIndex() + 1 }}/{{ slides.length }}:
+            <strong>{{ slides[activeSlideIndex()].label }}</strong>
+          </span>
+          <div class="presenter-buttons">
+            <button
+              type="button"
+              aria-label="Bloque anterior (Tecla arriba)"
+              [disabled]="activeSlideIndex() === 0"
+              (click)="stepSlide(-1)"
+            >
+              <span class="material-symbols-rounded">keyboard_arrow_up</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Siguiente bloque (Tecla abajo)"
+              [disabled]="activeSlideIndex() === slides.length - 1"
+              (click)="stepSlide(1)"
+            >
+              <span class="material-symbols-rounded">keyboard_arrow_down</span>
+            </button>
+            <button
+              type="button"
+              class="presenter-exit"
+              (click)="togglePresentationMode()"
+            >
+              Salir
+            </button>
+          </div>
+        </div>
+      }
+
       <um-demo-modal
         [open]="demoModalOpen()"
         [intent]="demoModalIntent()"
@@ -709,70 +812,149 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
   `,
   styleUrl: 'home.scss',
 })
-export class HomeComponent implements AfterViewInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly seo = inject(SeoService);
+  private readonly el = inject(ElementRef<HTMLElement>);
+
   readonly logoFull = LOGO_FULL;
   readonly logoWhite = LOGO_WHITE;
 
+  readonly headerNav = HEADER_NAV;
+  readonly hero = HERO_CONTENT;
   readonly sectors = SECTORS_DATA;
-  readonly customSector = CUSTOM_SECTOR_CARD;
-  readonly complementaryModules = COMPLEMENTARY_MODULES;
-  readonly integrationFlows = INTEGRATION_FLOWS;
+  readonly customSectorCard = CUSTOM_SECTOR_CARD;
+  readonly beforeAfterHeader = BEFORE_AFTER_HEADER;
   readonly beforeAfter = BEFORE_AFTER_DATA;
-  readonly plans = PLANS_DATA;
+  readonly architectureHeader = ARCHITECTURE_HEADER;
+  readonly architectureLayers = ARCHITECTURE_LAYERS;
+  readonly transversalModules = COMPLEMENTARY_MODULES;
+  readonly tourHeader = DESKTOP_MOBILE_TOUR_HEADER;
+  readonly implementationHeader = IMPLEMENTATION_HEADER;
+  readonly implementationSteps = IMPLEMENTATION_STEPS;
+  readonly fitFilterHeader = FIT_FILTER_HEADER;
+  readonly fitFilter = FIT_FILTER_DATA;
+  readonly impactHeader = IMPACT_HEADER;
+  readonly impactScenarios = IMPACT_SCENARIOS;
+  readonly faqHeader = FAQ_HEADER;
   readonly faqs = FAQ_DATA;
+  readonly closing = CLOSING_CONTENT;
   readonly contact = CONTACT_CONFIG;
   readonly advisorWhatsAppUrl = buildWhatsAppUrl(CONTACT_CONFIG.defaultAdvisorMessage);
+  readonly currentYear = new Date().getFullYear();
 
-  private el = inject(ElementRef);
-  private zone = inject(NgZone);
-  private observer: IntersectionObserver | null = null;
-  private scrollListener: (() => void) | null = null;
-  private rafId: number | null = null;
+  readonly slides: PresentationSlide[] = [
+    { id: 'bloque-hero', label: 'Propuesta de valor' },
+    { id: 'sectores', label: 'Selector por sector' },
+    { id: 'antes-despues', label: 'Antes vs. ActuaYa' },
+    { id: 'arquitectura', label: 'Arquitectura en 3 capas' },
+    { id: 'como-funciona', label: 'Escritorio + Móvil' },
+    { id: 'implementacion', label: 'Implementación (4 pasos)' },
+    { id: 'para-quien', label: 'Para quién aplica' },
+    { id: 'impacto', label: 'Escenarios de impacto' },
+    { id: 'faq', label: 'Preguntas frecuentes' },
+    { id: 'contacto', label: 'Cierre y siguiente paso' },
+  ];
 
-  /** Estado reactivo */
-  isScrolled = signal(false);
-  mobileMenuOpen = signal(false);
-  activeSectorSlug = signal<string | null>(null);
-  expandedSuiteId = signal<string | null>('finanzas');
-  openFaqIndex = signal<number | null>(0);
+  readonly activeSectorSlug = signal<string>(SECTORS_DATA[0].slug);
+  readonly activeSector = computed<SectorConfig>(
+    () => this.sectors.find((s) => s.slug === this.activeSectorSlug()) || this.sectors[0]
+  );
 
-  /** Estado del modal de demo */
-  demoModalOpen = signal(false);
-  demoModalIntent = signal<DemoModalIntent>('demo');
-  demoModalSector = signal<string>(SECTORS_DATA[0].name);
-  demoModalContext = signal<string>('');
+  readonly isScrolled = signal(false);
+  readonly mobileMenuOpen = signal(false);
+  readonly openFaqIndex = signal<number | null>(0);
+  readonly copiedSectorLink = signal(false);
 
-  readonly activeSector = computed<SectorConfig | null>(() => {
-    const slug = this.activeSectorSlug();
-    if (!slug) return null;
-    return this.sectors.find((s) => s.slug === slug) ?? null;
-  });
+  // Modo presentación (?presentacion=true)
+  readonly presentationMode = signal(false);
+  readonly showFormInPresentation = signal(false);
+  readonly activeSlideIndex = signal(0);
 
-  readonly selectedSectorList = computed<SectorConfig[]>(() => {
-    const sec = this.activeSector();
-    return sec ? [sec] : [];
-  });
+  // Modal puntual para proponer nuevo sector
+  readonly demoModalOpen = signal(false);
+  readonly demoModalIntent = signal<DemoModalIntent>('demo');
+  readonly demoModalSector = signal(SECTORS_DATA[0].name);
+  readonly demoModalContext = signal('');
+
+  private scrollHandler?: () => void;
+
+  ngOnInit(): void {
+    this.seo.update({
+      title: HOME_SEO.title,
+      description: HOME_SEO.description,
+      ogTitle: HOME_SEO.ogTitle,
+      ogDescription: HOME_SEO.ogDescription,
+      canonicalUrl: `${CONTACT_CONFIG.domain}/`,
+    });
+
+    this.route.queryParamMap.subscribe((params) => {
+      const pres = params.get('presentacion');
+      this.presentationMode.set(pres === 'true' || pres === '1');
+
+      const secParam = params.get('sector');
+      if (secParam) {
+        const match = this.sectors.find(
+          (s) => s.slug === secParam || s.aliases?.includes(secParam)
+        );
+        if (match) this.activeSectorSlug.set(match.slug);
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+    this.scrollHandler = () => {
+      this.isScrolled.set(window.scrollY > 18);
+      if (this.presentationMode()) {
+        this.syncActiveSlideFromScroll();
+      }
+    };
+    window.addEventListener('scroll', this.scrollHandler, { passive: true });
+  }
+
+  ngOnDestroy(): void {
+    if (typeof window !== 'undefined' && this.scrollHandler) {
+      window.removeEventListener('scroll', this.scrollHandler);
+    }
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent): void {
+    if (!this.presentationMode()) return;
+    const target = event.target as HTMLElement | null;
+    const tag = target?.tagName?.toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+      event.preventDefault();
+      this.stepSlide(1);
+    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+      event.preventDefault();
+      this.stepSlide(-1);
+    } else if (event.key === 'Escape') {
+      this.togglePresentationMode();
+    }
+  }
 
   selectSector(slug: string): void {
-    if (this.activeSectorSlug() === slug) {
-      this.activeSectorSlug.set(null);
-      return;
-    }
     this.activeSectorSlug.set(slug);
-    setTimeout(() => {
-      const panel = document.getElementById('sector-detail-panel');
-      if (panel) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }, 90);
+    this.copiedSectorLink.set(false);
   }
 
-  closeSector(): void {
-    this.activeSectorSlug.set(null);
+  activeSectorWhatsAppUrl(): string {
+    return buildWhatsAppUrl(this.activeSector().whatsappMessage);
   }
 
-  toggleSuiteExpand(id: string): void {
-    this.expandedSuiteId.set(this.expandedSuiteId() === id ? null : id);
+  copyActiveSectorLink(): void {
+    const url = `${CONTACT_CONFIG.domain}/sectores/${this.activeSector().slug}`;
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        this.copiedSectorLink.set(true);
+        setTimeout(() => this.copiedSectorLink.set(false), 2400);
+      });
+    }
   }
 
   toggleFaq(index: number): void {
@@ -780,100 +962,72 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
   toggleMobileMenu(): void {
-    this.mobileMenuOpen.update((v) => !v);
+    this.mobileMenuOpen.set(!this.mobileMenuOpen());
   }
 
   closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
   }
 
-  scrollTo(event: Event, targetId: string): void {
+  scrollTo(event: Event, elementId: string): void {
     event.preventDefault();
     this.closeMobileMenu();
-    const target = document.getElementById(targetId);
+    this.scrollToId(elementId);
+  }
+
+  scrollToClosing(): void {
+    this.scrollToId('contacto');
+  }
+
+  openDemoModal(intent: DemoModalIntent, sectorName?: string, context = ''): void {
+    this.demoModalIntent.set(intent);
+    this.demoModalSector.set(sectorName || this.activeSector().name);
+    this.demoModalContext.set(context);
+    this.demoModalOpen.set(true);
+  }
+
+  togglePresentationMode(): void {
+    const next = !this.presentationMode();
+    this.presentationMode.set(next);
+    this.showFormInPresentation.set(false);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { presentacion: next ? 'true' : null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
+  stepSlide(delta: number): void {
+    const next = Math.min(
+      this.slides.length - 1,
+      Math.max(0, this.activeSlideIndex() + delta)
+    );
+    this.activeSlideIndex.set(next);
+    this.scrollToId(this.slides[next].id);
+  }
+
+  private scrollToId(id: string): void {
+    if (typeof document === 'undefined') return;
+    const target = this.el.nativeElement.querySelector(`#${id}`) || document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  openDemoModal(intent: DemoModalIntent, sectorName?: string, contextLabel = ''): void {
-    this.demoModalIntent.set(intent);
-    this.demoModalSector.set(sectorName ?? this.activeSector()?.name ?? this.sectors[0].name);
-    this.demoModalContext.set(contextLabel);
-    this.demoModalOpen.set(true);
-  }
-
-  openPlanModal(plan: PlanConfig): void {
-    this.openDemoModal('plan', this.activeSector()?.name ?? this.sectors[0].name, plan.name);
-  }
-
-  ngAfterViewInit(): void {
-    this.initScrollReveal();
-    this.initParallaxScroll();
-  }
-
-  private initScrollReveal(): void {
-    const targets = this.el.nativeElement.querySelectorAll(
-      '.reveal, .reveal-left, .reveal-right, .reveal-heading'
-    );
-
-    if (typeof IntersectionObserver === 'undefined') {
-      targets.forEach((el: Element) => el.classList.add('revealed'));
-      return;
-    }
-
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add('revealed');
-            this.observer?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
-    );
-
-    targets.forEach((el: Element) => this.observer?.observe(el));
-  }
-
-  private initParallaxScroll(): void {
+  private syncActiveSlideFromScroll(): void {
     if (typeof window === 'undefined') return;
-    const hostEl = this.el.nativeElement.querySelector('.landing') as HTMLElement | null;
-    if (!hostEl) return;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    this.zone.runOutsideAngular(() => {
-      const update = () => {
-        this.rafId = null;
-        const y = window.scrollY || 0;
-        const scrolledNow = y > 24;
-        if (scrolledNow !== this.isScrolled()) {
-          this.zone.run(() => this.isScrolled.set(scrolledNow));
+    const viewportTrigger = window.innerHeight * 0.34;
+    let bestIdx = 0;
+    this.slides.forEach((slide, idx) => {
+      const node = document.getElementById(slide.id);
+      if (node) {
+        const rect = node.getBoundingClientRect();
+        if (rect.top <= viewportTrigger) {
+          bestIdx = idx;
         }
-        if (!prefersReduced) {
-          hostEl.style.setProperty('--scroll-y', `${Math.min(y, 2400)}`);
-        }
-      };
-
-      const onScroll = () => {
-        if (this.rafId === null) {
-          this.rafId = window.requestAnimationFrame(update);
-        }
-      };
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      this.scrollListener = () => window.removeEventListener('scroll', onScroll);
-      update();
+      }
     });
-  }
-
-  ngOnDestroy(): void {
-    this.observer?.disconnect();
-    this.scrollListener?.();
-    if (this.rafId !== null && typeof window !== 'undefined') {
-      window.cancelAnimationFrame(this.rafId);
-    }
+    this.activeSlideIndex.set(bestIdx);
   }
 }

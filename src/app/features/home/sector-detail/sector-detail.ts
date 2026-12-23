@@ -1,27 +1,28 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Title, Meta } from '@angular/platform-browser';
 import { LOGO_FULL, LOGO_WHITE } from '../../../core/constants/logo.constants';
+import { SeoService } from '../../../core/services/seo.service';
 import {
+  CONTACT_CONFIG,
+  HEADER_NAV,
+  IMPLEMENTATION_STEPS,
   SECTORS_DATA,
   SectorConfig,
-  CONTACT_CONFIG,
-  BEFORE_AFTER_DATA,
   buildWhatsAppUrl,
   getSectorBySlug,
-} from '../data/sectors.data';
+} from '../data/landing-content.data';
 import { HeroPreviewComponent } from '../components/hero-preview/hero-preview';
-import { DemoModalComponent, DemoModalIntent } from '../components/demo-modal/demo-modal';
+import { B2bLeadFormComponent } from '../components/b2b-lead-form/b2b-lead-form';
 
 @Component({
   selector: 'um-sector-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, HeroPreviewComponent, DemoModalComponent],
+  imports: [CommonModule, RouterLink, HeroPreviewComponent, B2bLeadFormComponent],
   template: `
     <div class="sector-page">
-      <!-- Navbar consistente -->
-      <nav class="nav">
+      <!-- Header B2B consistente -->
+      <nav class="nav" aria-label="Navegación del sector">
         <div class="nav-inner">
           <a class="nav-logo" routerLink="/">
             <img class="nav-logo-img" [src]="logoFull" alt="ActuaYa" />
@@ -29,94 +30,166 @@ import { DemoModalComponent, DemoModalIntent } from '../components/demo-modal/de
 
           <div class="nav-links">
             <a routerLink="/" fragment="sectores">Todos los sectores</a>
-            <a href="#capacidades">Qué resuelve</a>
-            <a href="#suite-conectada">Suite conectada</a>
-            <a routerLink="/" fragment="planes">Planes</a>
+            <a href="#problemas" (click)="scrollTo($event, 'problemas')">Problemas que resuelve</a>
+            <a href="#escritorio-movil" (click)="scrollTo($event, 'escritorio-movil')">Escritorio + Móvil</a>
+            <a href="#suite-conectada" (click)="scrollTo($event, 'suite-conectada')">Gestión integrada</a>
           </div>
 
           <div class="nav-actions">
-            <a class="btn-nav-login" routerLink="/login">Iniciar sesión</a>
-            <button type="button" class="btn-nav-cta" (click)="openDemo('piloto')">
+            <a class="btn-nav-client" [routerLink]="headerNav.clientAccessRoute">
+              {{ headerNav.clientAccessLabel }}
+            </a>
+            <a href="#agendar-sector" class="btn-nav-cta" (click)="scrollTo($event, 'agendar-sector')">
               Solicitar demo
-            </button>
+            </a>
           </div>
         </div>
       </nav>
 
       @if (sector(); as sec) {
-        <!-- Hero Sectorial -->
+        <!-- Hero Sectorial Consultivo -->
         <header class="sector-hero">
-          <div class="container hero-grid">
-            <div class="hero-copy">
+          <div class="container">
+            <div class="top-utility-bar">
               <a class="back-link" routerLink="/" fragment="sectores">
                 <span class="material-symbols-rounded">arrow_back</span>
-                Volver a sectores
+                <span>Volver al selector de sectores</span>
               </a>
 
-              <div class="status-row">
-                <span class="status-badge" [class]="'status-' + sec.status">
-                  {{ sec.statusLabel }}
-                </span>
-                <span class="sector-focus-tag">{{ sec.shortName }}</span>
-              </div>
-
-              <h1>{{ sec.name }}</h1>
-              <p class="hero-lead">{{ sec.headline }}</p>
-              <p class="hero-focus"><strong>Enfoque:</strong> {{ sec.focus }}</p>
-
-              <div class="hero-actions">
-                <button type="button" class="btn-primary" (click)="openDemo('demo')">
-                  {{ sec.status === 'disponible' ? 'Solicitar demo' : sec.ctaPrimary }}
-                  <span class="material-symbols-rounded">arrow_forward</span>
+              <div class="sales-share-actions">
+                <button type="button" class="btn-copy-url" (click)="copySectorUrl(sec)">
+                  <span class="material-symbols-rounded">
+                    {{ copied() ? 'check' : 'content_copy' }}
+                  </span>
+                  <span>{{ copied() ? 'Enlace copiado' : 'Copiar enlace de este sector' }}</span>
                 </button>
-                <a class="btn-outline" [href]="whatsappUrl(sec)" target="_blank" rel="noopener noreferrer">
-                  <span class="material-symbols-rounded">chat</span>
-                  Hablar por WhatsApp
+                <a class="btn-exec-pdf" [routerLink]="['/resumen-ejecutivo', sec.slug]">
+                  <span class="material-symbols-rounded">description</span>
+                  <span>Resumen ejecutivo (1 pág.)</span>
                 </a>
               </div>
             </div>
 
-            <div class="hero-visual">
-              <um-hero-preview [selectedSlug]="sec.slug" [showSelector]="false" />
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <div class="status-row">
+                  <span class="status-badge" [class]="'status-' + sec.status">
+                    {{ sec.statusLabel }}
+                  </span>
+                  <span class="sector-tag">Módulo B2B · {{ sec.shortName }}</span>
+                </div>
+
+                <h1>{{ sec.name }}</h1>
+                <p class="hero-lead">{{ sec.headline }}</p>
+                <p class="hero-sublead">{{ sec.subheadline }}</p>
+                <p class="hero-focus"><strong>Dirigido a:</strong> {{ sec.focus }}</p>
+
+                <div class="hero-actions">
+                  <a
+                    href="#agendar-sector"
+                    class="btn-primary"
+                    (click)="scrollTo($event, 'agendar-sector')"
+                  >
+                    <span>Agendar demo para {{ sec.shortName }}</span>
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                  </a>
+                  <a
+                    class="btn-outline"
+                    [href]="whatsappUrl(sec)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="material-symbols-rounded">chat</span>
+                    <span>Conversar por WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="hero-visual">
+                <um-hero-preview [selectedSlug]="sec.slug" [showSelector]="false" />
+              </div>
             </div>
           </div>
         </header>
 
-        <!-- Problema operativo + Qué resuelve -->
-        <section class="section" id="capacidades">
+        <!-- 1. Problemas concretos que resuelve -->
+        <section class="section section-white" id="problemas">
           <div class="container">
             <div class="problem-banner">
-              <span class="material-symbols-rounded">warning_amber</span>
+              <span class="material-symbols-rounded">report_problem</span>
               <div>
-                <span class="eyebrow">El problema operativo que eliminas</span>
+                <span class="eyebrow">El cuello de botella que eliminas</span>
                 <p>{{ sec.operationalProblem }}</p>
               </div>
             </div>
 
             <div class="section-head">
-              <span class="section-badge">MÓDULO VERTICAL</span>
-              <h2>Qué resuelve en la operación diaria</h2>
+              <span class="section-badge"> IMPACTO OPERATIVO EN {{ sec.shortName | uppercase }} </span>
+              <h2>Problemas concretos que resuelve en el día a día</h2>
             </div>
 
-            <div class="features-grid">
-              @for (feat of sec.features; track feat; let idx = $index) {
-                <div class="feature-card">
-                  <span class="feature-num">0{{ idx + 1 }}</span>
-                  <p>{{ feat }}</p>
-                </div>
+            <div class="problems-grid">
+              @for (prob of sec.solvedProblems; track prob.title; let idx = $index) {
+                <article class="problem-card">
+                  <span class="prob-num">0{{ idx + 1 }}</span>
+                  <h3>{{ prob.title }}</h3>
+                  <p>{{ prob.detail }}</p>
+                </article>
               }
             </div>
           </div>
         </section>
 
-        <!-- Conexión con la Suite Complementaria -->
-        <section class="section section-mint" id="suite-conectada">
+        <!-- 2. Flujo paso a paso "Escritorio + Móvil" propio del sector -->
+        <section class="section section-porcelain" id="escritorio-movil">
           <div class="container">
             <div class="section-head">
-              <span class="section-badge purple">SUITE COMPLEMENTARIA INTEGRADA</span>
-              <h2>Cómo se conecta con el resto de tu empresa</h2>
+              <span class="section-badge orange">PLANIFICA EN ESCRITORIO · EJECUTA EN MÓVIL</span>
+              <h2>Cómo fluye la operación de {{ sec.shortName }} en tiempo real</h2>
               <p>
-                Tu operación alimenta automáticamente finanzas, seguimiento comercial y proyectos sin doble digitación.
+                Coordinación y terreno trabajan conectados sobre una misma plataforma, sin transcribir chats ni hojas sueltas.
+              </p>
+            </div>
+
+            <div class="flow-steps-grid">
+              @for (step of sec.desktopMobileFlow; track step.phase; let idx = $index) {
+                <article class="flow-step-card">
+                  <div class="flow-step-top">
+                    <span class="flow-phase-pill">Paso {{ idx + 1 }} · {{ step.phase }}</span>
+                    <span class="material-symbols-rounded">{{ step.icon }}</span>
+                  </div>
+                  <h3>{{ step.title }}</h3>
+                  <p>{{ step.detail }}</p>
+                </article>
+              }
+            </div>
+
+            <div class="sector-illustration-banner">
+              <img [src]="sec.illustration" [alt]="sec.illustrationAlt" loading="lazy" />
+              <div class="banner-copy">
+                <span class="banner-kicker">ALCANCE FUNCIONAL DEL MÓDULO</span>
+                <h3>Capacidades clave configuradas para tu equipo</h3>
+                <ul>
+                  @for (feat of sec.features; track feat) {
+                    <li>
+                      <span class="material-symbols-rounded">check_circle</span>
+                      <span>{{ feat }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Módulos transversales conectados -->
+        <section class="section section-white" id="suite-conectada">
+          <div class="container">
+            <div class="section-head">
+              <span class="section-badge">GESTIÓN EMPRESARIAL TRANSVERSAL</span>
+              <h2>Qué áreas administrativas se conectan automáticamente</h2>
+              <p>
+                Cada registro operativo alimenta el control comercial, de proyectos y financiero sin doble digitación.
               </p>
             </div>
 
@@ -131,50 +204,63 @@ import { DemoModalComponent, DemoModalIntent } from '../components/demo-modal/de
                 </div>
               }
             </div>
-          </div>
-        </section>
 
-        <!-- Impacto rápido (Solo en HVAC/R o general) -->
-        <section class="section">
-          <div class="container">
-            <div class="section-head">
-              <span class="section-badge">ANTES VS. CON ACTUAYA</span>
-              <h2>Del desorden en chats a operación trazable</h2>
-            </div>
-
-            <div class="compare-grid">
-              <div class="compare-col traditional">
-                <h3>Operación tradicional (Excel + WhatsApp)</h3>
-                <ul>
-                  @for (row of beforeAfter; track row.traditional) {
-                    <li>
-                      <span class="material-symbols-rounded">close</span>
-                      <span>{{ row.traditional }}</span>
-                    </li>
-                  }
-                </ul>
+            <!-- Resumen de implementación acompañada -->
+            <div class="impl-mini-strip">
+              <div class="impl-mini-title">
+                <strong>Puesta en marcha acompañada en 4 etapas:</strong>
+                <span>No te dejamos solo configurando el sistema.</span>
               </div>
-              <div class="compare-col actuaya">
-                <h3>Operación con ActuaYa</h3>
-                <ul>
-                  @for (row of beforeAfter; track row.actuaya) {
-                    <li>
-                      <span class="material-symbols-rounded">check_circle</span>
-                      <span>{{ row.actuaya }}</span>
-                    </li>
-                  }
-                </ul>
+              <div class="impl-mini-steps">
+                @for (st of implementationSteps; track st.number) {
+                  <div class="mini-step">
+                    <span class="num">{{ st.number }}</span>
+                    <strong>{{ st.title }}</strong>
+                  </div>
+                }
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Otros sectores -->
-        <section class="section section-mint">
+        <!-- 4. Cierre Consultivo Preconfigurado con el Sector -->
+        <section class="closing-sector" id="agendar-sector">
+          <div class="container closing-grid">
+            <div class="closing-copy">
+              <span class="closing-kicker">DEMO CONSULTIVA · {{ sec.shortName | uppercase }}</span>
+              <h2>Evaluemos cómo opera hoy tu empresa y cómo adaptamos ActuaYa.</h2>
+              <p>
+                En una sesión de 25 minutos revisamos tu flujo actual, tus archivos en Excel y te mostramos la sincronía escritorio + móvil aplicada a <strong>{{ sec.shortName }}</strong>.
+              </p>
+
+              <div class="closing-quick-links">
+                <a
+                  class="btn-wa-light"
+                  [href]="whatsappUrl(sec)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="material-symbols-rounded">chat</span>
+                  <span>WhatsApp directo ({{ contact.whatsappDisplay }})</span>
+                </a>
+                <a class="btn-pdf-light" [routerLink]="['/resumen-ejecutivo', sec.slug]">
+                  <span class="material-symbols-rounded">picture_as_pdf</span>
+                  <span>Ficha ejecutiva de 1 página</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <um-b2b-lead-form [selectedSectorName]="sec.shortName" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegación a otros sectores -->
+        <section class="section section-porcelain">
           <div class="container">
-            <div class="section-head">
-              <span class="section-badge">CATÁLOGO MULTI-SECTOR</span>
-              <h2>Explora otros verticales en ActuaYa</h2>
+            <div class="section-head compact">
+              <h2>Explora otros sectores configurables en ActuaYa</h2>
             </div>
             <div class="other-sectors">
               @for (other of otherSectors(sec.slug); track other.slug) {
@@ -189,28 +275,9 @@ import { DemoModalComponent, DemoModalIntent } from '../components/demo-modal/de
             </div>
           </div>
         </section>
-
-        <!-- CTA Final -->
-        <section class="closing">
-          <div class="container closing-box">
-            <h2>Pon en marcha {{ sec.shortName }} en tu empresa</h2>
-            <p>
-              Revisamos tus formatos actuales, tus Excels y el flujo de tu equipo en un diagnóstico gratuito de 20 minutos.
-            </p>
-            <div class="closing-actions">
-              <button type="button" class="btn-primary" (click)="openDemo(sec.status === 'disponible' ? 'piloto' : 'demo')">
-                Agendar diagnóstico gratuito
-                <span class="material-symbols-rounded">arrow_forward</span>
-              </button>
-              <a class="btn-outline" [href]="whatsappUrl(sec)" target="_blank" rel="noopener noreferrer">
-                Hablar con un asesor ({{ contact.whatsappDisplay }})
-              </a>
-            </div>
-          </div>
-        </section>
       }
 
-      <!-- Footer -->
+      <!-- Footer B2B limpio -->
       <footer class="footer">
         <div class="container footer-inner">
           <a routerLink="/" class="footer-logo">
@@ -221,43 +288,36 @@ import { DemoModalComponent, DemoModalIntent } from '../components/demo-modal/de
             <span>·</span>
             <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
             <span>·</span>
-            <a [href]="advisorWhatsAppUrl" target="_blank" rel="noopener noreferrer">{{ contact.whatsappDisplay }}</a>
+            <a [href]="advisorWhatsAppUrl" target="_blank" rel="noopener noreferrer">
+              {{ contact.whatsappDisplay }}
+            </a>
           </div>
           <div class="footer-links">
             <a routerLink="/">Inicio</a>
-            <a routerLink="/login">Iniciar sesión</a>
-            <a routerLink="/welcome">Crear cuenta</a>
+            <a routerLink="/resumen-ejecutivo">Resumen ejecutivo</a>
+            <a [routerLink]="headerNav.clientAccessRoute">{{ headerNav.clientAccessLabel }}</a>
           </div>
         </div>
       </footer>
-
-      <um-demo-modal
-        [open]="modalOpen()"
-        [intent]="modalIntent()"
-        [preselectedSector]="sector()?.name || sectors[0].name"
-        [contextLabel]="sector()?.name || ''"
-        (closed)="modalOpen.set(false)"
-      />
     </div>
   `,
   styleUrl: 'sector-detail.scss',
 })
 export class SectorDetailComponent implements OnInit {
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private title = inject(Title);
-  private meta = inject(Meta);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly seo = inject(SeoService);
 
   readonly logoFull = LOGO_FULL;
   readonly logoWhite = LOGO_WHITE;
+  readonly headerNav = HEADER_NAV;
   readonly sectors = SECTORS_DATA;
+  readonly implementationSteps = IMPLEMENTATION_STEPS;
   readonly contact = CONTACT_CONFIG;
-  readonly beforeAfter = BEFORE_AFTER_DATA;
   readonly advisorWhatsAppUrl = buildWhatsAppUrl(CONTACT_CONFIG.defaultAdvisorMessage);
 
-  sector = signal<SectorConfig | undefined>(undefined);
-  modalOpen = signal(false);
-  modalIntent = signal<DemoModalIntent>('demo');
+  readonly sector = signal<SectorConfig | undefined>(undefined);
+  readonly copied = signal(false);
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
@@ -268,10 +328,14 @@ export class SectorDetailComponent implements OnInit {
         return;
       }
       this.sector.set(found);
-      this.title.setTitle(`${found.shortName} | ActuaYa — Software operativo por sector`);
-      this.meta.updateTag({
-        name: 'description',
-        content: `${found.name}: ${found.headline}`,
+      this.copied.set(false);
+
+      this.seo.update({
+        title: found.seoTitle,
+        description: found.seoDescription,
+        ogTitle: `${found.shortName} — Planifica en el escritorio, ejecuta en el móvil | ActuaYa`,
+        ogDescription: found.seoDescription,
+        canonicalUrl: `${CONTACT_CONFIG.domain}/sectores/${found.slug}`,
       });
     });
   }
@@ -284,8 +348,20 @@ export class SectorDetailComponent implements OnInit {
     return buildWhatsAppUrl(sec.whatsappMessage);
   }
 
-  openDemo(intent: DemoModalIntent): void {
-    this.modalIntent.set(intent);
-    this.modalOpen.set(true);
+  copySectorUrl(sec: SectorConfig): void {
+    const url = `${CONTACT_CONFIG.domain}/sectores/${sec.slug}`;
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        this.copied.set(true);
+        setTimeout(() => this.copied.set(false), 2400);
+      });
+    }
+  }
+
+  scrollTo(event: Event, id: string): void {
+    event.preventDefault();
+    if (typeof document !== 'undefined') {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 }

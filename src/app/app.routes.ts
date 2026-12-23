@@ -29,6 +29,25 @@ export const routes: Routes = [
   },
 
   // ═══════════════════════════════════════════
+  // 📄  RESUMEN EJECUTIVO B2B (1 PÁGINA IMPRIMIBLE)
+  // ═══════════════════════════════════════════
+  {
+    path: 'resumen-ejecutivo',
+    pathMatch: 'full',
+    loadComponent: () =>
+      import('./features/home/executive-summary/executive-summary').then(
+        (m) => m.ExecutiveSummaryComponent
+      ),
+  },
+  {
+    path: 'resumen-ejecutivo/:slug',
+    loadComponent: () =>
+      import('./features/home/executive-summary/executive-summary').then(
+        (m) => m.ExecutiveSummaryComponent
+      ),
+  },
+
+  // ═══════════════════════════════════════════
   // 🔐  LOGIN — /login
   // ═══════════════════════════════════════════
   {

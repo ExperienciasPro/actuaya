@@ -126,10 +126,8 @@ export type DemoModalIntent = 'demo' | 'piloto' | 'sector-nuevo' | 'plan';
           }
 
           <div class="modal-foot">
-            <span>¿Ya tienes cuenta en ActuaYa?</span>
-            <a routerLink="/login" (click)="closeModal()">Iniciar sesión</a>
-            <span class="dot">·</span>
-            <a routerLink="/welcome" (click)="closeModal()">Crear cuenta</a>
+            <span>¿Tu empresa ya opera con ActuaYa?</span>
+            <a routerLink="/login" (click)="closeModal()">Acceso clientes</a>
           </div>
         </div>
       </div>
