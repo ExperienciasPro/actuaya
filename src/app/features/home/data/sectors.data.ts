@@ -121,27 +121,27 @@ export function buildWhatsAppUrl(message: string): string {
 // ───────────────────────────────────────────────────────────────
 export const SECTORS_DATA: SectorConfig[] = [
   {
-    slug: 'climatizacion-y-mantenimiento',
-    name: 'Climatización, Refrigeración y Mantenimiento de Equipos',
-    shortName: 'Climatización y Mantenimiento',
-    icon: 'ac_unit',
+    slug: 'mantenimiento-de-equipos',
+    name: 'Mantenimiento de Equipos y Servicio Técnico',
+    shortName: 'Mantenimiento de Equipos',
+    icon: 'build_circle',
     status: 'disponible',
     statusLabel: 'Disponible ahora',
-    focus: 'Empresas de aires acondicionados, refrigeración industrial/comercial y mantenimiento técnico.',
-    headline: 'Control total de tus técnicos en campo, equipos con QR y mantenimientos preventivos.',
+    focus: 'Empresas de mantenimiento industrial y comercial, maquinaria, equipos técnicos, plantas eléctricas, climatización y servicio técnico en campo.',
+    headline: 'Control total de tus técnicos en campo, hojas de vida con QR y mantenimientos preventivos.',
     operationalProblem:
       'Cuando cada técnico lleva el historial en su WhatsApp y los preventivos viven en hojas de Excel, se pierden contratos, se repiten fallas y entregar un informe técnico toma horas.',
     features: [
       'Hoja de vida por equipo con código QR e historial completo de intervenciones.',
       'Programación automática de mantenimientos preventivos para no perder renovaciones.',
       'Órdenes de servicio desde el celular con ficha técnica, fotos de antes/después y firma del cliente.',
-      'Informes técnicos automáticos en PDF listos para enviar por WhatsApp.',
-      'Control de repuestos, gas refrigerante, garantías y técnicos en campo.',
+      'Informes técnicos automáticos en PDF con tu marca listos para enviar por WhatsApp.',
+      'Control de repuestos, insumos, garantías, tiempos de ejecución y técnicos en campo.',
     ],
     suiteConnections: [
       {
         moduleName: 'Finanzas y Contabilidad Operativa',
-        benefit: 'Cada orden cerrada registra mano de obra, repuestos y gas refrigerante para medir la rentabilidad real por contrato o sede.',
+        benefit: 'Cada orden cerrada registra mano de obra, repuestos e insumos para medir la rentabilidad real por contrato o sede.',
       },
       {
         moduleName: 'Marketing y Seguimiento',
@@ -149,16 +149,16 @@ export const SECTORS_DATA: SectorConfig[] = [
       },
       {
         moduleName: 'Project Manager',
-        benefit: 'Organiza instalaciones de sistemas VRF, cuartos fríos o ductería por fases, entregables y responsables.',
+        benefit: 'Organiza montajes, instalaciones técnicas o adecuaciones complejas por fases, entregables y responsables.',
       },
     ],
-    ctaPrimary: 'Ver solución para Mantenimiento y Climatización',
+    ctaPrimary: 'Ver solución para Mantenimiento de Equipos',
     ctaSecondary: 'Postular al Piloto',
     whatsappMessage:
-      'Hola equipo de ActuaYa, tengo una empresa de climatización/mantenimiento de equipos y quiero postular al piloto y ver una demo.',
+      'Hola equipo de ActuaYa, tengo una empresa de mantenimiento de equipos / servicio técnico y quiero postular al piloto y ver una demo.',
     heroPreview: {
-      boardTitle: 'Operación en campo · HVAC/R',
-      boardSubtitle: 'Tablero en vivo · Bucaramanga y área metropolitana',
+      boardTitle: 'Operación en campo · Mantenimiento de Equipos',
+      boardSubtitle: 'Tablero en vivo · Órdenes de trabajo y activos QR',
       metrics: [
         { label: 'Órdenes hoy', value: '14', trend: '9 cerradas', tone: 'green' },
         { label: 'Equipos con QR', value: '328', trend: '100% trazables', tone: 'purple' },
@@ -167,27 +167,27 @@ export const SECTORS_DATA: SectorConfig[] = [
       items: [
         {
           code: 'OT-1048',
-          title: 'Mantenimiento preventivo Chiller 40TR · Clínica Norte',
+          title: 'Mantenimiento preventivo Planta Eléctrica 150kVA · Clínica Norte',
           meta: 'Téc. Andrés Silva · QR #EQ-084 · Firma y fotos listas',
           badge: 'PDF enviado',
           badgeTone: 'green',
         },
         {
           code: 'OT-1049',
-          title: 'Correctivo fuga R-410A · Cuarto frío Planta 2',
-          meta: 'Téc. Camilo Rojas · En ejecución en campo · 2.4 kg gas',
+          title: 'Correctivo compresor industrial · Planta de Producción 2',
+          meta: 'Téc. Camilo Rojas · En ejecución en campo · Repuesto asignado',
           badge: 'En campo',
           badgeTone: 'purple',
         },
         {
           code: 'OT-1052',
-          title: 'Preventivo trimestral 8 Mini-Splits · Hotel San Mateo',
+          title: 'Preventivo trimestral 8 equipos técnicos · Hotel San Mateo',
           meta: 'Programado mañana 8:00 a.m. · Alerta enviada al cliente',
           badge: 'Preventivo',
           badgeTone: 'amber',
         },
       ],
-      footerNote: 'Informe PDF enviado automáticamente por WhatsApp',
+      footerNote: 'Informe técnico PDF enviado automáticamente por WhatsApp',
       syncedModule: 'Sincronizado con Finanzas + Marketing',
     },
   },
@@ -684,7 +684,7 @@ export const FAQ_DATA: FaqItem[] = [
   {
     question: '¿Es un software genérico o realmente está diseñado para mi sector?',
     answer:
-      'En ActuaYa no te obligamos a forzar una herramienta genérica. Diseñamos módulos exclusivos para las reglas y procesos de cada nicho empresarial —como mantenimiento y climatización, inmobiliarias, talleres automotrices, obra menor o gastronomía—, y seguimos incorporando nuevos verticales según las necesidades reales de cada industria.',
+      'En ActuaYa no te obligamos a forzar una herramienta genérica. Diseñamos módulos exclusivos para las reglas y procesos de cada nicho empresarial —como mantenimiento de equipos, restaurantes, comercio retail, inmobiliarias, talleres automotrices u obra menor—, y seguimos incorporando nuevos verticales según las necesidades reales de cada industria.',
   },
   {
     question: '¿Qué pasa si solo necesito el módulo de mi sector y aún no quiero usar Finanzas o Marketing?',
@@ -710,5 +710,6 @@ export const FAQ_DATA: FaqItem[] = [
 
 export function getSectorBySlug(slug: string | null | undefined): SectorConfig | undefined {
   if (!slug) return undefined;
-  return SECTORS_DATA.find((s) => s.slug === slug);
+  const normalized = slug === 'climatizacion-y-mantenimiento' ? 'mantenimiento-de-equipos' : slug;
+  return SECTORS_DATA.find((s) => s.slug === normalized);
 }

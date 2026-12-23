@@ -263,11 +263,11 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
               </div>
 
               <aside class="spotlight-side">
-                @if (sec.slug === 'climatizacion-y-mantenimiento') {
+                @if (sec.slug === 'mantenimiento-de-equipos') {
                   <div class="side-illustration-card">
                     <img
                       src="/assets/images/actuaya-hero-hvac.jpg"
-                      alt="Módulo vertical de mantenimiento de equipos y climatización ActuaYa"
+                      alt="Módulo vertical de mantenimiento de equipos y servicio técnico ActuaYa"
                       loading="lazy"
                     />
                     <div class="side-caption">
@@ -674,7 +674,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             <div class="footer-links-col">
               <h4>Plataforma</h4>
               <ul>
-                <li><a routerLink="/sectores/climatizacion-y-mantenimiento">Mantenimiento y Climatización</a></li>
+                <li><a routerLink="/sectores/mantenimiento-de-equipos">Mantenimiento de Equipos</a></li>
                 <li><a routerLink="/sectores/restaurantes-y-gastronomia">Restaurantes y Gastronomía</a></li>
                 <li><a routerLink="/sectores/comercio-y-retail">Comercio y Retail</a></li>
                 <li><a routerLink="/login">Iniciar sesión</a></li>
