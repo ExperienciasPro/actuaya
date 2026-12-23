@@ -75,6 +75,11 @@ interface PresentationSlide {
       <!-- HEADER / NAVEGACIÓN CONSULTIVA B2B -->
       <!-- ══════════════════════════════════════════════════ -->
       <nav class="nav" [class.scrolled]="isScrolled()" aria-label="Navegación principal">
+        <div
+          class="scroll-progress-bar"
+          aria-hidden="true"
+          [style.transform]="'scaleX(' + scrollProgress() + ')'"
+        ></div>
         <div class="nav-inner">
           <a class="nav-logo" routerLink="/" (click)="closeMobileMenu()">
             <img class="nav-logo-img" [src]="logoFull" alt="ActuaYa" />
@@ -157,14 +162,6 @@ interface PresentationSlide {
                   <span>{{ hero.ctaPrimary }}</span>
                   <span class="material-symbols-rounded">arrow_forward</span>
                 </button>
-                <a
-                  href="#sectores"
-                  class="btn-cta-secondary"
-                  (click)="scrollTo($event, 'sectores')"
-                >
-                  <span>{{ hero.ctaSecondary }}</span>
-                  <span class="material-symbols-rounded">arrow_downward</span>
-                </a>
               </div>
             </div>
 
@@ -258,13 +255,6 @@ interface PresentationSlide {
                     >
                       <span>{{ sec.ctaSecondary }}</span>
                     </button>
-                    <a
-                      class="btn-text-link"
-                      [routerLink]="['/resumen-ejecutivo', sec.slug]"
-                    >
-                      <span class="material-symbols-rounded">picture_as_pdf</span>
-                      <span>Ficha 1 pág. para socios</span>
-                    </a>
                   </div>
                 </div>
 
@@ -293,11 +283,17 @@ interface PresentationSlide {
               </div>
             }
 
-            <!-- Franja consultiva para otros nichos B2B -->
+            <!-- Franja consultiva destacada para otros nichos B2B -->
             <div class="custom-niche-strip">
               <div class="strip-copy">
-                <span class="material-symbols-rounded">tune</span>
-                <div>
+                <div class="strip-icon-wrap" aria-hidden="true">
+                  <span class="material-symbols-rounded">tune</span>
+                </div>
+                <div class="strip-text">
+                  <span class="strip-badge">
+                    <span class="strip-badge-dot"></span>
+                    Módulo a la medida
+                  </span>
                   <strong>{{ customSectorCard.title }}</strong>
                   <p>{{ customSectorCard.description }}</p>
                 </div>
@@ -307,8 +303,8 @@ interface PresentationSlide {
                 class="btn-strip-cta"
                 (click)="openDemoModal('sector-nuevo', 'Otro sector (a la medida)')"
               >
-                {{ customSectorCard.ctaLabel }}
-                <span class="material-symbols-rounded">arrow_forward</span>
+                <span>{{ customSectorCard.ctaLabel }}</span>
+                <span class="material-symbols-rounded btn-strip-arrow">arrow_forward</span>
               </button>
             </div>
           </div>
@@ -823,6 +819,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   );
 
   readonly isScrolled = signal(false);
+  readonly scrollProgress = signal(0);
   readonly mobileMenuOpen = signal(false);
   readonly openFaqIndex = signal<number | null>(0);
   readonly copiedSectorLink = signal(false);
@@ -839,6 +836,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly demoModalContext = signal('');
 
   private scrollHandler?: () => void;
+  private revealObserver?: IntersectionObserver;
 
   ngOnInit(): void {
     this.seo.update({
@@ -865,18 +863,102 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (typeof window === 'undefined') return;
+    this.updateScrollMetrics();
     this.scrollHandler = () => {
-      this.isScrolled.set(window.scrollY > 18);
+      this.updateScrollMetrics();
       if (this.presentationMode()) {
         this.syncActiveSlideFromScroll();
       }
     };
     window.addEventListener('scroll', this.scrollHandler, { passive: true });
+    this.initScrollReveal();
   }
 
   ngOnDestroy(): void {
     if (typeof window !== 'undefined' && this.scrollHandler) {
       window.removeEventListener('scroll', this.scrollHandler);
+    }
+    this.revealObserver?.disconnect();
+  }
+
+  private updateScrollMetrics(): void {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const scrollTop = window.scrollY || 0;
+    this.isScrolled.set(scrollTop > 18);
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    this.scrollProgress.set(ratio);
+  }
+
+  private initScrollReveal(): void {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root: HTMLElement = this.el.nativeElement;
+    const groups: { selector: string; variant: 'sr-up' | 'sr-left' | 'sr-right' | 'sr-scale'; stagger?: number }[] = [
+      { selector: '.section-header', variant: 'sr-up' },
+      { selector: '.selector-head', variant: 'sr-up' },
+      { selector: '.niche-tab', variant: 'sr-up', stagger: 60 },
+      { selector: '.niche-preview-card', variant: 'sr-scale' },
+      { selector: '.custom-niche-strip', variant: 'sr-scale' },
+      { selector: '.contrast-card.is-before', variant: 'sr-left' },
+      { selector: '.contrast-card.is-after', variant: 'sr-right', stagger: 90 },
+      { selector: '.layer-card', variant: 'sr-up', stagger: 90 },
+      { selector: '.transversal-bar', variant: 'sr-up' },
+      { selector: '.transversal-card', variant: 'sr-up', stagger: 60 },
+      { selector: 'um-desktop-mobile-tour', variant: 'sr-scale' },
+      { selector: '.impl-card', variant: 'sr-up', stagger: 75 },
+      { selector: '.fit-card.fit-yes', variant: 'sr-left' },
+      { selector: '.fit-card.fit-no', variant: 'sr-right', stagger: 90 },
+      { selector: '.scenario-card', variant: 'sr-up', stagger: 85 },
+      { selector: '.faq-item', variant: 'sr-up', stagger: 55 },
+      { selector: '.closing-copy', variant: 'sr-left' },
+      { selector: '.closing-form-col', variant: 'sr-right', stagger: 90 },
+      { selector: '.footer-col', variant: 'sr-up', stagger: 65 },
+    ];
+
+    const targets: HTMLElement[] = [];
+
+    for (const group of groups) {
+      const nodes = Array.from(root.querySelectorAll<HTMLElement>(group.selector));
+      nodes.forEach((node, idx) => {
+        if (node.dataset['srInit']) return;
+        node.dataset['srInit'] = '1';
+        node.classList.add('sr-item', group.variant);
+        const delayMs = group.stagger ? Math.min(idx % 6, 5) * group.stagger : 0;
+        if (delayMs > 0) {
+          node.style.setProperty('--sr-delay', `${delayMs}ms`);
+        }
+
+        const rect = node.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          node.classList.add('sr-visible');
+        } else {
+          targets.push(node);
+        }
+      });
+    }
+
+    if (targets.length === 0) return;
+
+    this.revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.classList.add('sr-visible');
+            this.revealObserver?.unobserve(el);
+          }
+        }
+      },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -36px 0px',
+      }
+    );
+
+    for (const node of targets) {
+      this.revealObserver.observe(node);
     }
   }
 
