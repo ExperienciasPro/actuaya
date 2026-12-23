@@ -166,18 +166,6 @@ interface PresentationSlide {
                   <span class="material-symbols-rounded">arrow_downward</span>
                 </a>
               </div>
-
-              @if (!presentationMode()) {
-                <div class="hero-sales-tools">
-                  <a
-                    class="exec-brief-link"
-                    [routerLink]="['/resumen-ejecutivo', activeSector().slug]"
-                  >
-                    <span class="material-symbols-rounded">description</span>
-                    <span>{{ hero.executiveSummaryLinkLabel }}</span>
-                  </a>
-                </div>
-              }
             </div>
 
             <div class="hero-visual">
@@ -187,17 +175,6 @@ interface PresentationSlide {
                   alt="ActuaYa: planeación en escritorio conectada con ejecución móvil por sector empresarial"
                   class="hero-art-img"
                 />
-                <div class="hero-art-bar">
-                  <span class="bar-item">
-                    <span class="material-symbols-rounded">desktop_windows</span>
-                    Planeación en escritorio
-                  </span>
-                  <span class="bar-sep material-symbols-rounded">sync_alt</span>
-                  <span class="bar-item">
-                    <span class="material-symbols-rounded">smartphone</span>
-                    Ejecución en móvil
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -206,23 +183,6 @@ interface PresentationSlide {
           <div class="niche-selector-block" id="sectores">
             <div class="selector-head">
               <span class="selector-kicker">{{ hero.selectorEyebrow }}</span>
-              <button
-                type="button"
-                class="copy-sector-btn"
-                (click)="copyActiveSectorLink()"
-                title="Copiar enlace directo a este sector para compartir por WhatsApp o correo"
-              >
-                <span class="material-symbols-rounded">
-                  {{ copiedSectorLink() ? 'check' : 'content_copy' }}
-                </span>
-                <span>
-                  {{
-                    copiedSectorLink()
-                      ? 'Enlace del sector copiado'
-                      : 'Copiar enlace de ' + activeSector().shortName
-                  }}
-                </span>
-              </button>
             </div>
 
             <div class="niche-tabs" role="tablist" aria-label="Sectores empresariales">
