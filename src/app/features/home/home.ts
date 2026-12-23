@@ -24,7 +24,6 @@ import {
   PlanConfig,
   buildWhatsAppUrl,
 } from './data/sectors.data';
-import { HeroPreviewComponent } from './components/hero-preview/hero-preview';
 import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/demo-modal';
 
 /**
@@ -48,7 +47,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
 @Component({
   selector: 'um-home',
   standalone: true,
-  imports: [RouterLink, CommonModule, HeroPreviewComponent, DemoModalComponent],
+  imports: [RouterLink, CommonModule, DemoModalComponent],
   template: `
     <div class="landing" id="inicio" [class.is-scrolled]="isScrolled()">
       <!-- Capas ambientales con Parallax sutil -->
@@ -156,63 +155,15 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             </div>
           </div>
 
-          <!-- Visual derecho interactivo con switch Tablero / Ecosistema 3D + Parallax -->
+          <!-- Visual derecho: Ilustración editorial 3D multi-sector -->
           <div class="hero-visual reveal-right revealed delay-1">
-            <div class="visual-mode-bar" role="tablist" aria-label="Modo de vista previa">
-              <button
-                type="button"
-                role="tab"
-                class="mode-btn"
-                [class.active]="heroVisualMode() === 'board'"
-                [attr.aria-selected]="heroVisualMode() === 'board'"
-                (click)="heroVisualMode.set('board')"
-              >
-                <span class="material-symbols-rounded">dashboard</span>
-                Explorar por sector
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="mode-btn"
-                [class.active]="heroVisualMode() === 'scene'"
-                [attr.aria-selected]="heroVisualMode() === 'scene'"
-                (click)="heroVisualMode.set('scene')"
-              >
-                <span class="material-symbols-rounded">view_in_ar</span>
-                Ecosistema modular 3D
-              </button>
+            <div class="hero-illustration-stage parallax-card">
+              <img
+                src="/assets/images/actuaya-hero-platform.jpg"
+                alt="Ecosistema modular ActuaYa: plataforma central conectada a módulos para mantenimiento, retail, restaurantes, inmobiliarias y talleres automotrices"
+                class="hero-illustration-img"
+              />
             </div>
-
-            @if (heroVisualMode() === 'board') {
-              <div class="parallax-card">
-                <um-hero-preview
-                  [selectedSlug]="heroPreviewSlug()"
-                  (sectorChange)="onHeroSectorChange($event)"
-                />
-              </div>
-            } @else {
-              <div class="scene-stage parallax-card">
-                <img
-                  src="/assets/images/actuaya-architecture-hub.jpg"
-                  alt="Ecosistema modular ActuaYa: módulos exclusivos por sector conectados con finanzas, marketing y proyectos"
-                  class="scene-img"
-                />
-                <div class="glass-float float-top">
-                  <span class="float-dot"></span>
-                  <div>
-                    <strong>Módulos exclusivos por nicho</strong>
-                    <span>Cada sector opera con sus propios flujos</span>
-                  </div>
-                </div>
-                <div class="glass-float float-bottom">
-                  <span class="material-symbols-rounded">hub</span>
-                  <div>
-                    <strong>Suite conectada en vivo</strong>
-                    <span>Finanzas, marketing, proyectos y equipo</span>
-                  </div>
-                </div>
-              </div>
-            }
           </div>
         </div>
       </header>
@@ -795,8 +746,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   /** Estado reactivo */
   isScrolled = signal(false);
   mobileMenuOpen = signal(false);
-  heroVisualMode = signal<'board' | 'scene'>('board');
-  heroPreviewSlug = signal<string>(SECTORS_DATA[0].slug);
   activeSectorSlug = signal<string>(SECTORS_DATA[0].slug);
   expandedSuiteId = signal<string | null>('finanzas');
   openFaqIndex = signal<number | null>(0);
@@ -812,11 +761,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   });
 
   selectSector(slug: string): void {
-    this.activeSectorSlug.set(slug);
-  }
-
-  onHeroSectorChange(slug: string): void {
-    this.heroPreviewSlug.set(slug);
     this.activeSectorSlug.set(slug);
   }
 
