@@ -1,0 +1,639 @@
+// ═══════════════════════════════════════════════════════════════
+// ActuaYa — Configuración Data-Driven de Sectores y Landing Pública
+// ═══════════════════════════════════════════════════════════════
+// Edita este archivo para activar nuevos sectores, ajustar textos,
+// configurar planes o actualizar los datos de contacto y WhatsApp.
+
+export type SectorStatus = 'disponible' | 'en-despliegue' | 'proximamente';
+
+export interface HeroPreviewMetric {
+  label: string;
+  value: string;
+  trend: string;
+  tone: 'green' | 'purple' | 'amber';
+}
+
+export interface HeroPreviewItem {
+  code: string;
+  title: string;
+  meta: string;
+  badge: string;
+  badgeTone: 'green' | 'purple' | 'amber' | 'slate';
+}
+
+export interface HeroPreviewData {
+  boardTitle: string;
+  boardSubtitle: string;
+  metrics: HeroPreviewMetric[];
+  items: HeroPreviewItem[];
+  footerNote: string;
+  syncedModule: string;
+}
+
+export interface SectorSuiteConnection {
+  moduleName: string;
+  benefit: string;
+}
+
+export interface SectorConfig {
+  slug: string;
+  name: string;
+  shortName: string;
+  icon: string;
+  status: SectorStatus;
+  statusLabel: string;
+  focus: string;
+  headline: string;
+  operationalProblem: string;
+  features: string[];
+  suiteConnections: SectorSuiteConnection[];
+  ctaPrimary: string;
+  ctaSecondary: string;
+  whatsappMessage: string;
+  heroPreview: HeroPreviewData;
+}
+
+export interface ComplementaryModule {
+  id: string;
+  icon: string;
+  name: string;
+  tag: string;
+  description: string;
+  highlights: string[];
+}
+
+export interface IntegrationFlow {
+  id: string;
+  triggerIcon: string;
+  triggerLabel: string;
+  triggerArea: string;
+  resultIcon: string;
+  resultLabel: string;
+  resultArea: string;
+}
+
+export interface ComparisonPoint {
+  traditional: string;
+  actuaya: string;
+}
+
+export interface PlanConfig {
+  id: string;
+  name: string;
+  badge?: string;
+  recommended?: boolean;
+  subtitle: string;
+  priceLabel?: string; // Opcional: ej. 'Desde $XXX.XXX / mes' si deciden mostrar precios luego
+  priceNote: string;
+  features: string[];
+  ctaLabel: string;
+  whatsappMessage: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+// ───────────────────────────────────────────────────────────────
+// DATOS DE CONTACTO Y WHATSAPP (Centralizados para fácil edición)
+// ───────────────────────────────────────────────────────────────
+export const CONTACT_CONFIG = {
+  brandName: 'ActuaYa',
+  domain: 'https://actuaya.co',
+  whatsappNumber: '573212718350', // Código de país (57) + número sin espacios
+  whatsappDisplay: '+57 321 271 8350',
+  email: 'contacto@actuaya.co',
+  location: 'Bucaramanga, Colombia — Cobertura nacional',
+  defaultDemoMessage:
+    'Hola equipo de ActuaYa, quiero agendar una demostración para conocer cómo funciona la plataforma en mi sector.',
+  defaultAdvisorMessage:
+    'Hola, quiero hablar con un asesor de ActuaYa sobre una solución operativa para mi empresa.',
+} as const;
+
+export function buildWhatsAppUrl(message: string): string {
+  const encoded = encodeURIComponent(message);
+  return `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encoded}`;
+}
+
+// ───────────────────────────────────────────────────────────────
+// CATÁLOGO DE SECTORES EMPRESARIALES (Data-Driven)
+// ───────────────────────────────────────────────────────────────
+export const SECTORS_DATA: SectorConfig[] = [
+  {
+    slug: 'climatizacion-y-mantenimiento',
+    name: 'Climatización, Refrigeración y Mantenimiento de Equipos',
+    shortName: 'Climatización y Mantenimiento',
+    icon: 'ac_unit',
+    status: 'disponible',
+    statusLabel: 'Disponible ahora',
+    focus: 'Empresas de aires acondicionados, refrigeración industrial/comercial y mantenimiento técnico.',
+    headline: 'Control total de tus técnicos en campo, equipos con QR y mantenimientos preventivos.',
+    operationalProblem:
+      'Cuando cada técnico lleva el historial en su WhatsApp y los preventivos viven en hojas de Excel, se pierden contratos, se repiten fallas y entregar un informe técnico toma horas.',
+    features: [
+      'Hoja de vida por equipo con código QR e historial completo de intervenciones.',
+      'Programación automática de mantenimientos preventivos para no perder renovaciones.',
+      'Órdenes de servicio desde el celular con ficha técnica, fotos de antes/después y firma del cliente.',
+      'Informes técnicos automáticos en PDF listos para enviar por WhatsApp.',
+      'Control de repuestos, gas refrigerante, garantías y técnicos en campo.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Cada orden cerrada registra mano de obra, repuestos y gas refrigerante para medir la rentabilidad real por contrato o sede.',
+      },
+      {
+        moduleName: 'Marketing y Seguimiento',
+        benefit: 'Dispara recordatorios automáticos a tus clientes cuando un equipo cumple su ciclo de mantenimiento preventivo.',
+      },
+      {
+        moduleName: 'Project Manager',
+        benefit: 'Organiza instalaciones de sistemas VRF, cuartos fríos o ductería por fases, entregables y responsables.',
+      },
+    ],
+    ctaPrimary: 'Ver solución para Mantenimiento y Climatización',
+    ctaSecondary: 'Postular al Piloto',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, tengo una empresa de climatización/mantenimiento de equipos y quiero postular al piloto y ver una demo.',
+    heroPreview: {
+      boardTitle: 'Operación en campo · HVAC/R',
+      boardSubtitle: 'Tablero en vivo · Bucaramanga y área metropolitana',
+      metrics: [
+        { label: 'Órdenes hoy', value: '14', trend: '9 cerradas', tone: 'green' },
+        { label: 'Equipos con QR', value: '328', trend: '100% trazables', tone: 'purple' },
+        { label: 'Preventivos próx.', value: '11', trend: 'Próximos 7 días', tone: 'amber' },
+      ],
+      items: [
+        {
+          code: 'OT-1048',
+          title: 'Mantenimiento preventivo Chiller 40TR · Clínica Norte',
+          meta: 'Téc. Andrés Silva · QR #EQ-084 · Firma y fotos listas',
+          badge: 'PDF enviado',
+          badgeTone: 'green',
+        },
+        {
+          code: 'OT-1049',
+          title: 'Correctivo fuga R-410A · Cuarto frío Planta 2',
+          meta: 'Téc. Camilo Rojas · En ejecución en campo · 2.4 kg gas',
+          badge: 'En campo',
+          badgeTone: 'purple',
+        },
+        {
+          code: 'OT-1052',
+          title: 'Preventivo trimestral 8 Mini-Splits · Hotel San Mateo',
+          meta: 'Programado mañana 8:00 a.m. · Alerta enviada al cliente',
+          badge: 'Preventivo',
+          badgeTone: 'amber',
+        },
+      ],
+      footerNote: 'Informe PDF enviado automáticamente por WhatsApp',
+      syncedModule: 'Sincronizado con Finanzas + Marketing',
+    },
+  },
+  {
+    slug: 'inmobiliarias-y-propiedades',
+    name: 'Inmobiliarias y Administración de Propiedades',
+    shortName: 'Inmobiliarias',
+    icon: 'apartment',
+    status: 'en-despliegue',
+    statusLabel: 'Próximamente / Acceso anticipado',
+    focus: 'Inmobiliarias, administradores de arriendos y gestores de portafolios de inmuebles.',
+    headline: 'Centraliza contratos, vencimientos, propietarios y arreglos locativos sin planillas paralelas.',
+    operationalProblem:
+      'Administrar decenas o cientos de inmuebles entre Excel, correos y chats genera olvidos en incrementos de canon, demoras en liquidaciones y reclamos sin seguimiento.',
+    features: [
+      'Inventario estructurado de inmuebles con ficha técnica, fotografías y estado de ocupación.',
+      'Gestión centralizada de propietarios, inquilinos y codeudores con historial documental.',
+      'Control de contratos, vencimientos, prórrogas e incrementos anuales de canon.',
+      'Liquidaciones claras para propietarios y control de recaudos por inmueble.',
+      'Tickets de arreglos locativos con asignación a proveedores y evidencia de cierre.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Controla recaudos, comisiones de administración y gastos de reparaciones por cada propiedad.',
+      },
+      {
+        moduleName: 'Marketing y Seguimiento',
+        benefit: 'Automatiza alertas de renovación de contratos y seguimiento a interesados en inmuebles disponibles.',
+      },
+      {
+        moduleName: 'Productividad y Equipos',
+        benefit: 'Asigna entregas, inventarios de entrada/salida y visitas comerciales con responsables claros.',
+      },
+    ],
+    ctaPrimary: 'Solicitar acceso anticipado',
+    ctaSecondary: 'Hablar con un asesor',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, administro inmuebles/inmobiliaria y me interesa acceder anticipadamente al módulo sectorial.',
+    heroPreview: {
+      boardTitle: 'Gestión de portafolio · Inmobiliarias',
+      boardSubtitle: 'Vista preliminar · Acceso anticipado',
+      metrics: [
+        { label: 'Inmuebles activos', value: '142', trend: '96% ocupados', tone: 'green' },
+        { label: 'Contratos por vencer', value: '8', trend: 'Próximos 30 días', tone: 'amber' },
+        { label: 'Tickets locativos', value: '5', trend: '3 en proceso', tone: 'purple' },
+      ],
+      items: [
+        {
+          code: 'INM-214',
+          title: 'Apto 602 Edificio Mirador · Renovación anual IPC',
+          meta: 'Propietario: C. Mendoza · Contrato vence en 18 días',
+          badge: 'Alerta activa',
+          badgeTone: 'amber',
+        },
+        {
+          code: 'LOC-089',
+          title: 'Ticket plomería · Local 104 Centro Comercial',
+          meta: 'Proveedor asignado · Evidencia fotográfica cargada',
+          badge: 'En gestión',
+          badgeTone: 'purple',
+        },
+        {
+          code: 'LIQ-042',
+          title: 'Corte de liquidaciones propietarios · Mes actual',
+          meta: '128 liquidaciones listas para envío automático',
+          badge: 'Listo',
+          badgeTone: 'green',
+        },
+      ],
+      footerNote: 'Vencimientos y liquidaciones conectados en un mismo panel',
+      syncedModule: 'Sincronizado con Finanzas + Seguimiento',
+    },
+  },
+  {
+    slug: 'talleres-automotrices',
+    name: 'Talleres Automotrices y Servitecas',
+    shortName: 'Talleres Automotrices',
+    icon: 'directions_car',
+    status: 'proximamente',
+    statusLabel: 'Próximamente',
+    focus: 'Talleres mecánicos, servitecas, centros de diagnóstico y mantenimiento de flotas.',
+    headline: 'Recepción digital por placa, trazabilidad en patio y alertas que hacen volver al cliente.',
+    operationalProblem:
+      'Órdenes en papel, cotizaciones que tardan en aprobarse y clientes que no saben en qué estado va su vehículo frenan la rotación del patio y la recompra.',
+    features: [
+      'Recepción fotográfica del vehículo en celular para evitar reclamos por daños previos.',
+      'Historial técnico completo por placa, kilometraje y servicios realizados.',
+      'Cotizaciones rápidas con aprobación del cliente por WhatsApp antes de intervenir.',
+      'Control visual del estado de cada vehículo en patio y técnico asignado.',
+      'Alertas automáticas de próximo mantenimiento por fecha o kilometraje estimado.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Conoce margen real por orden de taller separando repuestos de mano de obra.',
+      },
+      {
+        moduleName: 'Marketing y Seguimiento',
+        benefit: 'Recuerda al cliente su cambio de aceite, frenos o sincronización antes de que vaya a otro taller.',
+      },
+    ],
+    ctaPrimary: 'Notificarme cuando abra acceso',
+    ctaSecondary: 'Contarnos tu operación',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, tengo un taller automotriz/serviteca y quiero enterarme del lanzamiento de este módulo.',
+    heroPreview: {
+      boardTitle: 'Control de patio · Taller Automotriz',
+      boardSubtitle: 'Vista preliminar · En hoja de ruta',
+      metrics: [
+        { label: 'Vehículos en patio', value: '12', trend: '4 por entregar', tone: 'purple' },
+        { label: 'Cotizaciones env.', value: '7', trend: '5 aprobadas', tone: 'green' },
+        { label: 'Alertas km/fecha', value: '24', trend: 'Clientes esta semana', tone: 'amber' },
+      ],
+      items: [
+        {
+          code: 'KLM-482',
+          title: 'Toyota Hilux 2022 · Mantenimiento 40.000 km',
+          meta: 'Recepción con 8 fotos · Cotización aprobada por WhatsApp',
+          badge: 'En elevador',
+          badgeTone: 'purple',
+        },
+        {
+          code: 'JTR-915',
+          title: 'Mazda CX-5 · Cambio pastillas y rectificación',
+          meta: 'Control de calidad completado · Listo para entrega',
+          badge: 'Listo',
+          badgeTone: 'green',
+        },
+      ],
+      footerNote: 'Historial por placa y avisos de recompra automatizados',
+      syncedModule: 'Sincronizado con Finanzas + Marketing',
+    },
+  },
+  {
+    slug: 'instalaciones-y-obra-menor',
+    name: 'Instalaciones y Obra Menor',
+    shortName: 'Instalaciones y Obra',
+    icon: 'engineering',
+    status: 'proximamente',
+    statusLabel: 'Próximamente',
+    focus: 'Empresas de instalaciones eléctricas, redes, seguridad electrónica, drywall, vidrio y remodelaciones.',
+    headline: 'Cotiza con precisión, controla cada fase en obra y cierra con actas de entrega respaldadas.',
+    operationalProblem:
+      'Sin control entre lo cotizado y lo ejecutado en campo, los sobrecostos en materiales, retrasos en cuadrillas y entregas sin acta firmada se comen la utilidad del proyecto.',
+    features: [
+      'Cotizaciones ágiles por materiales, medidas y mano de obra con margen visible.',
+      'Cronogramas de ejecución por fases, hitos y cuadrillas en campo.',
+      'Actas de entrega digitales con evidencia fotográfica y firma del cliente.',
+      'Seguimiento de garantías, pólizas y pendientes de posventa por obra.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Project Manager',
+        benefit: 'Convierte cada cotización aprobada en un cronograma por etapas con responsables y fechas límite.',
+      },
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Compara el presupuesto inicial contra compras reales de material y anticipos cobrados.',
+      },
+    ],
+    ctaPrimary: 'Notificarme cuando abra acceso',
+    ctaSecondary: 'Contarnos tu operación',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, tengo una empresa de instalaciones/obra menor y me interesa el módulo sectorial.',
+    heroPreview: {
+      boardTitle: 'Control de proyectos · Instalaciones',
+      boardSubtitle: 'Vista preliminar · En hoja de ruta',
+      metrics: [
+        { label: 'Obras activas', value: '6', trend: '2 en entrega', tone: 'purple' },
+        { label: 'Margen promedio', value: '28%', trend: 'Sobre presupuesto', tone: 'green' },
+        { label: 'Garantías vigentes', value: '19', trend: 'Con acta firmada', tone: 'amber' },
+      ],
+      items: [
+        {
+          code: 'OBR-308',
+          title: 'Red eléctrica y CCTV · Bodega Industrial Girón',
+          meta: 'Fase 3/4 · Cuadrilla B · Avance 78% con registro fotográfico',
+          badge: 'En cronograma',
+          badgeTone: 'green',
+        },
+        {
+          code: 'OBR-311',
+          title: 'Adecuación oficinas · Piso 4 Torre Empresarial',
+          meta: 'Acta parcial firmada · Corte de facturación listo',
+          badge: 'Acta firmada',
+          badgeTone: 'purple',
+        },
+      ],
+      footerNote: 'Presupuesto, avance en obra y actas de entrega en un solo flujo',
+      syncedModule: 'Sincronizado con Project Manager + Finanzas',
+    },
+  },
+  {
+    slug: 'restaurantes-y-gastronomia',
+    name: 'Restaurantes y Gastronomía',
+    shortName: 'Restaurantes',
+    icon: 'restaurant',
+    status: 'proximamente',
+    statusLabel: 'Próximamente',
+    focus: 'Restaurantes, cocinas ocultas, cafés y negocios gastronómicos que buscan proteger su margen.',
+    headline: 'Controla el costo real de cada plato, tus insumos y mermas antes de que afecten la caja.',
+    operationalProblem:
+      'Vender mucho no garantiza rentabilidad cuando suben los insumos, no se costean recetas actualizadas y las mermas diarias pasan desapercibidas.',
+    features: [
+      'Control de recetas estándar y costo real por plato actualizado con el precio de compra.',
+      'Gestión de insumos críticos, inventarios por cocina y alertas de reposición.',
+      'Registro diario de mermas y desperdicios para identificar fugas de margen.',
+      'Control de compras, órdenes a proveedores y variación histórica de precios.',
+    ],
+    suiteConnections: [
+      {
+        moduleName: 'Finanzas y Contabilidad Operativa',
+        benefit: 'Cruza ventas diarias con el costo real de materia prima y compras a proveedores.',
+      },
+      {
+        moduleName: 'Productividad y Equipos',
+        benefit: 'Estandariza checklists de apertura, cierre e inventario por turno en cocina y salón.',
+      },
+    ],
+    ctaPrimary: 'Notificarme cuando abra acceso',
+    ctaSecondary: 'Contarnos tu operación',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, tengo un negocio de restaurantes/gastronomía y quiero conocer cuándo estará disponible el módulo.',
+    heroPreview: {
+      boardTitle: 'Costos e insumos · Gastronomía',
+      boardSubtitle: 'Vista preliminar · En hoja de ruta',
+      metrics: [
+        { label: 'Food cost real', value: '29.4%', trend: 'Meta <= 32%', tone: 'green' },
+        { label: 'Insumos bajo mín.', value: '4', trend: 'Orden sugerida', tone: 'amber' },
+        { label: 'Recetas costeadas', value: '64', trend: 'Margen al día', tone: 'purple' },
+      ],
+      items: [
+        {
+          code: 'REC-018',
+          title: 'Lomo en reducción · Alerta alza proveedor +9%',
+          meta: 'Costo actual $14.800 · Margen bruto 66%',
+          badge: 'Revisar costo',
+          badgeTone: 'amber',
+        },
+        {
+          code: 'INV-104',
+          title: 'Cierre de inventario y merma · Cocina Principal',
+          meta: 'Merma del día 1.2% · Orden de compra lista',
+          badge: 'Controlado',
+          badgeTone: 'green',
+        },
+      ],
+      footerNote: 'Recetas, compras y mermas conectadas con tu rentabilidad diaria',
+      syncedModule: 'Sincronizado con Finanzas + Equipos',
+    },
+  },
+];
+
+export const CUSTOM_SECTOR_CARD = {
+  title: '¿Tu sector tiene una operación específica?',
+  description:
+    'Diseñamos módulos a la medida para sectores empresariales con procesos operativos propios. Cuéntanos cómo opera tu empresa.',
+  ctaLabel: 'Proponer mi sector',
+  whatsappMessage:
+    'Hola equipo de ActuaYa, quiero proponer un módulo a la medida para la operación de mi sector empresarial.',
+};
+
+// ───────────────────────────────────────────────────────────────
+// MODELO NÚCLEO VERTICAL + SUITE COMPLEMENTARIA
+// ───────────────────────────────────────────────────────────────
+export const COMPLEMENTARY_MODULES: ComplementaryModule[] = [
+  {
+    id: 'finanzas',
+    icon: 'account_balance_wallet',
+    name: 'Finanzas y Contabilidad Operativa',
+    tag: 'Rentabilidad real',
+    description:
+      'Conoce la rentabilidad real por contrato, servicio o sede sin doble digitación.',
+    highlights: ['Flujo de caja operativo', 'Costos y márgenes por servicio', 'Control de presupuestos'],
+  },
+  {
+    id: 'marketing',
+    icon: 'campaign',
+    name: 'Marketing y Seguimiento',
+    tag: 'Retención y ventas',
+    description:
+      'Automatiza recordatorios de mantenimientos, renovaciones y reactivación de clientes.',
+    highlights: ['Alertas de recompra y preventivos', 'Pipeline de oportunidades', 'Seguimiento a cotizaciones'],
+  },
+  {
+    id: 'proyectos',
+    icon: 'view_kanban',
+    name: 'Project Manager',
+    tag: 'Ejecución por hitos',
+    description:
+      'Controla instalaciones complejas, obras por hitos y entregas por etapas.',
+    highlights: ['Tablero visual por fases', 'Responsables y fechas límite', 'Avance en tiempo real'],
+  },
+  {
+    id: 'productividad',
+    icon: 'task_alt',
+    name: 'Productividad y Equipos',
+    tag: 'Control diario',
+    description:
+      'Organiza tareas internas, responsables y metas en el mismo lugar.',
+    highlights: ['Metas e indicadores clave', 'Tareas operativas en celular', 'Seguimiento de equipo'],
+  },
+];
+
+export const INTEGRATION_FLOWS: IntegrationFlow[] = [
+  {
+    id: 'flow-finanzas',
+    triggerIcon: 'build_circle',
+    triggerLabel: 'Orden cerrada en campo',
+    triggerArea: 'Módulo Sectorial',
+    resultIcon: 'payments',
+    resultLabel: 'Ingreso y costo reflejados en Finanzas',
+    resultArea: 'Finanzas Operativas',
+  },
+  {
+    id: 'flow-marketing',
+    triggerIcon: 'event_repeat',
+    triggerLabel: 'Equipo cumple 4 meses sin revisión',
+    triggerArea: 'Hoja de Vida / QR',
+    resultIcon: 'notifications_active',
+    resultLabel: 'Recordatorio automático desde Marketing',
+    resultArea: 'Marketing y Seguimiento',
+  },
+  {
+    id: 'flow-proyectos',
+    triggerIcon: 'architecture',
+    triggerLabel: 'Instalación de gran proyecto',
+    triggerArea: 'Operación Comercial',
+    resultIcon: 'view_kanban',
+    resultLabel: 'Cronograma y responsables en Project Manager',
+    resultArea: 'Project Manager',
+  },
+];
+
+// ───────────────────────────────────────────────────────────────
+// COMPARATIVA: ANTES VS. CON ACTUAYA
+// ───────────────────────────────────────────────────────────────
+export const BEFORE_AFTER_DATA: ComparisonPoint[] = [
+  {
+    traditional: 'Historial perdido cuando un técnico se va o cambia de celular.',
+    actuaya: 'Cada equipo o activo tiene hoja de vida trazable con código QR e historial permanente.',
+  },
+  {
+    traditional: 'Mantenimientos preventivos olvidados que hacen perder renovaciones y contratos.',
+    actuaya: 'Alertas automáticas de mantenimientos preventivos antes de cada vencimiento.',
+  },
+  {
+    traditional: 'Informes técnicos lentos hechos a mano en Word o pegando fotos por WhatsApp.',
+    actuaya: 'Informe profesional en PDF al instante con el logo de tu empresa, fotos y firma del cliente.',
+  },
+  {
+    traditional: 'Sin claridad real de cuánto deja cada contrato, visita o técnico al final del mes.',
+    actuaya: 'Control real de tiempos, repuestos, costos y márgenes conectado con tus finanzas.',
+  },
+];
+
+// ───────────────────────────────────────────────────────────────
+// MODALIDADES DE IMPLEMENTACIÓN Y PLANES
+// ───────────────────────────────────────────────────────────────
+export const PLANS_DATA: PlanConfig[] = [
+  {
+    id: 'sectorial',
+    name: 'Plan Sectorial',
+    subtitle: 'Ideal para ordenar la operación de campo de inmediato.',
+    priceLabel: 'Según volumen de operación',
+    priceNote: 'Definimos el alcance exacto en un diagnóstico gratuito de 20 minutos.',
+    features: [
+      'Módulo vertical completo de tu industria (órdenes, activos/QR e informes PDF).',
+      'App operativa móvil para técnicos o equipo en campo.',
+      'Indicadores clave de cumplimiento, tiempos y servicios.',
+      'Portal o envío directo de reportes a tus clientes.',
+    ],
+    ctaLabel: 'Cotizar Plan Sectorial',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, me interesa cotizar el Plan Sectorial para ordenar la operación de mi empresa.',
+  },
+  {
+    id: 'integral',
+    name: 'Plan Empresa Integral',
+    badge: 'Recomendado',
+    recommended: true,
+    subtitle: 'Conecta tu operación diaria con las finanzas, ventas y proyectos de tu empresa.',
+    priceLabel: 'Operación + Gestión conectada',
+    priceNote: 'Un solo ecosistema sin doble digitación entre áreas.',
+    features: [
+      'Todo lo incluido en el Plan Sectorial.',
+      'Finanzas y Contabilidad Operativa conectadas a cada orden o contrato.',
+      'Marketing y Seguimiento automático de preventivos y renovaciones.',
+      'Project Manager y Productividad para instalaciones y tareas del equipo.',
+    ],
+    ctaLabel: 'Solicitar demo Integral',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, me interesa el Plan Empresa Integral (módulo sectorial + suite complementaria).',
+  },
+  {
+    id: 'medida',
+    name: 'Implementación a la Medida',
+    badge: 'Empresas Fundadoras',
+    subtitle: 'Acompañamiento llave en mano para migrar tus Excels y adaptar formatos a tu marca.',
+    priceLabel: 'Programa Empresas Fundadoras',
+    priceNote: 'Cupos limitados con acompañamiento directo del equipo de producto.',
+    features: [
+      'Migración asistida de tus bases actuales de clientes y equipos en Excel.',
+      'Parametrización de formatos técnicos, checklists e informes PDF con tu marca.',
+      'Capacitación práctica a coordinadores y técnicos en campo.',
+      'Prioridad en ajustes y módulos específicos para tu operación.',
+    ],
+    ctaLabel: 'Postular a Empresas Fundadoras',
+    whatsappMessage:
+      'Hola equipo de ActuaYa, quiero postular al Programa Empresas Fundadoras / Implementación a la Medida.',
+  },
+];
+
+// ───────────────────────────────────────────────────────────────
+// PREGUNTAS FRECUENTES
+// ───────────────────────────────────────────────────────────────
+export const FAQ_DATA: FaqItem[] = [
+  {
+    question: '¿Es un software genérico o se adapta a cómo trabaja mi empresa?',
+    answer:
+      'ActuaYa parte de un módulo diseñado específicamente para el lenguaje y flujo real de tu sector —por ejemplo, equipos con QR, órdenes de servicio, técnicos en campo e informes PDF en climatización y mantenimiento—. Además, parametrizamos checklists, tipos de servicio y formatos de informe con la imagen de tu empresa.',
+  },
+  {
+    question: '¿Qué pasa si solo necesito el módulo de mi sector y aún no quiero usar Finanzas o Marketing?',
+    answer:
+      'Puedes empezar únicamente con el módulo operativo de tu sector (Plan Sectorial). La plataforma es modular: cuando tu equipo ya tenga ordenada la operación diaria, activas Finanzas, Marketing o Project Manager en el mismo entorno sin migrar datos.',
+  },
+  {
+    question: '¿Mis técnicos o equipo en campo pueden usarlo desde el celular?',
+    answer:
+      'Sí. La operación de campo está pensada para el celular del técnico: recibe sus órdenes del día, escanea el QR del equipo, llena la ficha técnica, toma fotos de antes y después, recoge la firma del cliente y genera el informe PDF listo para compartir por WhatsApp.',
+  },
+  {
+    question: '¿Cómo pasamos la información que hoy tenemos en Excel?',
+    answer:
+      'Te acompañamos en el arranque para importar tus clientes, sedes, equipos y contratos desde tus archivos actuales de Excel, sin frenar tu operación diaria. En pocos días ya puedes operar con historial centralizado.',
+  },
+  {
+    question: '¿Cómo puedo solicitar un módulo para un sector que aún no aparece activo?',
+    answer:
+      'Puedes usar el botón «Proponer mi sector» o escribirnos directamente por WhatsApp. Evaluamos los procesos operativos críticos de tu industria y te indicamos si aplica para acceso anticipado o desarrollo dentro del Programa Empresas Fundadoras.',
+  },
+];
+
+export function getSectorBySlug(slug: string | null | undefined): SectorConfig | undefined {
+  if (!slug) return undefined;
+  return SECTORS_DATA.find((s) => s.slug === slug);
+}

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════
-// ActuaYa — SCSS Mixins
+// ActuaYa — SCSS Mixins (Glass, Neumorphism & Precision UI)
 // ═══════════════════════════════════════════
 
 @use 'variables' as *;
@@ -79,27 +79,44 @@
   transition: $properties $transition-base;
 }
 
-// — Card style —
+// — Card style (Soft Architectural Elevation) —
 @mixin card($padding: $spacing-lg) {
-  background: $color-bg-secondary;
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid $color-border-subtle;
   border-radius: $radius-lg;
   padding: $padding;
-  box-shadow: $shadow-sm;
+  box-shadow: $shadow-neu-soft;
   @include smooth;
 
   &:hover {
-    border-color: $color-border-default;
+    border-color: rgba($color-brand-navy, 0.18);
     box-shadow: $shadow-md;
   }
 }
 
-// — Glass effect —
+// — Modern Glassmorphism Surface —
 @mixin glass($bg: $color-surface-glass) {
   background: $bg;
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid $color-border-subtle;
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid $color-glass-border;
+  box-shadow: $shadow-inset, $shadow-sm;
+}
+
+// — Soft Neumorphism Surface (Raised) —
+@mixin neu-surface($radius: $radius-lg) {
+  background: linear-gradient(145deg, #ffffff 0%, #f1f4fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: $radius;
+  box-shadow: $shadow-neu-raised;
+}
+
+// — Soft Neumorphism Well (Inset) —
+@mixin neu-inset($radius: $radius-md) {
+  background: #edf1f8;
+  border: 1px solid rgba(14, 29, 86, 0.06);
+  border-radius: $radius;
+  box-shadow: $shadow-neu-inset;
 }
 
 // — Button base —
@@ -108,9 +125,9 @@
   align-items: center;
   justify-content: center;
   gap: $spacing-sm;
-  padding: $spacing-sm $spacing-md;
+  padding: 10px $spacing-md;
   border-radius: $radius-md;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.875rem;
   line-height: 1;
   cursor: pointer;
@@ -125,17 +142,16 @@
   }
 }
 
-// — Primary button —
+// — Primary button (ActuaYa Cobalt Navy) —
 @mixin button-primary {
   @include button-base;
-  background: $color-accent-primary;
+  background: linear-gradient(135deg, $color-accent-primary 0%, $color-brand-navy-light 100%);
   color: #fff;
   box-shadow: $shadow-glow-primary;
 
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, $color-accent-primary 85%, white);
     transform: translateY(-1px);
-    box-shadow: 0 0 30px $color-accent-primary-glow;
+    box-shadow: 0 10px 26px rgba(26, 49, 140, 0.32);
   }
 
   &:active:not(:disabled) {
@@ -143,17 +159,31 @@
   }
 }
 
+// — Action CTA button (ActuaYa Vibrant Orange "ya.") —
+@mixin button-action {
+  @include button-base;
+  background: linear-gradient(135deg, $color-brand-orange 0%, $color-brand-orange-light 100%);
+  color: #fff;
+  box-shadow: $shadow-glow-orange;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(244, 121, 15, 0.38);
+  }
+}
+
 // — Ghost button —
 @mixin button-ghost {
   @include button-base;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.78);
   color: $color-text-secondary;
   border: 1px solid $color-border-default;
+  box-shadow: $shadow-sm;
 
   &:hover:not(:disabled) {
-    background: $color-bg-hover;
-    color: $color-text-primary;
-    border-color: $color-border-strong;
+    background: #ffffff;
+    color: $color-brand-navy;
+    border-color: rgba($color-brand-navy, 0.3);
   }
 }
 
@@ -171,7 +201,7 @@
   }
 }
 
-// — Scrollbar (dark theme) —
+// — Scrollbar —
 @mixin custom-scrollbar($width: 6px) {
   &::-webkit-scrollbar {
     width: $width;
@@ -183,11 +213,11 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: $color-border-default;
+    background: rgba(14, 29, 86, 0.16);
     border-radius: $radius-full;
 
     &:hover {
-      background: $color-border-strong;
+      background: rgba(14, 29, 86, 0.3);
     }
   }
 }
@@ -195,20 +225,21 @@
 // — Focus ring —
 @mixin focus-ring {
   &:focus-visible {
-    outline: 2px solid $color-accent-primary;
+    outline: 2px solid $color-brand-orange;
     outline-offset: 2px;
   }
 }
 
-// — Input style —
+// — Input style (Soft Neumorphic Inset) —
 @mixin input-base {
   width: 100%;
   padding: 10px $spacing-md;
-  background: $color-bg-tertiary;
+  background: #F4F6FB;
   border: 1px solid $color-border-default;
   border-radius: $radius-md;
   color: $color-text-primary;
   font-size: 0.875rem;
+  box-shadow: inset 2px 2px 5px rgba(14, 29, 86, 0.04);
   @include smooth;
   @include focus-ring;
 
@@ -217,8 +248,9 @@
   }
 
   &:focus {
-    border-color: $color-accent-primary;
-    box-shadow: 0 0 0 3px $color-accent-primary-glow;
+    background: #ffffff;
+    border-color: $color-brand-navy;
+    box-shadow: 0 0 0 3px rgba(26, 49, 140, 0.14);
     outline: none;
   }
 }
@@ -227,11 +259,11 @@
 @mixin badge($bg: $color-accent-primary, $color: #fff) {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: $radius-full;
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.025em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   background: $bg;
   color: $color;
 }

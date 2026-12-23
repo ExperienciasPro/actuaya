@@ -1,11 +1,11 @@
 {
-  "name": "ActuaYa — Productividad con Enfoque",
+  "name": "ActuaYa — Software operativo por sector empresarial",
   "short_name": "ActuaYa",
-  "description": "Tu plataforma de productividad y gestión empresarial. Planifica en el escritorio, ejecuta en el móvil.",
+  "description": "Plataforma tecnológica modular especializada por sectores empresariales: mantenimiento y climatización, operación en campo, finanzas, marketing y proyectos.",
   "start_url": "/m/today",
   "display": "standalone",
-  "background_color": "#1B2B6B",
-  "theme_color": "#1B2B6B",
+  "background_color": "#F4F6FB",
+  "theme_color": "#1A318C",
   "orientation": "portrait",
   "icons": [
     {

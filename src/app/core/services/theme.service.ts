@@ -45,14 +45,12 @@ export interface IconPack {
 }
 
 export const COLOR_PALETTES: ColorPalette[] = [
-  { id: 'default', name: 'ActuaYa Classic', preview: ['#e8f5e9','#2e7d32','#6c5ce7','#00cec9'], sidebarBg: '#eef2e6', sidebarText: '#3c4a2f', sidebarActive: '#2e7d32', accent: '#6c5ce7', accentLight: '#f0ecff' },
-  { id: 'ocean', name: 'Océano Profundo', preview: ['#e3f2fd','#1565c0','#0288d1','#00bcd4'], sidebarBg: '#e3f2fd', sidebarText: '#1a2a3a', sidebarActive: '#1565c0', accent: '#0288d1', accentLight: '#e1f5fe' },
-  { id: 'sunset', name: 'Atardecer Cálido', preview: ['#fff3e0','#e65100','#ff6d00','#ff9100'], sidebarBg: '#fff3e0', sidebarText: '#3e2723', sidebarActive: '#e65100', accent: '#ff6d00', accentLight: '#fff8e1' },
-  { id: 'royal', name: 'Púrpura Real', preview: ['#f3e5f5','#6a1b9a','#8e24aa','#ab47bc'], sidebarBg: '#f3e5f5', sidebarText: '#311b42', sidebarActive: '#6a1b9a', accent: '#8e24aa', accentLight: '#f3e5f5' },
-  { id: 'forest', name: 'Bosque Natural', preview: ['#e8f5e9','#2e7d32','#43a047','#66bb6a'], sidebarBg: '#e8f5e9', sidebarText: '#1b3a1b', sidebarActive: '#2e7d32', accent: '#43a047', accentLight: '#e8f5e9' },
-  { id: 'midnight', name: 'Medianoche', preview: ['#263238','#37474f','#546e7a','#78909c'], sidebarBg: '#263238', sidebarText: '#cfd8dc', sidebarActive: '#78909c', accent: '#546e7a', accentLight: '#37474f' },
-  { id: 'coral', name: 'Coral Fresco', preview: ['#fce4ec','#c62828','#ef5350','#e57373'], sidebarBg: '#fce4ec', sidebarText: '#3e1a1a', sidebarActive: '#c62828', accent: '#ef5350', accentLight: '#ffebee' },
-  { id: 'mint', name: 'Menta Suave', preview: ['#e0f2f1','#00695c','#00897b','#4db6ac'], sidebarBg: '#e0f2f1', sidebarText: '#1a3a35', sidebarActive: '#00695c', accent: '#00897b', accentLight: '#e0f2f1' },
+  { id: 'default', name: 'ActuaYa Oficial (Cobalto + Naranja)', preview: ['#F4F6FB','#1A318C','#F4790F','#0E1D56'], sidebarBg: '#EEF2FA', sidebarText: '#1E2D52', sidebarActive: '#1A318C', accent: '#1A318C', accentLight: '#E8EEFF' },
+  { id: 'actuaya-orange', name: 'ActuaYa Energía (Naranja Acción)', preview: ['#FFF6EE','#F4790F','#1A318C','#D66000'], sidebarBg: '#FFF7F0', sidebarText: '#3A2412', sidebarActive: '#D66000', accent: '#F4790F', accentLight: '#FFF1E4' },
+  { id: 'ocean', name: 'Océano Técnico', preview: ['#EEF5FC','#1558B0','#1E6CE0','#0EA5E9'], sidebarBg: '#EEF5FC', sidebarText: '#162844', sidebarActive: '#1558B0', accent: '#1E6CE0', accentLight: '#E3F0FF' },
+  { id: 'midnight', name: 'Marino Ejecutivo', preview: ['#0E1D56','#1A318C','#F4790F','#2E4FC4'], sidebarBg: '#0E1D56', sidebarText: '#D6E0FA', sidebarActive: '#FF9436', accent: '#1A318C', accentLight: '#1E3278' },
+  { id: 'forest', name: 'Operación Verde', preview: ['#EDF7F3','#0E7A53','#109E6B','#34B887'], sidebarBg: '#EDF7F3', sidebarText: '#143328', sidebarActive: '#0E7A53', accent: '#109E6B', accentLight: '#E2F5ED' },
+  { id: 'slate', name: 'Acero Minimal', preview: ['#F1F4F9','#334155','#475569','#F4790F'], sidebarBg: '#F1F4F9', sidebarText: '#1E293B', sidebarActive: '#334155', accent: '#334155', accentLight: '#E2E8F0' },
 ];
 
 export const ICON_PACKS: IconPack[] = [

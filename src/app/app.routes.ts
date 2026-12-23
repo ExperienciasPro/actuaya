@@ -18,6 +18,17 @@ export const routes: Routes = [
   },
 
   // ═══════════════════════════════════════════
+  // 🏭  SOLUCIONES POR SECTOR — /sectores/:slug
+  // ═══════════════════════════════════════════
+  {
+    path: 'sectores/:slug',
+    loadComponent: () =>
+      import('./features/home/sector-detail/sector-detail').then(
+        (m) => m.SectorDetailComponent
+      ),
+  },
+
+  // ═══════════════════════════════════════════
   // 🔐  LOGIN — /login
   // ═══════════════════════════════════════════
   {

@@ -1,252 +1,562 @@
-import { Component, signal, AfterViewInit, OnDestroy, ElementRef, inject } from '@angular/core';
+import {
+  Component,
+  signal,
+  computed,
+  AfterViewInit,
+  OnDestroy,
+  ElementRef,
+  inject,
+  NgZone,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LOGO_FULL, LOGO_WHITE } from '../../core/constants/logo.constants';
+import {
+  SECTORS_DATA,
+  CUSTOM_SECTOR_CARD,
+  COMPLEMENTARY_MODULES,
+  INTEGRATION_FLOWS,
+  BEFORE_AFTER_DATA,
+  PLANS_DATA,
+  FAQ_DATA,
+  CONTACT_CONFIG,
+  SectorConfig,
+  PlanConfig,
+  buildWhatsAppUrl,
+} from './data/sectors.data';
+import { HeroPreviewComponent } from './components/hero-preview/hero-preview';
+import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/demo-modal';
 
 /**
  * ═══════════════════════════════════════════════════════════════
- * HomeComponent — ActuaYa Landing Page
+ * HomeComponent — Frontend Público ActuaYa (SaaS Vertical Modular)
  * ═══════════════════════════════════════════════════════════════
  *
- * Sections:
- *   1. Navbar (fixed, glassmorphism)
- *   2. Hero
- *   3. Pain Points
- *   4. Modules (signal-driven category filter)
- *   5. Two Views / Differentiator
- *   6. Target Audience
- *   7. CTA / Closing
- *   8. Footer
+ * Identidad alineada al logotipo oficial ActuaYa:
+ *   • Azul Cobalto Real (#1A318C) — "actúa"
+ *   • Naranja Acción (#F4790F)    — "ya."
+ *   • Porcelana Arquitectónica (#F4F6FB)
  *
- * Animations:
- *   - IntersectionObserver-based scroll reveal (.reveal, .reveal-left,
- *     .reveal-right, .reveal-scale) with stagger delays (.delay-1..4)
- *
- * ═══════════════════════════════════════════════════════════════
+ * Técnicas visuales:
+ *   • Glassmorphism (navbar flotante, badges de telemetría, paneles)
+ *   • Soft Neumorphism (tabs táctiles, pozos métricos, tarjetas)
+ *   • Scroll Parallax ligero (--scroll-y vía rAF)
+ *   • Text Reveal editorial con máscara de línea
+ *   • Expand fluido (CSS grid-template-rows 0fr -> 1fr)
+ *   • 3 ilustraciones 3D a medida en paleta oficial
  */
-
-interface ModuleItem {
-  emoji: string;
-  title: string;
-  description: string;
-}
-
-interface ModuleCategory {
-  key: string;
-  icon: string;
-  label: string;
-  count: number;
-  modules: ModuleItem[];
-}
-
 @Component({
   selector: 'um-home',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, HeroPreviewComponent, DemoModalComponent],
   template: `
-    <div class="landing">
+    <div class="landing" id="inicio" [class.is-scrolled]="isScrolled()">
+      <!-- Capas ambientales con Parallax sutil -->
+      <div class="parallax-backdrop" aria-hidden="true">
+        <div class="blueprint-grid"></div>
+        <div class="ambient-orb orb-navy"></div>
+        <div class="ambient-orb orb-orange"></div>
+      </div>
+
       <!-- ══════════════════════════════════════ -->
-      <!-- NAV BAR -->
+      <!-- SECCIÓN 1: NAVBAR (GLASSMORPHISM) -->
       <!-- ══════════════════════════════════════ -->
-      <nav class="nav">
+      <nav class="nav" [class.scrolled]="isScrolled()" aria-label="Navegación principal">
         <div class="nav-inner">
-          <a class="nav-logo" routerLink="/">
+          <a class="nav-logo" routerLink="/" (click)="closeMobileMenu()">
             <img class="nav-logo-img" [src]="logoFull" alt="ActuaYa" />
           </a>
 
           <div class="nav-links">
-            <a href="#modulos">Módulos</a>
-            <a href="#vistas">Vistas</a>
-            <a href="#para-quien">Para quién</a>
+            <a href="#sectores" (click)="scrollTo($event, 'sectores')">Sectores</a>
+            <a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">Cómo funciona</a>
+            <a href="#modulos-complementarios" (click)="scrollTo($event, 'modulos-complementarios')">Módulos complementarios</a>
+            <a href="#planes" (click)="scrollTo($event, 'planes')">Planes</a>
           </div>
 
           <div class="nav-actions">
             <a class="btn-nav-login" routerLink="/login">Iniciar sesión</a>
-            <a class="btn-nav-cta" routerLink="/welcome">Empieza Gratis</a>
+            <button type="button" class="btn-nav-cta" (click)="openDemoModal('demo')">
+              Solicitar demo
+            </button>
+            <button
+              type="button"
+              class="nav-burger"
+              [attr.aria-expanded]="mobileMenuOpen()"
+              aria-label="Abrir menú de navegación"
+              (click)="toggleMobileMenu()"
+            >
+              <span class="material-symbols-rounded">{{ mobileMenuOpen() ? 'close' : 'menu' }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-drawer-wrap" [class.is-open]="mobileMenuOpen()">
+          <div class="mobile-drawer">
+            <a href="#sectores" (click)="scrollTo($event, 'sectores')">Sectores</a>
+            <a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">Cómo funciona</a>
+            <a href="#modulos-complementarios" (click)="scrollTo($event, 'modulos-complementarios')">Módulos complementarios</a>
+            <a href="#planes" (click)="scrollTo($event, 'planes')">Planes</a>
+            <a href="#faq" (click)="scrollTo($event, 'faq')">Preguntas frecuentes</a>
+            <div class="mobile-drawer-actions">
+              <a class="btn-outline-full" routerLink="/login" (click)="closeMobileMenu()">Iniciar sesión</a>
+              <button type="button" class="btn-primary-full" (click)="closeMobileMenu(); openDemoModal('demo')">
+                Solicitar demo
+              </button>
+            </div>
           </div>
         </div>
       </nav>
 
       <!-- ══════════════════════════════════════ -->
-      <!-- HERO SECTION -->
+      <!-- SECCIÓN 2: HERO (PROPUESTA VERTICAL) -->
       <!-- ══════════════════════════════════════ -->
-      <section class="hero" id="inicio">
-        <div class="hero-bg"></div>
-        <div class="hero-particles">
-          <span class="particle p1"></span>
-          <span class="particle p2"></span>
-          <span class="particle p3"></span>
-          <span class="particle p4"></span>
-          <span class="particle p5"></span>
-          <span class="particle p6"></span>
-          <span class="particle p7"></span>
-          <span class="particle p8"></span>
-        </div>
-        <div class="hero-inner">
-          <div class="hero-content reveal">
-            <span class="hero-badge pulse-anim">✨ App web multipropósito</span>
-            <h1>
-              Construye la plataforma que tu negocio necesita.
-              <span class="gradient-pink">Sin pagar de más.</span>
+      <header class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-badge reveal revealed">
+              <span class="badge-dot"></span>
+              Software operativo diseñado para tu sector
+            </span>
+
+            <h1 class="hero-title">
+              <span class="line-mask"><span class="line-in d1">Tecnología a la medida</span></span>
+              <span class="line-mask"><span class="line-in d2">de la operación de tu</span></span>
+              <span class="line-mask"><span class="line-in d3 brand-highlight">sector empresarial.</span></span>
             </h1>
-            <p class="hero-desc">
-              ACTUAYA se adapta a ti. Elige tus módulos, planifica desde tu computador y recibe guía diaria en tu celular para alcanzar tus objetivos.
+
+            <p class="hero-subtitle reveal revealed delay-1">
+              Deja atrás los Excels sueltos y el desorden en WhatsApp. En ActuaYa diseñamos módulos específicos para la operación real de tu industria —empezando por mantenimiento y climatización—, conectados con finanzas, marketing y proyectos en una sola plataforma.
             </p>
-            <div class="hero-actions">
-              <a class="btn-primary-lg" routerLink="/welcome">
-                Crea tu App a Medida Hoy
-                <span>→</span>
+
+            <div class="hero-actions reveal revealed delay-2">
+              <a class="btn-action-lg" href="#sectores" (click)="scrollTo($event, 'sectores')">
+                Explorar soluciones por sector
+                <span class="material-symbols-rounded">arrow_downward</span>
               </a>
-              <a class="btn-outline-lg" href="#modulos">
-                Ver módulos ↓
-              </a>
-            </div>
-          </div>
-          <!-- La ilustración de fondo se maneja directamente en el CSS del hero container para fundirse e integrarse a la derecha -->
-          <div class="hero-spacer"></div>
-        </div>
-
-      </section>
-
-      <!-- ══════════════════════════════════════ -->
-      <!-- PAIN POINTS SECTION -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="pain-points">
-        <div class="pain-inner">
-          <div class="pain-text reveal-left">
-            <h2>
-              ¿Cansado de pagar por software complejo con funciones que
-              <span class="highlight-green">nunca usas</span>?
-            </h2>
-            <p>
-              La mayoría de las herramientas para pymes son rígidas, costosas y difíciles de implementar.
-              Te obligan a adaptar tu negocio a su sistema. El resultado: frustración, pérdida de tiempo
-              y una suscripción mensual que no justifica su valor.
-            </p>
-            <div class="pain-cards mt-4">
-              <div class="pain-card">
-                <span class="pain-emoji">🤯</span>
-                <span class="pain-label">Interfaces complejas</span>
-              </div>
-              <div class="pain-card">
-                <span class="pain-emoji">🎆</span>
-                <span class="pain-label">Funciones que no necesitas</span>
-              </div>
-              <div class="pain-card">
-                <span class="pain-emoji">👩‍🏫</span>
-                <span class="pain-label">Implementación eterna</span>
-              </div>
-              <div class="pain-card">
-                <span class="pain-emoji">🧳</span>
-                <span class="pain-label">Sin flexibilidad</span>
-              </div>
-            </div>
-          </div>
-          <div class="pain-visual reveal-right delay-2">
-            <div class="floating-wrapper-slow">
-              <img src="/assets/images/pain_points_illustration.webp" alt="Software Complejo" class="pain-img" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-        <p class="pain-cta reveal">Es hora de <strong><u>cambiar las reglas del juego.</u></strong></p>
-      </section>
-
-      <!-- ══════════════════════════════════════ -->
-      <!-- MODULES SECTION -->
-      <!-- ══════════════════════════════════════ -->
-      <section class="modules" id="modulos">
-        <div class="modules-inner">
-          <div class="section-header reveal">
-            <span class="section-badge green">26 MÓDULOS · 7 CATEGORÍAS</span>
-            <h2>Activa solo lo que necesitas. <span class="gradient-green">Nada más.</span></h2>
-            <p>
-              Tu negocio es único. Con ACTUAYA armas tu propia plataforma eligiendo módulos por área.
-              Si tu negocio cambia, tu app evoluciona contigo.
-            </p>
-          </div>
-
-          <!-- Category Tabs -->
-          <div class="category-tabs reveal delay-1">
-            @for (cat of categories; track cat.key) {
-              <button
-                class="cat-tab"
-                [class.active]="activeCategory() === cat.key"
-                (click)="setCategory(cat.key)"
-              >
-                {{ cat.icon }} {{ cat.label }} ({{ cat.count }})
+              <button type="button" class="btn-neu-lg" (click)="openDemoModal('demo')">
+                <span class="material-symbols-rounded">calendar_month</span>
+                Agendar demostración
               </button>
-            }
+            </div>
+
+            <div class="hero-proof reveal revealed delay-3">
+              <div class="proof-chip">
+                <span class="material-symbols-rounded">qr_code_2</span>
+                <span>Hojas de vida con QR</span>
+              </div>
+              <div class="proof-chip">
+                <span class="material-symbols-rounded">smartphone</span>
+                <span>App técnicos en campo</span>
+              </div>
+              <div class="proof-chip">
+                <span class="material-symbols-rounded">picture_as_pdf</span>
+                <span>PDF automático por WhatsApp</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Module Cards -->
-          <div class="module-grid reveal delay-2">
-            @for (mod of activeModules(); track mod.title) {
-              <div class="module-card">
-                <span class="module-emoji">{{ mod.emoji }}</span>
-                <div class="module-info">
-                  <h4>{{ mod.title }}</h4>
-                  <p>{{ mod.description }}</p>
+          <!-- Visual derecho interactivo con switch Tablero / Ecosistema 3D + Parallax -->
+          <div class="hero-visual reveal-right revealed delay-1">
+            <div class="visual-mode-bar" role="tablist" aria-label="Modo de vista previa">
+              <button
+                type="button"
+                role="tab"
+                class="mode-btn"
+                [class.active]="heroVisualMode() === 'board'"
+                [attr.aria-selected]="heroVisualMode() === 'board'"
+                (click)="heroVisualMode.set('board')"
+              >
+                <span class="material-symbols-rounded">dashboard</span>
+                Tablero operativo en vivo
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="mode-btn"
+                [class.active]="heroVisualMode() === 'scene'"
+                [attr.aria-selected]="heroVisualMode() === 'scene'"
+                (click)="heroVisualMode.set('scene')"
+              >
+                <span class="material-symbols-rounded">view_in_ar</span>
+                Operación HVAC/R + QR
+              </button>
+            </div>
+
+            @if (heroVisualMode() === 'board') {
+              <div class="parallax-card">
+                <um-hero-preview
+                  [selectedSlug]="heroPreviewSlug()"
+                  (sectorChange)="onHeroSectorChange($event)"
+                />
+              </div>
+            } @else {
+              <div class="scene-stage parallax-card">
+                <img
+                  src="/assets/images/actuaya-hero-hvac.jpg"
+                  alt="Equipo de climatización HVAC con código QR y reporte técnico móvil ActuaYa"
+                  class="scene-img"
+                />
+                <div class="glass-float float-top">
+                  <span class="float-dot"></span>
+                  <div>
+                    <strong>QR #EQ-084 escaneado</strong>
+                    <span>Hoja de vida y último preventivo al día</span>
+                  </div>
+                </div>
+                <div class="glass-float float-bottom">
+                  <span class="material-symbols-rounded">picture_as_pdf</span>
+                  <div>
+                    <strong>Informe PDF enviado</strong>
+                    <span>Fotos antes/después + firma del cliente</span>
+                  </div>
                 </div>
               </div>
             }
           </div>
+        </div>
+      </header>
 
-          <div class="modules-cta reveal delay-3">
-            <a class="btn-primary-lg" routerLink="/welcome">
-              Arma tu plataforma ahora
-              <span>→</span>
-            </a>
+      <!-- ══════════════════════════════════════ -->
+      <!-- SECCIÓN 3: SOLUCIONES POR SECTOR -->
+      <!-- ══════════════════════════════════════ -->
+      <section class="section section-porcelain" id="sectores">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge orange">SOLUCIONES POR SECTOR EMPRESARIAL</span>
+            <h2 class="reveal-heading">
+              <span class="line-mask"><span>El software que habla el idioma real de tu industria.</span></span>
+            </h2>
+            <p>
+              Arrancamos con nuestro módulo operativo para climatización y mantenimiento técnico —disponible hoy— y escalamos nuevos verticales conectados al mismo ecosistema.
+            </p>
+          </div>
+
+          <!-- Selector neumórfico por pestañas -->
+          <div class="sector-tabs reveal delay-1" role="tablist" aria-label="Sectores empresariales">
+            @for (sec of sectors; track sec.slug) {
+              <button
+                type="button"
+                role="tab"
+                class="sector-tab"
+                [class.active]="activeSectorSlug() === sec.slug"
+                [class.is-available]="sec.status === 'disponible'"
+                [attr.aria-selected]="activeSectorSlug() === sec.slug"
+                (click)="selectSector(sec.slug)"
+              >
+                <span class="material-symbols-rounded tab-icon">{{ sec.icon }}</span>
+                <span class="tab-copy">
+                  <span class="tab-name">{{ sec.shortName }}</span>
+                  <span class="tab-status" [class]="'st-' + sec.status">{{ sec.statusLabel }}</span>
+                </span>
+              </button>
+            }
+          </div>
+
+          <!-- Panel protagonista con Glass + Neumorphism + Ilustración HVAC -->
+          @if (activeSector(); as sec) {
+            <div class="sector-spotlight reveal delay-2" role="tabpanel">
+              <div class="spotlight-main">
+                <div class="spotlight-top">
+                  <span class="status-pill" [class]="'status-' + sec.status">
+                    @if (sec.status === 'disponible') {
+                      <span class="pulse-dot"></span>
+                    }
+                    {{ sec.statusLabel }}
+                  </span>
+                  <span class="spotlight-focus">{{ sec.focus }}</span>
+                </div>
+
+                <h3>{{ sec.name }}</h3>
+                <p class="spotlight-problem">{{ sec.operationalProblem }}</p>
+
+                <div class="spotlight-features">
+                  <h4>Qué resuelve en tu operación diaria:</h4>
+                  <ul>
+                    @for (feat of sec.features; track feat) {
+                      <li>
+                        <span class="feat-check material-symbols-rounded">check_circle</span>
+                        <span>{{ feat }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+
+                <div class="spotlight-actions">
+                  @if (sec.status === 'disponible') {
+                    <a class="btn-navy-lg" [routerLink]="['/sectores', sec.slug]">
+                      {{ sec.ctaPrimary }}
+                      <span class="material-symbols-rounded">arrow_forward</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-action-outline-lg"
+                      (click)="openDemoModal('piloto', sec.name, sec.ctaSecondary)"
+                    >
+                      {{ sec.ctaSecondary }}
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn-action-lg"
+                      (click)="openDemoModal('demo', sec.name, sec.ctaPrimary)"
+                    >
+                      {{ sec.ctaPrimary }}
+                      <span class="material-symbols-rounded">arrow_forward</span>
+                    </button>
+                    <a class="btn-neu-lg" [routerLink]="['/sectores', sec.slug]">
+                      Ver alcance del módulo
+                    </a>
+                  }
+                </div>
+              </div>
+
+              <aside class="spotlight-side">
+                @if (sec.slug === 'climatizacion-y-mantenimiento') {
+                  <div class="side-illustration-card">
+                    <img
+                      src="/assets/images/actuaya-hero-hvac.jpg"
+                      alt="Módulo vertical de mantenimiento de equipos y climatización ActuaYa"
+                      loading="lazy"
+                    />
+                    <div class="side-caption">
+                      <span class="material-symbols-rounded">qr_code_scanner</span>
+                      <span>Trazabilidad por equipo desde el primer servicio</span>
+                    </div>
+                  </div>
+                }
+
+                <div class="side-card">
+                  <span class="side-eyebrow">Conexión automática con la Suite</span>
+                  <h4>Cómo se integra con tus áreas de gestión</h4>
+                  <div class="side-connections">
+                    @for (conn of sec.suiteConnections; track conn.moduleName) {
+                      <div class="side-conn-item">
+                        <span class="material-symbols-rounded">hub</span>
+                        <div>
+                          <strong>{{ conn.moduleName }}</strong>
+                          <p>{{ conn.benefit }}</p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </aside>
+            </div>
+          }
+
+          <!-- Tarjeta final «¿Tu sector tiene una operación específica?» -->
+          <div class="custom-sector-banner reveal delay-3">
+            <div class="custom-sector-copy">
+              <span class="custom-icon material-symbols-rounded">tune</span>
+              <div>
+                <h3>{{ customSector.title }}</h3>
+                <p>{{ customSector.description }}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-navy-lg"
+              (click)="openDemoModal('sector-nuevo', 'Otro sector (a la medida)', customSector.ctaLabel)"
+            >
+              {{ customSector.ctaLabel }}
+              <span class="material-symbols-rounded">arrow_forward</span>
+            </button>
           </div>
         </div>
       </section>
 
       <!-- ══════════════════════════════════════ -->
-      <!-- TWO VIEWS / DIFFERENTIATOR SECTION -->
+      <!-- SECCIÓN 4: NÚCLEO VERTICAL + SUITE -->
       <!-- ══════════════════════════════════════ -->
-      <section class="views" id="vistas">
-        <div class="views-inner">
+      <section class="section section-white" id="como-funciona">
+        <div class="container">
           <div class="section-header reveal">
-            <span class="section-badge green">EL DIFERENCIADOR</span>
-            <h2>Dos vistas. Un solo objetivo: <span class="gradient-pink">Tu éxito.</span></h2>
+            <span class="section-badge navy">ARQUITECTURA MODULAR CONECTADA</span>
+            <h2 class="reveal-heading">
+              <span class="line-mask"><span>Núcleo Vertical + Suite Complementaria</span></span>
+            </h2>
+            <p>
+              Primero ordenas el corazón operativo de tu sector. Luego conectas finanzas, marketing y proyectos sobre la misma información, sin volver a digitar nada.
+            </p>
           </div>
 
-          <div class="views-grid">
-            <!-- Desktop Card -->
-            <div class="view-card desktop reveal-left delay-1">
-              <div class="view-card-top blue"></div>
-              <div class="view-card-body">
-                <span class="view-badge blue">💻 COMPUTADOR</span>
-                <h3>El Centro de Comando</h3>
-                <p>
-                  Diseñado para la estrategia. Aquí es donde gestionas tus módulos, configuras tu semana,
-                  programas tareas, estableces recordatorios y analizas el panorama completo de tu empresa
-                  con total comodidad.
-                </p>
-                <ul class="view-features">
-                  <li>📊 Dashboard con KPIs en tiempo real</li>
-                  <li>🎯 Gestión de metas y objetivos</li>
-                  <li>📈 Pipeline comercial visual</li>
-                  <li>🗂️ Tablero de proyectos Kanban</li>
-                </ul>
+          <!-- Ilustración editorial 3D de la arquitectura con Parallax -->
+          <div class="arch-visual-stage reveal delay-1">
+            <div class="arch-visual-frame parallax-media">
+              <img
+                src="/assets/images/actuaya-architecture-hub.jpg"
+                alt="Arquitectura modular ActuaYa: núcleo vertical sectorial conectado con finanzas, marketing, proyectos y equipos"
+                loading="lazy"
+              />
+            </div>
+            <div class="arch-core-overlay">
+              <span class="layer-step">CAPA 1 · EL CORAZÓN DE TU NEGOCIO</span>
+              <h3>Módulo Sectorial (Operación diaria en campo y oficina)</h3>
+              <p>
+                Opera el día a día exacto de tu industria con tu mismo lenguaje y flujos: órdenes de servicio, técnicos en campo, hojas de vida de equipos, contratos y actas de entrega.
+              </p>
+              <div class="layer-pills">
+                <span>Órdenes de servicio</span>
+                <span>Equipos con QR</span>
+                <span>Preventivos automáticos</span>
+                <span>Informes PDF</span>
+                <span>Técnicos y garantías</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conector bidireccional -->
+          <div class="layer-connector reveal delay-1" aria-hidden="true">
+            <div class="connector-line"></div>
+            <div class="connector-pill">
+              <span class="material-symbols-rounded">sync</span>
+              <span>Sincronización en tiempo real · Cero doble digitación</span>
+            </div>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- Capa 2: Suite Complementaria con tarjetas Expandibles -->
+          <div class="layer-suite reveal delay-2" id="modulos-complementarios">
+            <div class="suite-head">
+              <div>
+                <span class="layer-step secondary">CAPA 2 · GESTIÓN EMPRESARIAL CONECTADA</span>
+                <h3>Herramientas complementarias integradas a tu operación</h3>
+                <p>Haz clic en cada módulo para expandir cómo se conecta con tu operación diaria.</p>
               </div>
             </div>
 
-            <!-- Mobile Card -->
-            <div class="view-card mobile reveal-right delay-2">
-              <div class="view-card-top rainbow"></div>
-              <div class="view-card-body">
-                <span class="view-badge rainbow">📱 CELULAR</span>
-                <h3>Tu Coach de Bolsillo</h3>
-                <p>
-                  Diseñado para la acción. Una interfaz limpia, práctica y libre de distracciones. Tu celular
-                  se convierte en un asistente personal que conoce tus metas, te recuerda qué sigue y te acompaña
-                  en el día a día para asegurarse de que las cumplas.
-                </p>
-                <ul class="view-features">
-                  <li>🔥 Enfoque del día: tus 5 prioridades</li>
-                  <li>🧠 Recordatorios inteligentes</li>
-                  <li>✅ Checklist diario simplificado</li>
-                  <li>💬 Acceso rápido a WhatsApp</li>
+            <div class="suite-grid">
+              @for (mod of complementaryModules; track mod.id) {
+                <article
+                  class="suite-card"
+                  [class.is-expanded]="expandedSuiteId() === mod.id"
+                  (click)="toggleSuiteExpand(mod.id)"
+                  tabindex="0"
+                  role="button"
+                  [attr.aria-expanded]="expandedSuiteId() === mod.id"
+                  (keydown.enter)="toggleSuiteExpand(mod.id)"
+                  (keydown.space)="$event.preventDefault(); toggleSuiteExpand(mod.id)"
+                >
+                  <div class="suite-card-top">
+                    <span class="suite-icon material-symbols-rounded">{{ mod.icon }}</span>
+                    <span class="suite-tag">{{ mod.tag }}</span>
+                  </div>
+                  <h4>{{ mod.name }}</h4>
+                  <p>{{ mod.description }}</p>
+
+                  <div class="suite-expand-hint">
+                    <span>{{ expandedSuiteId() === mod.id ? 'Ocultar detalle' : 'Ver capacidades' }}</span>
+                    <span class="material-symbols-rounded">expand_more</span>
+                  </div>
+
+                  <div class="expand-box" [class.open]="expandedSuiteId() === mod.id">
+                    <div class="expand-box-inner">
+                      <ul class="suite-highlights">
+                        @for (hl of mod.highlights; track hl) {
+                          <li>{{ hl }}</li>
+                        }
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          </div>
+
+          <!-- 3 Micro-flujos visuales concretos -->
+          <div class="flows-block reveal delay-2">
+            <h3 class="flows-title">Así se conectan en la práctica</h3>
+            <div class="flows-grid">
+              @for (flow of integrationFlows; track flow.id) {
+                <div class="flow-card">
+                  <div class="flow-node trigger">
+                    <span class="material-symbols-rounded">{{ flow.triggerIcon }}</span>
+                    <div>
+                      <small>{{ flow.triggerArea }}</small>
+                      <strong>{{ flow.triggerLabel }}</strong>
+                    </div>
+                  </div>
+                  <div class="flow-arrow" aria-hidden="true">
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                  </div>
+                  <div class="flow-node result">
+                    <span class="material-symbols-rounded">{{ flow.resultIcon }}</span>
+                    <div>
+                      <small>{{ flow.resultArea }}</small>
+                      <strong>{{ flow.resultLabel }}</strong>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════ -->
+      <!-- SECCIÓN 5: ANTES VS. CON ACTUAYA -->
+      <!-- ══════════════════════════════════════ -->
+      <section class="section section-porcelain" id="impacto">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge orange">IMPACTO OPERATIVO TANGIBLE</span>
+            <h2 class="reveal-heading">
+              <span class="line-mask"><span>Antes vs. Con ActuaYa</span></span>
+            </h2>
+            <p>
+              La diferencia entre perseguir información en chats o dirigir tu operación con datos trazables y rentabilidad clara.
+            </p>
+          </div>
+
+          <div class="impact-layout reveal delay-1">
+            <div class="impact-visual-card parallax-media">
+              <img
+                src="/assets/images/actuaya-ops-clarity.jpg"
+                alt="Transformación de hojas sueltas y desorden en tarjetas operativas ordenadas con ActuaYa"
+                loading="lazy"
+              />
+              <div class="impact-caption">
+                <span class="impact-pill before">Excel + WhatsApp</span>
+                <span class="material-symbols-rounded">arrow_forward</span>
+                <span class="impact-pill after">Control en ActuaYa</span>
+              </div>
+            </div>
+
+            <div class="compare-stack">
+              <div class="compare-panel panel-before">
+                <div class="panel-header">
+                  <span class="panel-icon material-symbols-rounded">cancel</span>
+                  <div>
+                    <span class="panel-eyebrow">Operación tradicional</span>
+                    <h3>Excel suelto + WhatsApp</h3>
+                  </div>
+                </div>
+                <ul>
+                  @for (row of beforeAfter; track row.traditional) {
+                    <li>
+                      <span class="material-symbols-rounded">close</span>
+                      <span>{{ row.traditional }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <div class="compare-panel panel-after">
+                <div class="panel-header">
+                  <span class="panel-icon material-symbols-rounded">verified</span>
+                  <div>
+                    <span class="panel-eyebrow">Operación centralizada</span>
+                    <h3>Con ActuaYa</h3>
+                  </div>
+                </div>
+                <ul>
+                  @for (row of beforeAfter; track row.actuaya) {
+                    <li>
+                      <span class="material-symbols-rounded">check_circle</span>
+                      <span>{{ row.actuaya }}</span>
+                    </li>
+                  }
                 </ul>
               </div>
             </div>
@@ -255,89 +565,189 @@ interface ModuleCategory {
       </section>
 
       <!-- ══════════════════════════════════════ -->
-      <!-- TARGET AUDIENCE SECTION -->
+      <!-- SECCIÓN 6: MODALIDADES Y PLANES -->
       <!-- ══════════════════════════════════════ -->
-      <section class="audience" id="para-quien">
-        <div class="audience-inner">
+      <section class="section section-white" id="planes">
+        <div class="container">
           <div class="section-header reveal">
-            <span class="section-badge green">¿PARA QUIÉN?</span>
-            <h2>Hecho a la medida de los que hacen que las cosas pasen.</h2>
+            <span class="section-badge navy">MODALIDADES DE IMPLEMENTACIÓN</span>
+            <h2 class="reveal-heading">
+              <span class="line-mask"><span>Empieza por tu operación y escala a tu ritmo.</span></span>
+            </h2>
+            <p>
+              Sin licencias infladas ni módulos que nunca usas. Configuramos el alcance según el tamaño de tu equipo y tus procesos.
+            </p>
           </div>
 
-          <div class="audience-grid">
-            <div class="audience-card reveal delay-1">
-              <span class="audience-emoji">🚀</span>
-              <h3>Emprendedores</h3>
-              <p>Que necesitan organizar el caos inicial sin gastar una fortuna.</p>
-            </div>
-            <div class="audience-card reveal delay-2">
-              <span class="audience-emoji">🏢</span>
-              <h3>Pequeñas Empresas</h3>
-              <p>Que buscan profesionalizar sus procesos operativos de forma amigable.</p>
-            </div>
-            <div class="audience-card reveal delay-3">
-              <span class="audience-emoji">📐</span>
-              <h3>Medianas Organizaciones</h3>
-              <p>Que requieren una herramienta escalable que se integre a diferentes áreas de trabajo.</p>
-            </div>
+          <div class="plans-grid">
+            @for (plan of plans; track plan.id; let idx = $index) {
+              <article
+                class="plan-card reveal"
+                [class.recommended]="plan.recommended"
+                [class.delay-1]="idx === 1"
+                [class.delay-2]="idx === 2"
+              >
+                <div class="plan-top">
+                  @if (plan.badge) {
+                    <span class="plan-badge" [class.badge-rec]="plan.recommended">{{ plan.badge }}</span>
+                  }
+                  <h3>{{ plan.name }}</h3>
+                  <p class="plan-subtitle">{{ plan.subtitle }}</p>
+                </div>
+
+                <div class="plan-pricing">
+                  <strong>{{ plan.priceLabel }}</strong>
+                  <span>{{ plan.priceNote }}</span>
+                </div>
+
+                <ul class="plan-features">
+                  @for (feat of plan.features; track feat) {
+                    <li>
+                      <span class="material-symbols-rounded">check</span>
+                      <span>{{ feat }}</span>
+                    </li>
+                  }
+                </ul>
+
+                <button
+                  type="button"
+                  [class]="plan.recommended ? 'btn-action-full' : 'btn-navy-outline-full'"
+                  (click)="openPlanModal(plan)"
+                >
+                  {{ plan.ctaLabel }}
+                  <span class="material-symbols-rounded">arrow_forward</span>
+                </button>
+              </article>
+            }
           </div>
         </div>
       </section>
 
       <!-- ══════════════════════════════════════ -->
-      <!-- CTA / CLOSING SECTION -->
+      <!-- SECCIÓN 7: PREGUNTAS FRECUENTES (EXPAND FLUIDO) -->
+      <!-- ══════════════════════════════════════ -->
+      <section class="section section-porcelain" id="faq">
+        <div class="container faq-container">
+          <div class="section-header reveal">
+            <span class="section-badge orange">PREGUNTAS FRECUENTES</span>
+            <h2 class="reveal-heading">
+              <span class="line-mask"><span>Respuestas directas antes de empezar</span></span>
+            </h2>
+          </div>
+
+          <div class="faq-list reveal delay-1">
+            @for (item of faqs; track item.question; let idx = $index) {
+              <div class="faq-item" [class.open]="openFaqIndex() === idx">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  [attr.aria-expanded]="openFaqIndex() === idx"
+                  (click)="toggleFaq(idx)"
+                >
+                  <span>{{ item.question }}</span>
+                  <span class="faq-chevron-wrap">
+                    <span class="material-symbols-rounded faq-chevron">expand_more</span>
+                  </span>
+                </button>
+                <div class="expand-box" [class.open]="openFaqIndex() === idx">
+                  <div class="expand-box-inner">
+                    <div class="faq-answer">
+                      <p>{{ item.answer }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════ -->
+      <!-- SECCIÓN 8: CTA FINAL Y FOOTER -->
       <!-- ══════════════════════════════════════ -->
       <section class="closing">
-        <div class="closing-inner reveal">
-          <h2>
-            No te adaptes al software.<br />
-            <span class="gradient-pink">Deja que el software se adapte a ti.</span>
-          </h2>
-          <a class="btn-primary-xl" routerLink="/welcome">
-            Empieza Gratis Hoy
-            <span>→</span>
-          </a>
+        <div class="container">
+          <div class="closing-card reveal">
+            <div class="closing-glow" aria-hidden="true"></div>
+            <span class="closing-eyebrow">DIAGNÓSTICO OPERATIVO GRATUITO</span>
+            <h2>Ordena la operación de tu empresa con tecnología diseñada para tu sector.</h2>
+            <p>
+              Revisamos tus órdenes, equipos, formatos y oportunidades de control en una sesión práctica de 20 minutos.
+            </p>
+            <div class="closing-actions">
+              <button
+                type="button"
+                class="btn-action-xl"
+                (click)="openDemoModal('demo', activeSector().name, 'Diagnóstico gratuito')"
+              >
+                Agendar diagnóstico gratuito
+                <span class="material-symbols-rounded">arrow_forward</span>
+              </button>
+              <a
+                class="btn-glass-xl"
+                [href]="advisorWhatsAppUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="material-symbols-rounded">chat</span>
+                Hablar con un asesor
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- ══════════════════════════════════════ -->
-      <!-- FOOTER -->
-      <!-- ══════════════════════════════════════ -->
       <footer class="landing-footer">
-        <div class="footer-inner">
+        <div class="container">
           <div class="footer-grid">
             <div class="footer-brand">
-              <a class="footer-logo" href="#inicio">
+              <a class="footer-logo" href="#inicio" (click)="scrollTo($event, 'inicio')">
                 <img class="footer-logo-img" [src]="logoWhite" alt="ActuaYa" />
               </a>
-              <p>La app web multipropósito que se adapta a tu negocio. Elige módulos, planifica y crece.</p>
+              <p>
+                Plataforma tecnológica modular especializada por sectores empresariales. Operación en campo conectada con finanzas, marketing y proyectos.
+              </p>
             </div>
 
             <div class="footer-links-col">
               <h4>Navegación</h4>
               <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#modulos">Módulos</a></li>
-                <li><a href="#vistas">Vistas</a></li>
-                <li><a href="#para-quien">Para quién</a></li>
+                <li><a href="#sectores" (click)="scrollTo($event, 'sectores')">Sectores</a></li>
+                <li><a href="#como-funciona" (click)="scrollTo($event, 'como-funciona')">Cómo funciona</a></li>
+                <li><a href="#modulos-complementarios" (click)="scrollTo($event, 'modulos-complementarios')">Módulos complementarios</a></li>
+                <li><a href="#planes" (click)="scrollTo($event, 'planes')">Planes</a></li>
+                <li><a href="#faq" (click)="scrollTo($event, 'faq')">Preguntas frecuentes</a></li>
               </ul>
             </div>
 
             <div class="footer-links-col">
               <h4>Plataforma</h4>
               <ul>
-                <li><a routerLink="/login">Iniciar Sesión</a></li>
-                <li><a routerLink="/welcome">Registrarse</a></li>
-                <li><a href="#modulos">Módulos</a></li>
+                <li><a routerLink="/sectores/climatizacion-y-mantenimiento">Mantenimiento y Climatización</a></li>
+                <li><a routerLink="/login">Iniciar sesión</a></li>
+                <li><a routerLink="/welcome">Crear cuenta</a></li>
               </ul>
             </div>
 
             <div class="footer-links-col">
               <h4>Contacto</h4>
               <ul>
-                <li class="footer-info">Bogotá, Colombia</li>
-                <li class="footer-info">contacto&#64;actuaya.co</li>
-                <li class="footer-info">+57 300 123 4567</li>
+                <li class="footer-info">
+                  <span class="material-symbols-rounded">location_on</span>
+                  <span>{{ contact.location }}</span>
+                </li>
+                <li>
+                  <a class="footer-contact-link" [href]="advisorWhatsAppUrl" target="_blank" rel="noopener noreferrer">
+                    <span class="material-symbols-rounded">chat</span>
+                    <span>WhatsApp: {{ contact.whatsappDisplay }}</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="footer-contact-link" [href]="'mailto:' + contact.email">
+                    <span class="material-symbols-rounded">mail</span>
+                    <span>{{ contact.email }}</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -347,6 +757,15 @@ interface ModuleCategory {
           </div>
         </div>
       </footer>
+
+      <!-- Modal de solicitud de demo / piloto / nuevo sector -->
+      <um-demo-modal
+        [open]="demoModalOpen()"
+        [intent]="demoModalIntent()"
+        [preselectedSector]="demoModalSector()"
+        [contextLabel]="demoModalContext()"
+        (closed)="demoModalOpen.set(false)"
+      />
     </div>
   `,
   styleUrl: 'home.scss',
@@ -354,101 +773,102 @@ interface ModuleCategory {
 export class HomeComponent implements AfterViewInit, OnDestroy {
   readonly logoFull = LOGO_FULL;
   readonly logoWhite = LOGO_WHITE;
+
+  readonly sectors = SECTORS_DATA;
+  readonly customSector = CUSTOM_SECTOR_CARD;
+  readonly complementaryModules = COMPLEMENTARY_MODULES;
+  readonly integrationFlows = INTEGRATION_FLOWS;
+  readonly beforeAfter = BEFORE_AFTER_DATA;
+  readonly plans = PLANS_DATA;
+  readonly faqs = FAQ_DATA;
+  readonly contact = CONTACT_CONFIG;
+  readonly advisorWhatsAppUrl = buildWhatsAppUrl(CONTACT_CONFIG.defaultAdvisorMessage);
+
   private el = inject(ElementRef);
+  private zone = inject(NgZone);
   private observer: IntersectionObserver | null = null;
+  private scrollListener: (() => void) | null = null;
+  private rafId: number | null = null;
 
-  /** Signals */
-  formSubmitted = signal(false);
-  activeCategory = signal('productividad');
+  /** Estado reactivo */
+  isScrolled = signal(false);
+  mobileMenuOpen = signal(false);
+  heroVisualMode = signal<'board' | 'scene'>('board');
+  heroPreviewSlug = signal<string>(SECTORS_DATA[0].slug);
+  activeSectorSlug = signal<string>(SECTORS_DATA[0].slug);
+  expandedSuiteId = signal<string | null>('finanzas');
+  openFaqIndex = signal<number | null>(0);
 
-  /** Module category data */
-  categories: ModuleCategory[] = [
-    {
-      key: 'productividad',
-      icon: '🎯',
-      label: 'Productividad',
-      count: 4,
-      modules: [
-        { emoji: '🎯', title: 'Metas y Objetivos', description: 'Crea metas claras con plazos y hitos. Visualiza tu progreso con indicadores que te mantienen enfocado en lo que importa.' },
-        { emoji: '🏗️', title: 'Administrador de Proyectos', description: 'Tablero tipo Kanban para organizar tareas, asignar responsables y hacer seguimiento visual del avance de cada proyecto.' },
-        { emoji: '📊', title: 'Analítica Productividad', description: 'Panel unificado con KPIs de metas y proyectos: gráficas de progreso, cumplimiento por área y alertas de retraso.' },
-        { emoji: '📱', title: 'Coach Móvil', description: 'Aplicación diseñada para agentes en campo y comerciales. Mira tus tareas del día, registra avances y recibe recordatorios.' },
-      ],
-    },
-    {
-      key: 'comercial',
-      icon: '🤝',
-      label: 'Comercial & Ventas',
-      count: 4,
-      modules: [
-        { emoji: '📈', title: 'Pipeline de Ventas', description: 'Visualiza tu embudo comercial con etapas arrastrables. Mueve oportunidades, asigna valores y pronostica ingresos.' },
-        { emoji: '🔍', title: 'Radar de Contactos', description: 'Gestión pre-pipeline de prospectos con tablero Kanban. Organiza leads antes de convertirlos en oportunidades formales.' },
-        { emoji: '📦', title: 'Catálogo & Cotizador', description: 'Crea catálogos de productos/servicios con precios configurables. Genera cotizaciones profesionales al instante.' },
-        { emoji: '🍽️', title: 'Menú Digital', description: 'Publica un menú online con QR para restaurantes. Actualiza platos, precios y disponibilidad en tiempo real.' },
-      ],
-    },
-    {
-      key: 'evaluacion',
-      icon: '📋',
-      label: 'Evaluación & Diagnóstico',
-      count: 4,
-      modules: [
-        { emoji: '📝', title: 'Formularios', description: 'Constructor de formularios con múltiples tipos de campo. Recopila información estructurada de clientes y equipo.' },
-        { emoji: '🧪', title: 'Tests', description: 'Evaluaciones con puntuación automática. Ideal para diagnósticos, encuestas de satisfacción y exámenes internos.' },
-        { emoji: '🎓', title: 'Entrenamientos', description: 'Módulo de capacitación con contenido multimedia. Crea rutas de aprendizaje para tu equipo con seguimiento.' },
-        { emoji: '📊', title: 'Base de Datos', description: 'Exportación y visualización de respuestas recopiladas. Filtra, analiza y descarga reportes de todas tus evaluaciones.' },
-      ],
-    },
-    {
-      key: 'finanzas',
-      icon: '💰',
-      label: 'Finanzas & Rentabilidad',
-      count: 5,
-      modules: [
-        { emoji: '💰', title: 'Flujo de Caja', description: 'Registro de ingresos y egresos con categorías personalizables. Visualiza tu balance en gráficas claras.' },
-        { emoji: '📊', title: 'Rentabilidad', description: 'Calculadora de márgenes y punto de equilibrio. Entiende la salud financiera de cada producto o servicio.' },
-        { emoji: '💼', title: 'Presupuestos', description: 'Planificador de presupuestos por proyecto o área. Controla gastos vs. lo planificado con alertas automáticas.' },
-        { emoji: '📈', title: 'Ingresos Admin', description: 'Panel de control de ingresos del negocio con métricas consolidadas y comparativos por periodo.' },
-        { emoji: '📉', title: 'Inversiones', description: 'Seguimiento de inversiones y retorno. Registra capital invertido, calcula ROI y proyecta recuperación.' },
-      ],
-    },
-    {
-      key: 'operaciones',
-      icon: '⚙️',
-      label: 'Operaciones & Equipo',
-      count: 3,
-      modules: [
-        { emoji: '📋', title: 'Órdenes de Trabajo', description: 'Asignación y seguimiento de OT en campo. Controla estados, prioridades y tiempos de ejecución.' },
-        { emoji: '📦', title: 'Inventario', description: 'Control de stock con alertas de mínimos. Registra entradas, salidas y movimientos entre bodegas.' },
-        { emoji: '⏰', title: 'Turnos', description: 'Gestión de horarios y turnos del equipo. Planifica semanas, asigna coberturas y evita conflictos.' },
-      ],
-    },
-    {
-      key: 'mantenimiento',
-      icon: '🔧',
-      label: 'Gestión de Mantenimiento',
-      count: 4,
-      modules: [
-        { emoji: '🔧', title: 'Asignaciones', description: 'Asigna tareas de mantenimiento al equipo con prioridades, fechas límite y evidencia fotográfica.' },
-        { emoji: '📱', title: 'Monitoreo Móvil', description: 'Supervisión de actividades en campo desde el celular. Valida avances, registra novedades y firma digital.' },
-        { emoji: '👤', title: 'Soy Cliente', description: 'Portal de autogestión para clientes. Reportan solicitudes, consultan estado y califican el servicio.' },
-        { emoji: '📊', title: 'CEO Dashboard', description: 'Panel ejecutivo con métricas clave de mantenimiento: cumplimiento, tiempos y satisfacción del cliente.' },
-      ],
-    },
-  ];
+  /** Estado del modal de demo */
+  demoModalOpen = signal(false);
+  demoModalIntent = signal<DemoModalIntent>('demo');
+  demoModalSector = signal<string>(SECTORS_DATA[0].name);
+  demoModalContext = signal<string>('');
 
-  /** Computed: modules for the active category */
-  activeModules = () => {
-    const cat = this.categories.find((c) => c.key === this.activeCategory());
-    return cat ? cat.modules : [];
-  };
+  readonly activeSector = computed<SectorConfig>(() => {
+    return this.sectors.find((s) => s.slug === this.activeSectorSlug()) ?? this.sectors[0];
+  });
 
-  setCategory(key: string): void {
-    this.activeCategory.set(key);
+  selectSector(slug: string): void {
+    this.activeSectorSlug.set(slug);
+  }
+
+  onHeroSectorChange(slug: string): void {
+    this.heroPreviewSlug.set(slug);
+    this.activeSectorSlug.set(slug);
+  }
+
+  toggleSuiteExpand(id: string): void {
+    this.expandedSuiteId.set(this.expandedSuiteId() === id ? null : id);
+  }
+
+  toggleFaq(index: number): void {
+    this.openFaqIndex.set(this.openFaqIndex() === index ? null : index);
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+
+  scrollTo(event: Event, targetId: string): void {
+    event.preventDefault();
+    this.closeMobileMenu();
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  openDemoModal(intent: DemoModalIntent, sectorName?: string, contextLabel = ''): void {
+    this.demoModalIntent.set(intent);
+    this.demoModalSector.set(sectorName ?? this.activeSector().name);
+    this.demoModalContext.set(contextLabel);
+    this.demoModalOpen.set(true);
+  }
+
+  openPlanModal(plan: PlanConfig): void {
+    this.openDemoModal('plan', this.activeSector().name, plan.name);
   }
 
   ngAfterViewInit(): void {
-    // Scroll reveal intersection observer setup
+    this.initScrollReveal();
+    this.initParallaxScroll();
+  }
+
+  private initScrollReveal(): void {
+    const targets = this.el.nativeElement.querySelectorAll(
+      '.reveal, .reveal-left, .reveal-right, .reveal-heading'
+    );
+
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el: Element) => el.classList.add('revealed'));
+      return;
+    }
+
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -458,26 +878,49 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
     );
 
-    // Query elements with animation classes and observe them
-    const targets = this.el.nativeElement.querySelectorAll(
-      '.reveal, .reveal-left, .reveal-right, .reveal-scale'
-    );
     targets.forEach((el: Element) => this.observer?.observe(el));
+  }
+
+  private initParallaxScroll(): void {
+    if (typeof window === 'undefined') return;
+    const hostEl = this.el.nativeElement.querySelector('.landing') as HTMLElement | null;
+    if (!hostEl) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    this.zone.runOutsideAngular(() => {
+      const update = () => {
+        this.rafId = null;
+        const y = window.scrollY || 0;
+        const scrolledNow = y > 24;
+        if (scrolledNow !== this.isScrolled()) {
+          this.zone.run(() => this.isScrolled.set(scrolledNow));
+        }
+        if (!prefersReduced) {
+          hostEl.style.setProperty('--scroll-y', `${Math.min(y, 2400)}`);
+        }
+      };
+
+      const onScroll = () => {
+        if (this.rafId === null) {
+          this.rafId = window.requestAnimationFrame(update);
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      this.scrollListener = () => window.removeEventListener('scroll', onScroll);
+      update();
+    });
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
-  }
-
-  onSubmitForm(event: Event): void {
-    event.preventDefault();
-    this.formSubmitted.set(true);
-  }
-
-  resetForm(): void {
-    this.formSubmitted.set(false);
+    this.scrollListener?.();
+    if (this.rafId !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame(this.rafId);
+    }
   }
 }

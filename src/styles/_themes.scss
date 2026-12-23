@@ -4,17 +4,19 @@
 // Applied when .theme-light or .theme-dark class is on <html>
 
 .theme-light {
-  --bg-primary:    #F0FAF7;
-  --bg-secondary:  #ffffff;
-  --bg-tertiary:   #E6F5F0;
-  --bg-hover:      #D9F0E8;
-  --surface-raised: #E8F6F1;
-  --surface-glass:  rgba(240, 250, 247, 0.9);
-  --text-primary:   #1a2e35;
-  --text-secondary: #5a7a84;
-  --text-muted:     #8fa8b0;
-  --border-subtle:  rgba(0, 40, 30, 0.1);
-  --border-default: rgba(0, 40, 30, 0.15);
+  --bg-primary:    #F4F6FB;
+  --bg-secondary:  #FFFFFF;
+  --bg-tertiary:   #EBF0F8;
+  --bg-hover:      #E2E9F5;
+  --surface-raised: #EEF2FA;
+  --surface-glass:  rgba(255, 255, 255, 0.78);
+  --text-primary:   #0E1730;
+  --text-secondary: #4A5A78;
+  --text-muted:     #7C8BA6;
+  --border-subtle:  rgba(14, 29, 86, 0.08);
+  --border-default: rgba(14, 29, 86, 0.14);
+  --brand-navy:     #1A318C;
+  --brand-orange:   #F4790F;
 
   body {
     background-color: var(--bg-primary);
@@ -24,32 +26,34 @@
   // Inputs, select and textarea placeholder override for legibility
   input, select, textarea {
     &::placeholder {
-      color: #48626c !important;
-      opacity: 0.85 !important;
+      color: #6B7B99 !important;
+      opacity: 0.88 !important;
     }
   }
 }
 
 // ═══════════════════════════════════════════
-// Dark Theme
+// Dark Theme (Deep Obsidian Navy + Brand Orange)
 // ═══════════════════════════════════════════
 .theme-dark {
-  --bg-primary:    #0f1923;
-  --bg-secondary:  #1a2634;
-  --bg-tertiary:   #243242;
-  --bg-hover:      #2a3a4e;
-  --surface-raised: #1e2d3d;
-  --surface-glass:  rgba(15, 25, 35, 0.92);
-  --text-primary:   #e8f0f4;
-  --text-secondary: #a0b4c0;
-  --text-muted:     #607880;
+  --bg-primary:    #091024;
+  --bg-secondary:  #111C3A;
+  --bg-tertiary:   #19274D;
+  --bg-hover:      #213260;
+  --surface-raised: #0F1935;
+  --surface-glass:  rgba(15, 25, 53, 0.86);
+  --text-primary:   #F1F5FF;
+  --text-secondary: #A9B7D6;
+  --text-muted:     #6F81A8;
   --border-subtle:  rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.12);
-  --shadow-color:   rgba(0, 0, 0, 0.4);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --shadow-color:   rgba(0, 0, 0, 0.48);
+  --brand-navy:     #4E74FF;
+  --brand-orange:   #FF8C26;
 
   body {
-    background-color: #0f1923;
-    color: #e8f0f4;
+    background-color: #091024;
+    color: #F1F5FF;
   }
 
   // ── Backgrounds ──
@@ -57,7 +61,7 @@
   .desktop-shell,
   .mobile-shell,
   .admin-page {
-    background: #0f1923 !important;
+    background: #091024 !important;
   }
 
   // Cards & panels
@@ -79,87 +83,89 @@
   .settings-section,
   .about-card,
   .login-card {
-    background: #1a2634 !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-    color: #e8f0f4;
+    background: rgba(17, 28, 58, 0.88) !important;
+    backdrop-filter: blur(18px);
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    color: #F1F5FF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
   }
 
   // Sidebar & topbar
   .sidebar {
-    background: #1a2634 !important;
+    background: rgba(15, 25, 53, 0.94) !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
   }
 
   .topbar {
-    background: rgba(26, 38, 52, 0.92) !important;
+    background: rgba(15, 25, 53, 0.84) !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(18px);
   }
 
   // Nav & text
-  .nav-section-title { color: #607880 !important; }
+  .nav-section-title { color: #6F81A8 !important; }
   .nav-item {
-    color: #a0b4c0 !important;
-    &:hover, &.active { background: #243242 !important; color: #e8f0f4 !important; }
+    color: #A9B7D6 !important;
+    &:hover, &.active { background: #19274D !important; color: #F1F5FF !important; }
   }
 
-  .page-title, .logo-text { color: #e8f0f4 !important; }
-  .user-pill { color: #a0b4c0 !important; &:hover { background: #243242 !important; } }
+  .page-title, .logo-text { color: #F1F5FF !important; }
+  .user-pill { color: #A9B7D6 !important; &:hover { background: #19274D !important; } }
 
-  h1, h2, h3, h4 { color: #e8f0f4 !important; }
-  p, span, label { color: #a0b4c0; }
+  h1, h2, h3, h4 { color: #F1F5FF !important; }
+  p, span, label { color: #A9B7D6; }
 
   // Inputs
   input, select, textarea {
-    background: #0f1923 !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
-    color: #e8f0f4 !important;
+    background: #091024 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #F1F5FF !important;
 
-    &::placeholder { color: #607880 !important; }
-    &:focus { border-color: #6c5ce7 !important; box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.25) !important; }
+    &::placeholder { color: #6F81A8 !important; }
+    &:focus { border-color: #FF8C26 !important; box-shadow: 0 0 0 3px rgba(244, 121, 15, 0.25) !important; }
   }
 
   // Tables
   .data-table {
-    th { background: #243242 !important; color: #607880 !important; border-color: rgba(255, 255, 255, 0.08) !important; }
-    td { border-color: rgba(255, 255, 255, 0.06) !important; color: #a0b4c0 !important; }
-    tr:hover td { background: #1e2d3d !important; }
+    th { background: #19274D !important; color: #A9B7D6 !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+    td { border-color: rgba(255, 255, 255, 0.06) !important; color: #C5D1EA !important; }
+    tr:hover td { background: #162347 !important; }
   }
 
   // Misc
-  .main-content { background: #0f1923 !important; }
-  .content-area { background: #0f1923 !important; }
-  .search-panel { background: #1a2634 !important; border-color: rgba(255, 255, 255, 0.08) !important; }
-  .search-bar { background: #243242 !important; }
-  .search-input { color: #e8f0f4 !important; }
-  .notification-panel { background: #1a2634 !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+  .main-content { background: #091024 !important; }
+  .content-area { background: #091024 !important; }
+  .search-panel { background: #111C3A !important; border-color: rgba(255, 255, 255, 0.09) !important; }
+  .search-bar { background: #19274D !important; }
+  .search-input { color: #F1F5FF !important; }
+  .notification-panel { background: #111C3A !important; border-color: rgba(255, 255, 255, 0.09) !important; }
 
-  .empty, .empty-small { color: #607880 !important; }
-  .card-footer, .tagline, .subtitle { color: #607880 !important; }
+  .empty, .empty-small { color: #6F81A8 !important; }
+  .card-footer, .tagline, .subtitle { color: #6F81A8 !important; }
 
-  .card-top-bar { opacity: 0.8; }
-  .bg-orb { opacity: 0.12; }
+  .card-top-bar { opacity: 0.9; }
+  .bg-orb { opacity: 0.16; }
 
   // Tabs
-  .tabs { background: #243242 !important; }
+  .tabs { background: #19274D !important; }
   .tab {
-    color: #607880 !important;
-    &.active { background: #1a2634 !important; color: #e8f0f4 !important; }
+    color: #7E90B8 !important;
+    &.active { background: #111C3A !important; color: #F1F5FF !important; }
   }
 
   // Buttons
-  .btn-delete:hover { background: rgba(232, 67, 147, 0.15) !important; }
-  .btn-refresh { background: #1a2634 !important; border-color: rgba(255, 255, 255, 0.1) !important; color: #a0b4c0 !important; }
+  .btn-delete:hover { background: rgba(220, 53, 69, 0.18) !important; }
+  .btn-refresh { background: #111C3A !important; border-color: rgba(255, 255, 255, 0.1) !important; color: #A9B7D6 !important; }
 
-  .filter-bar select { background: #1a2634 !important; border-color: rgba(255, 255, 255, 0.1) !important; color: #a0b4c0 !important; }
+  .filter-bar select { background: #111C3A !important; border-color: rgba(255, 255, 255, 0.1) !important; color: #A9B7D6 !important; }
 
-  .company-tag { background: rgba(108, 92, 231, 0.15) !important; }
-  .mono { color: #e8f0f4 !important; }
-  .bold { color: #e8f0f4 !important; }
+  .company-tag { background: rgba(244, 121, 15, 0.16) !important; color: #FF9436 !important; }
+  .mono { color: #F1F5FF !important; }
+  .bold { color: #F1F5FF !important; }
 
   // Scrollbar
-  ::-webkit-scrollbar-track { background: #1a2634; }
-  ::-webkit-scrollbar-thumb { background: #2a3a4e; &:hover { background: #3a4e64; } }
+  ::-webkit-scrollbar-track { background: #111C3A; }
+  ::-webkit-scrollbar-thumb { background: #243666; &:hover { background: #324885; } }
 }
 
 // ═══════════════════════════════════════════
@@ -228,19 +234,19 @@
     // We let the module container keep its own background and color!
   }
 
-  // Rotating circle colors
-  .nav-item:nth-child(8n+1) .nav-icon, .mob-nav-item:nth-child(8n+1) .mob-nav-icon { background: #26a69a; }
-  .nav-item:nth-child(8n+2) .nav-icon, .mob-nav-item:nth-child(8n+2) .mob-nav-icon { background: #5c6bc0; }
-  .nav-item:nth-child(8n+3) .nav-icon, .mob-nav-item:nth-child(8n+3) .mob-nav-icon { background: #ef5350; }
-  .nav-item:nth-child(8n+4) .nav-icon, .mob-nav-item:nth-child(8n+4) .mob-nav-icon { background: #66bb6a; }
-  .nav-item:nth-child(8n+5) .nav-icon, .mob-nav-item:nth-child(8n+5) .mob-nav-icon { background: #ffa726; }
-  .nav-item:nth-child(8n+6) .nav-icon, .mob-nav-item:nth-child(8n+6) .mob-nav-icon { background: #42a5f5; }
-  .nav-item:nth-child(8n+7) .nav-icon, .mob-nav-item:nth-child(8n+7) .mob-nav-icon { background: #ab47bc; }
-  .nav-item:nth-child(8n)   .nav-icon, .mob-nav-item:nth-child(8n)   .mob-nav-icon { background: #78909c; }
+  // Rotating circle colors (armonizados con la paleta ActuaYa)
+  .nav-item:nth-child(8n+1) .nav-icon, .mob-nav-item:nth-child(8n+1) .mob-nav-icon { background: #1A318C; }
+  .nav-item:nth-child(8n+2) .nav-icon, .mob-nav-item:nth-child(8n+2) .mob-nav-icon { background: #F4790F; }
+  .nav-item:nth-child(8n+3) .nav-icon, .mob-nav-item:nth-child(8n+3) .mob-nav-icon { background: #2E4FC4; }
+  .nav-item:nth-child(8n+4) .nav-icon, .mob-nav-item:nth-child(8n+4) .mob-nav-icon { background: #109E6B; }
+  .nav-item:nth-child(8n+5) .nav-icon, .mob-nav-item:nth-child(8n+5) .mob-nav-icon { background: #D66000; }
+  .nav-item:nth-child(8n+6) .nav-icon, .mob-nav-item:nth-child(8n+6) .mob-nav-icon { background: #0E1D56; }
+  .nav-item:nth-child(8n+7) .nav-icon, .mob-nav-item:nth-child(8n+7) .mob-nav-icon { background: #2563EB; }
+  .nav-item:nth-child(8n)   .nav-icon, .mob-nav-item:nth-child(8n)   .mob-nav-icon { background: #475569; }
 
-  .user-pill:nth-child(1) .user-avatar { background: #ec407a; }
-  .user-pill:nth-child(2) .user-avatar { background: #42a5f5; }
-  .coach-link .nav-icon { background: #7e57c2 !important; }
+  .user-pill:nth-child(1) .user-avatar { background: #1A318C; }
+  .user-pill:nth-child(2) .user-avatar { background: #F4790F; }
+  .coach-link .nav-icon { background: #F4790F !important; }
 }
 
 // — Glass / 3D Transparent —
@@ -288,8 +294,8 @@
 .kpi-icon, .kpi-icon-box, .stat-icon, .kpi-mini-icon,
 .metric-icon, .resumen-kpi-icon, .analytics-kpi-icon,
 .module-icon-box, .summary-icon, .insight-icon {
-  background-color: rgba(var(--accent-rgb, 108, 92, 231), 0.12) !important;
-  color: var(--accent) !important;
+  background-color: rgba(var(--accent-rgb, 26, 49, 140), 0.11) !important;
+  color: var(--accent, #1A318C) !important;
 }
 
 // — Card icons and category icons —
@@ -298,19 +304,25 @@
   color: var(--accent) !important;
 }
 
-// — Buttons with accent —
-.btn-primary, button[class*="primary"],
-.cta-button, .save-btn, .submit-btn {
-  background-color: var(--accent) !important;
-  border-color: var(--accent) !important;
+// — Buttons with accent (solo dentro de la app interna) —
+.desktop-shell,
+.mobile-shell {
+  .btn-primary, button[class*="primary"],
+  .cta-button, .save-btn, .submit-btn {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+  }
 }
 
-// — Active tabs and pills —
-.tab-active, .pill-active,
-[class*="tab"][class*="active"],
-[class*="pill"][class*="active"] {
-  color: var(--accent) !important;
-  border-color: var(--accent) !important;
+// — Active tabs and pills (solo dentro de la app interna, sin pisar landing pública) —
+.desktop-shell,
+.mobile-shell {
+  .tab-active, .pill-active,
+  [class*="tab"][class*="active"],
+  [class*="pill"][class*="active"] {
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+  }
 }
 
 // — Links inside modules —
@@ -328,8 +340,8 @@
 .stat-icon-blue, .stat-icon-purple, .stat-icon-teal, .stat-icon-amber,
 .icon-blue, .icon-purple, .icon-teal,
 .bg-icon-blue, .bg-icon-emerald, .bg-icon-teal, .bg-icon-orange {
-  background-color: rgba(var(--accent-rgb, 108, 92, 231), 0.12) !important;
-  color: var(--accent) !important;
+  background-color: rgba(var(--accent-rgb, 26, 49, 140), 0.11) !important;
+  color: var(--accent, #1A318C) !important;
 }
 
 // — Chart accent colors (grid & borders) —

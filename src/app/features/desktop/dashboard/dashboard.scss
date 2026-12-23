@@ -82,9 +82,11 @@
 }
 
 .kpi-card {
-  @include card;
+  @include neu-surface($radius-lg);
+  padding: $spacing-lg;
   position: relative;
   overflow: hidden;
+  @include smooth;
 
   &::before {
     content: '';
@@ -92,10 +94,15 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, $color-accent-primary, transparent);
+    height: 3px;
+    background: linear-gradient(90deg, $color-brand-navy, $color-brand-orange);
     opacity: 0;
     transition: opacity $transition-base;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
   }
 
   &:hover::before {
@@ -109,16 +116,17 @@
 }
 
 .kpi-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   @include flex-center;
   border-radius: $radius-md;
   font-size: 1.1rem;
+  box-shadow: $shadow-neu-inset;
 
-  &.goals { background: rgba(108, 92, 231, 0.15); }
-  &.tasks { background: rgba(0, 206, 201, 0.15); }
-  &.projects { background: rgba(84, 160, 255, 0.15); }
-  &.completed { background: rgba(85, 239, 196, 0.15); }
+  &.goals { background: rgba($color-brand-navy, 0.12); color: $color-brand-navy; }
+  &.tasks { background: rgba($color-brand-orange, 0.14); color: $color-brand-orange-deep; }
+  &.projects { background: rgba($color-accent-info, 0.14); color: $color-accent-info; }
+  &.completed { background: rgba($color-accent-success, 0.14); color: $color-accent-success; }
 }
 
 .kpi-trend {

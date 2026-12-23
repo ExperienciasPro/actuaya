@@ -8,18 +8,24 @@
 .desktop-shell {
   display: flex;
   min-height: 100vh;
-  background: $color-bg-primary;
+  background:
+    radial-gradient(ellipse 60% 45% at 88% 0%, rgba($color-brand-orange, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 12% 100%, rgba($color-brand-navy, 0.05) 0%, transparent 60%),
+    $color-bg-primary;
 }
 
-// — Sidebar —
+// — Sidebar (Architectural Glass + Tactile Soft UI) —
 .sidebar {
   width: $sidebar-width;
   height: 100vh;
   position: fixed;
   top: 0;
   left: 0;
-  background: var(--sidebar-bg, $color-surface-raised);
-  border-right: 1px solid $color-border-subtle;
+  background: var(--sidebar-bg, rgba(238, 242, 250, 0.88));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-right: 1px solid rgba(14, 29, 86, 0.08);
+  box-shadow: 4px 0 24px rgba(14, 29, 86, 0.04);
   display: flex;
   flex-direction: column;
   z-index: $z-sidebar;
@@ -144,17 +150,19 @@
   }
 
   &.active {
-    background: var(--accent-light, rgba($color-accent-primary, 0.12));
-    color: var(--sidebar-active, $color-accent-primary-light);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, var(--accent-light, #E8EEFF) 100%);
+    color: var(--sidebar-active, $color-brand-navy);
+    font-weight: 600;
+    box-shadow: $shadow-neu-soft;
 
     &::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 4px;
-      bottom: 4px;
-      width: 3px;
-      background: var(--accent, $color-accent-primary);
+      top: 5px;
+      bottom: 5px;
+      width: 3.5px;
+      background: linear-gradient(180deg, $color-brand-orange, $color-brand-navy);
       border-radius: 0 $radius-full $radius-full 0;
     }
   }
@@ -327,17 +335,16 @@
   }
 }
 
-// — Topbar —
+// — Topbar (Frosted Glass Bar) —
 .topbar {
   @include flex-between;
   height: $topbar-height;
   padding: 0 $spacing-xl;
-  background: $color-surface-raised;
-  border-bottom: 1px solid $color-border-subtle;
+  border-bottom: 1px solid rgba(14, 29, 86, 0.08);
   position: sticky;
   top: 0;
   z-index: $z-sticky;
-  @include glass($color-surface-glass);
+  @include glass(rgba(255, 255, 255, 0.78));
 }
 
 .topbar-left {

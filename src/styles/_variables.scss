@@ -1,50 +1,58 @@
 // ═══════════════════════════════════════════
-// ActuaYa — Design Tokens (Variables)
+// ActuaYa — Brand Design Tokens (Variables)
+// Alineados 100% con el logotipo oficial:
+//   "actúa" = Azul Cobalto Real (#1A318C)
+//   "ya."   = Naranja Acción Vibrante (#F4790F)
 // ═══════════════════════════════════════════
 
-// — Color Palette: "Soft Mint" —
-// Estética clara y fresca con acentos energéticos
+// — Base Surface Palette (Architectural Porcelain & Slate) —
+$color-bg-primary: #F4F6FB;          // Fondo principal porcelana fría
+$color-bg-secondary: #FFFFFF;        // Cards y paneles elevados
+$color-bg-tertiary: #EBF0F8;         // Superficies suaves y wells neumáticos
+$color-bg-hover: #E2E9F5;            // Hover states
+$color-bg-active: #D5E0F2;           // Active states
 
-// Base colors — "Soft Mint" palette
-$color-bg-primary: #F0FAF7;          // Fondo principal menta suave
-$color-bg-secondary: #FFFFFF;        // Cards y paneles
-$color-bg-tertiary: #E6F5F0;        // Superficies elevadas
-$color-bg-hover: #D9F0E8;            // Hover states
-$color-bg-active: #C8E8DD;           // Active states
+// — Surface & Glassmorphism —
+$color-surface-raised: #EEF2FA;      // Sidebar, topbar
+$color-surface-overlay: rgba(11, 20, 51, 0.48); // Modal backdrop marino
+$color-surface-glass: rgba(255, 255, 255, 0.78); // Glass panels claros
+$color-surface-glass-strong: rgba(255, 255, 255, 0.88);
+$color-glass-border: rgba(255, 255, 255, 0.72);
 
-// Surface colors
-$color-surface-raised: #E8F6F1;      // Sidebar, topbar
-$color-surface-overlay: rgba(0, 30, 20, 0.4);  // Modal backdrop
-$color-surface-glass: rgba(240, 250, 247, 0.9); // Glass panels
+// — Brand Accents (Del Logo Oficial ActuaYa) —
+$color-brand-navy: #1A318C;          // "actúa" — Azul cobalto institucional
+$color-brand-navy-deep: #0E1D56;     // Marino profundo para contraste y dark bands
+$color-brand-navy-light: #2E4FC4;    // Cobalto interactivo hover
+$color-brand-orange: #F4790F;        // "ya." — Naranja acción energético
+$color-brand-orange-light: #FF9436;  // Naranja luminoso
+$color-brand-orange-deep: #D66000;   // Naranja hover / contraste alto
 
-// Accent colors
-$color-accent-primary: var(--accent, #6c3ce9);      // Deep violet — de la parte externa del logo
-$color-accent-primary-light: var(--accent-light, #8c60ff); // Violeta suave
-$color-accent-primary-glow: var(--accent-glow, rgba(108, 60, 233, 0.2)); // Resplandor
+// — Active Dynamic Accent Tokens —
+$color-accent-primary: var(--accent, #1A318C);
+$color-accent-primary-light: var(--accent-light-tone, #2E4FC4);
+$color-accent-primary-glow: var(--accent-glow, rgba(26, 49, 140, 0.2));
 
-$color-accent-secondary: #00d592;    // Verde flecha — del centro emergente del logo
-$color-accent-secondary-light: #3dedb2;
+$color-accent-secondary: #F4790F;    // Naranja acción "ya."
+$color-accent-secondary-light: #FF9436;
 
-$color-accent-warm: #f6218d;         // Rosa vibrante — anillo interno del logo
-$color-accent-danger: #e74c3c;       // Rojo — errores/eliminar
-$color-accent-warning: #ffb822;      // Naranja — advertencias
-$color-accent-info: #3498db;         // Azul — info
+$color-accent-warm: #F4790F;         // Naranja marca
+$color-accent-success: #109E6B;      // Verde operativo limpio (estados completados)
+$color-accent-danger: #DC3545;       // Rojo — errores/eliminar
+$color-accent-warning: #E68A00;      // Ámbar — advertencias
+$color-accent-info: #2563EB;         // Azul técnico — info
 
-// Text colors
-$color-text-primary: #1a2e35;        // Texto principal (oscuro)
-$color-text-secondary: #5a7a84;      // Texto secundario
-$color-text-muted: #8fa8b0;          // Texto desactivado
-$color-text-inverse: #F0FAF7;        // Texto sobre fondos oscuros
+// — Text Colors (High-Contrast Editorial Ink) —
+$color-text-primary: #0E1730;        // Tinta marina principal
+$color-text-secondary: #4A5A78;      // Tinta secundaria pizarra
+$color-text-muted: #7C8BA6;          // Tinta desactivada
+$color-text-inverse: #F4F6FB;        // Texto sobre fondos marinos oscuros
 $color-text-accent: $color-accent-primary;
 
-// Border colors
-$color-border-subtle: rgba(0, 40, 30, 0.1);
-$color-border-default: rgba(0, 40, 30, 0.15);
-$color-border-strong: rgba(0, 40, 30, 0.25);
-$color-border-accent: rgba(108, 60, 233, 0.35);
-
-// — Light Theme (CSS custom properties applied via .theme-light) —
-// Se controlarán vía CSS custom properties en _typography.scss
+// — Border Colors —
+$color-border-subtle: rgba(14, 29, 86, 0.08);
+$color-border-default: rgba(14, 29, 86, 0.14);
+$color-border-strong: rgba(14, 29, 86, 0.24);
+$color-border-accent: rgba(26, 49, 140, 0.35);
 
 // — Spacing Scale —
 $spacing-xs: 4px;
@@ -56,10 +64,10 @@ $spacing-2xl: 48px;
 $spacing-3xl: 64px;
 
 // — Border Radius —
-$radius-sm: 6px;
-$radius-md: 10px;
-$radius-lg: 16px;
-$radius-xl: 24px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$radius-xl: 26px;
 $radius-full: 9999px;
 
 // — Breakpoints —
@@ -69,25 +77,29 @@ $bp-desktop: 1024px;
 $bp-wide: 1440px;
 
 // — Layout Dimensions —
-$sidebar-width: 260px;
-$sidebar-collapsed: 72px;
-$topbar-height: 60px;
-$bottom-nav-height: 64px;
+$sidebar-width: 264px;
+$sidebar-collapsed: 74px;
+$topbar-height: 64px;
+$bottom-nav-height: 66px;
 
 // — Transitions —
-$transition-fast: 150ms ease;
-$transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-$transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-$transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+$transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+$transition-base: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+$transition-slow: 440ms cubic-bezier(0.16, 1, 0.3, 1);
+$transition-spring: 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
 
-// — Shadows —
-$shadow-sm: 0 1px 3px rgba(0, 40, 30, 0.08);
-$shadow-md: 0 4px 12px rgba(0, 40, 30, 0.1);
-$shadow-lg: 0 10px 30px rgba(0, 40, 30, 0.12);
-$shadow-xl: 0 20px 50px rgba(0, 40, 30, 0.16);
-$shadow-glow-primary: 0 0 20px rgba(108, 60, 233, 0.2);
-$shadow-glow-success: 0 0 20px rgba(0, 213, 146, 0.2);
-$shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+// — Shadows (Architectural & Soft Neumorphism) —
+$shadow-sm: 0 2px 6px rgba(14, 29, 86, 0.05), 0 1px 2px rgba(14, 29, 86, 0.04);
+$shadow-md: 0 8px 22px rgba(14, 29, 86, 0.08), 0 2px 6px rgba(14, 29, 86, 0.04);
+$shadow-lg: 0 18px 42px rgba(14, 29, 86, 0.11), 0 4px 12px rgba(14, 29, 86, 0.05);
+$shadow-xl: 0 28px 64px rgba(14, 29, 86, 0.16);
+$shadow-neu-raised: 8px 8px 20px rgba(14, 29, 86, 0.08), -6px -6px 16px rgba(255, 255, 255, 0.92);
+$shadow-neu-soft: 5px 5px 14px rgba(14, 29, 86, 0.06), -4px -4px 12px rgba(255, 255, 255, 0.9);
+$shadow-neu-inset: inset 3px 3px 7px rgba(14, 29, 86, 0.07), inset -3px -3px 7px rgba(255, 255, 255, 0.88);
+$shadow-glow-primary: 0 8px 24px rgba(26, 49, 140, 0.24);
+$shadow-glow-orange: 0 8px 24px rgba(244, 121, 15, 0.3);
+$shadow-glow-success: 0 8px 22px rgba(16, 158, 107, 0.22);
+$shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
 // — Z-Index Scale —
 $z-dropdown: 100;

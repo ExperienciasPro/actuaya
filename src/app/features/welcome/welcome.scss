@@ -61,22 +61,25 @@
   max-width: 580px;
 }
 
-/* Card */
+/* Card (Glassmorphism + Soft Neumorphic Depth) */
 .welcome-card {
   width: 100%;
-  background: $color-bg-secondary;
-  border: 1px solid $color-border-subtle;
-  border-radius: $radius-lg;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: $radius-xl;
   padding: 28px 32px 24px;
   position: relative;
   overflow: hidden;
+  box-shadow: $shadow-neu-raised;
 }
 
 .card-top-bar {
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, $color-accent-warm, $color-accent-primary, $color-accent-secondary);
+  height: 4px;
+  background: linear-gradient(90deg, $color-brand-navy 0%, $color-brand-navy-light 55%, $color-brand-orange 100%);
 }
 
 /* Header row: logo + title inline */

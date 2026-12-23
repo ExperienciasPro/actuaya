@@ -55,9 +55,9 @@
 }
 
 .desktop-link-btn {
-  background: rgba(108, 60, 233, 0.08);
-  color: #6c3ce9;
-  border: none;
+  background: rgba($color-brand-navy, 0.08);
+  color: $color-brand-navy;
+  border: 1px solid rgba($color-brand-navy, 0.14);
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 0.8rem;
@@ -66,7 +66,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  transition: all 250ms ease;
+  transition: all 220ms ease;
 
   span {
     font-size: 0.9rem;
@@ -74,7 +74,7 @@
 
   &:active {
     transform: scale(0.95);
-    background: rgba(108, 60, 233, 0.15);
+    background: rgba($color-brand-navy, 0.15);
   }
 }
 
@@ -130,10 +130,11 @@
   }
 
   &.active {
-    color: $color-accent-primary-light;
+    color: $color-brand-navy;
 
     .tab-icon {
       transform: scale(1.1);
+      color: $color-brand-orange;
     }
 
     &::after {
@@ -144,7 +145,7 @@
       transform: translateX(-50%);
       width: 36px;
       height: 4px;
-      background: $color-accent-primary;
+      background: linear-gradient(90deg, $color-brand-navy, $color-brand-orange);
       border-radius: 0 0 $radius-full $radius-full;
     }
   }
@@ -167,15 +168,15 @@
 // PWA Install Prompt Banner
 // ═══════════════════════════════════════════
 .pwa-prompt {
-  background: linear-gradient(135deg, $color-accent-primary, #9c6afe);
+  background: linear-gradient(135deg, $color-brand-navy 0%, $color-brand-navy-light 70%, $color-brand-orange 100%);
   color: white;
   padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 4px 12px rgba(108, 60, 233, 0.2);
+  box-shadow: 0 6px 18px rgba(26, 49, 140, 0.24);
   z-index: 100;
-  border-bottom: 1px solid rgba(0,0,0,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 
   .pwa-text {
     flex: 1;
