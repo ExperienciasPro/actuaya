@@ -165,9 +165,12 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
           </div>
 
           <!-- Selector neumórfico por pestañas (Bloque 2 con aire visual) -->
-          <div class="sector-tabs-hint reveal delay-1">
-            <span class="material-symbols-rounded">touch_app</span>
-            <span>Selecciona un sector para desplegar su módulo y ver cómo funciona</span>
+          <div class="sector-tabs-hint-wrap reveal delay-1">
+            <div class="sector-tabs-hint">
+              <span class="hint-icon material-symbols-rounded">touch_app</span>
+              <span>Selecciona un sector para desplegar su módulo y ver cómo funciona</span>
+              <span class="hint-arrow material-symbols-rounded">keyboard_arrow_down</span>
+            </div>
           </div>
 
           <div class="sector-tabs reveal delay-1" role="tablist" aria-label="Sectores empresariales">
