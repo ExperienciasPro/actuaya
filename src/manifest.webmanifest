@@ -1,7 +1,7 @@
 {
   "name": "ActuaYa — Software operativo por sector empresarial",
   "short_name": "ActuaYa",
-  "description": "Plataforma tecnológica modular especializada por sectores empresariales: mantenimiento y climatización, operación en campo, finanzas, marketing y proyectos.",
+  "description": "Plataforma tecnológica modular con módulos exclusivos diseñados para nichos de mercado y sectores empresariales, conectados con finanzas, marketing y proyectos.",
   "start_url": "/m/today",
   "display": "standalone",
   "background_color": "#F4F6FB",

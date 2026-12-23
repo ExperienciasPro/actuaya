@@ -496,9 +496,9 @@ export const COMPLEMENTARY_MODULES: ComplementaryModule[] = [
 export const INTEGRATION_FLOWS: IntegrationFlow[] = [
   {
     id: 'flow-finanzas',
-    triggerIcon: 'build_circle',
-    triggerLabel: 'Orden cerrada en campo',
-    triggerArea: 'Módulo Sectorial',
+    triggerIcon: 'task_alt',
+    triggerLabel: 'Servicio, orden o entrega cerrada',
+    triggerArea: 'Módulo de tu Sector',
     resultIcon: 'payments',
     resultLabel: 'Ingreso y costo reflejados en Finanzas',
     resultArea: 'Finanzas Operativas',
@@ -506,8 +506,8 @@ export const INTEGRATION_FLOWS: IntegrationFlow[] = [
   {
     id: 'flow-marketing',
     triggerIcon: 'event_repeat',
-    triggerLabel: 'Equipo cumple 4 meses sin revisión',
-    triggerArea: 'Hoja de Vida / QR',
+    triggerLabel: 'Contrato, ciclo o revisión por vencer',
+    triggerArea: 'Seguimiento Operativo',
     resultIcon: 'notifications_active',
     resultLabel: 'Recordatorio automático desde Marketing',
     resultArea: 'Marketing y Seguimiento',
@@ -515,7 +515,7 @@ export const INTEGRATION_FLOWS: IntegrationFlow[] = [
   {
     id: 'flow-proyectos',
     triggerIcon: 'architecture',
-    triggerLabel: 'Instalación de gran proyecto',
+    triggerLabel: 'Proyecto, obra o implementación compleja',
     triggerArea: 'Operación Comercial',
     resultIcon: 'view_kanban',
     resultLabel: 'Cronograma y responsables en Project Manager',
@@ -528,20 +528,20 @@ export const INTEGRATION_FLOWS: IntegrationFlow[] = [
 // ───────────────────────────────────────────────────────────────
 export const BEFORE_AFTER_DATA: ComparisonPoint[] = [
   {
-    traditional: 'Historial perdido cuando un técnico se va o cambia de celular.',
-    actuaya: 'Cada equipo o activo tiene hoja de vida trazable con código QR e historial permanente.',
+    traditional: 'Información crítica dispersa en Excels y chats de WhatsApp que se pierde cuando rota el personal.',
+    actuaya: 'Historial centralizado y trazable de cada cliente, contrato, activo, vehículo o proyecto en un solo lugar.',
   },
   {
-    traditional: 'Mantenimientos preventivos olvidados que hacen perder renovaciones y contratos.',
-    actuaya: 'Alertas automáticas de mantenimientos preventivos antes de cada vencimiento.',
+    traditional: 'Renovaciones, vencimientos, mantenimientos y seguimientos olvidados que hacen perder ingresos recurrentes.',
+    actuaya: 'Alertas y recordatorios automáticos programados según las reglas y ciclos reales de tu sector.',
   },
   {
-    traditional: 'Informes técnicos lentos hechos a mano en Word o pegando fotos por WhatsApp.',
-    actuaya: 'Informe profesional en PDF al instante con el logo de tu empresa, fotos y firma del cliente.',
+    traditional: 'Informes, actas, liquidaciones o cotizaciones hechos a mano que consumen horas cada semana.',
+    actuaya: 'Documentos y reportes profesionales generados al instante con el logo de tu empresa, listos para compartir.',
   },
   {
-    traditional: 'Sin claridad real de cuánto deja cada contrato, visita o técnico al final del mes.',
-    actuaya: 'Control real de tiempos, repuestos, costos y márgenes conectado con tus finanzas.',
+    traditional: 'Sin claridad real de cuánto deja cada contrato, servicio, sede o línea de negocio al cierre del mes.',
+    actuaya: 'Control real de tiempos, insumos, costos y márgenes conectado automáticamente con tus finanzas.',
   },
 ];
 
@@ -552,14 +552,14 @@ export const PLANS_DATA: PlanConfig[] = [
   {
     id: 'sectorial',
     name: 'Plan Sectorial',
-    subtitle: 'Ideal para ordenar la operación de campo de inmediato.',
+    subtitle: 'Ideal para ordenar la operación diaria de tu nicho de negocio de inmediato.',
     priceLabel: 'Según volumen de operación',
     priceNote: 'Definimos el alcance exacto en un diagnóstico gratuito de 20 minutos.',
     features: [
-      'Módulo vertical completo de tu industria (órdenes, activos/QR e informes PDF).',
-      'App operativa móvil para técnicos o equipo en campo.',
-      'Indicadores clave de cumplimiento, tiempos y servicios.',
-      'Portal o envío directo de reportes a tus clientes.',
+      'Módulo vertical completo diseñado para tu industria (flujos, trazabilidad y reportes).',
+      'App operativa móvil para tu equipo en oficina o en campo.',
+      'Indicadores clave de cumplimiento, tiempos y control operativo.',
+      'Envío directo de informes, actas o reportes profesionales a tus clientes.',
     ],
     ctaLabel: 'Cotizar Plan Sectorial',
     whatsappMessage:
@@ -570,14 +570,14 @@ export const PLANS_DATA: PlanConfig[] = [
     name: 'Plan Empresa Integral',
     badge: 'Recomendado',
     recommended: true,
-    subtitle: 'Conecta tu operación diaria con las finanzas, ventas y proyectos de tu empresa.',
+    subtitle: 'Conecta el módulo de tu sector con las finanzas, ventas y proyectos de tu empresa.',
     priceLabel: 'Operación + Gestión conectada',
     priceNote: 'Un solo ecosistema sin doble digitación entre áreas.',
     features: [
       'Todo lo incluido en el Plan Sectorial.',
-      'Finanzas y Contabilidad Operativa conectadas a cada orden o contrato.',
-      'Marketing y Seguimiento automático de preventivos y renovaciones.',
-      'Project Manager y Productividad para instalaciones y tareas del equipo.',
+      'Finanzas y Contabilidad Operativa conectadas a cada servicio, venta o contrato.',
+      'Marketing y Seguimiento automático de renovaciones, ciclos y reactivación.',
+      'Project Manager y Productividad para proyectos, obras y tareas del equipo.',
     ],
     ctaLabel: 'Solicitar demo Integral',
     whatsappMessage:
@@ -587,14 +587,14 @@ export const PLANS_DATA: PlanConfig[] = [
     id: 'medida',
     name: 'Implementación a la Medida',
     badge: 'Empresas Fundadoras',
-    subtitle: 'Acompañamiento llave en mano para migrar tus Excels y adaptar formatos a tu marca.',
+    subtitle: 'Acompañamiento llave en mano para migrar tus Excels o estructurar un vertical para tu nicho.',
     priceLabel: 'Programa Empresas Fundadoras',
     priceNote: 'Cupos limitados con acompañamiento directo del equipo de producto.',
     features: [
-      'Migración asistida de tus bases actuales de clientes y equipos en Excel.',
-      'Parametrización de formatos técnicos, checklists e informes PDF con tu marca.',
-      'Capacitación práctica a coordinadores y técnicos en campo.',
-      'Prioridad en ajustes y módulos específicos para tu operación.',
+      'Migración asistida de tus bases actuales de clientes, contratos o activos en Excel.',
+      'Parametrización de flujos, checklists y formatos PDF con la identidad de tu marca.',
+      'Capacitación práctica a administradores y equipo operativo.',
+      'Prioridad en ajustes y diseño de nuevos módulos específicos para tu sector.',
     ],
     ctaLabel: 'Postular a Empresas Fundadoras',
     whatsappMessage:
@@ -607,9 +607,9 @@ export const PLANS_DATA: PlanConfig[] = [
 // ───────────────────────────────────────────────────────────────
 export const FAQ_DATA: FaqItem[] = [
   {
-    question: '¿Es un software genérico o se adapta a cómo trabaja mi empresa?',
+    question: '¿Es un software genérico o realmente está diseñado para mi sector?',
     answer:
-      'ActuaYa parte de un módulo diseñado específicamente para el lenguaje y flujo real de tu sector —por ejemplo, equipos con QR, órdenes de servicio, técnicos en campo e informes PDF en climatización y mantenimiento—. Además, parametrizamos checklists, tipos de servicio y formatos de informe con la imagen de tu empresa.',
+      'En ActuaYa no te obligamos a forzar una herramienta genérica. Diseñamos módulos exclusivos para las reglas y procesos de cada nicho empresarial —como mantenimiento y climatización, inmobiliarias, talleres automotrices, obra menor o gastronomía—, y seguimos incorporando nuevos verticales según las necesidades reales de cada industria.',
   },
   {
     question: '¿Qué pasa si solo necesito el módulo de mi sector y aún no quiero usar Finanzas o Marketing?',
@@ -617,19 +617,19 @@ export const FAQ_DATA: FaqItem[] = [
       'Puedes empezar únicamente con el módulo operativo de tu sector (Plan Sectorial). La plataforma es modular: cuando tu equipo ya tenga ordenada la operación diaria, activas Finanzas, Marketing o Project Manager en el mismo entorno sin migrar datos.',
   },
   {
-    question: '¿Mis técnicos o equipo en campo pueden usarlo desde el celular?',
+    question: '¿Mi equipo operativo o en campo puede usarlo desde el celular?',
     answer:
-      'Sí. La operación de campo está pensada para el celular del técnico: recibe sus órdenes del día, escanea el QR del equipo, llena la ficha técnica, toma fotos de antes y después, recoge la firma del cliente y genera el informe PDF listo para compartir por WhatsApp.',
+      'Sí. Cada módulo cuenta con operación móvil pensada para el ritmo real de trabajo: consultar asignaciones del día, registrar evidencias fotográficas, llenar checklists, recoger firmas o aprobaciones y emitir reportes al instante desde el celular.',
   },
   {
     question: '¿Cómo pasamos la información que hoy tenemos en Excel?',
     answer:
-      'Te acompañamos en el arranque para importar tus clientes, sedes, equipos y contratos desde tus archivos actuales de Excel, sin frenar tu operación diaria. En pocos días ya puedes operar con historial centralizado.',
+      'Te acompañamos en el arranque para importar tus clientes, contratos, sedes, equipos o catálogos desde tus archivos actuales de Excel, sin frenar tu operación diaria. En pocos días ya operas con información centralizada.',
   },
   {
     question: '¿Cómo puedo solicitar un módulo para un sector que aún no aparece activo?',
     answer:
-      'Puedes usar el botón «Proponer mi sector» o escribirnos directamente por WhatsApp. Evaluamos los procesos operativos críticos de tu industria y te indicamos si aplica para acceso anticipado o desarrollo dentro del Programa Empresas Fundadoras.',
+      'Usa el botón «Proponer mi sector» o escríbenos directamente por WhatsApp. Evaluamos los procesos operativos críticos de tu nicho y te indicamos si aplica para acceso anticipado o diseño a la medida dentro del Programa Empresas Fundadoras.',
   },
 ];
 

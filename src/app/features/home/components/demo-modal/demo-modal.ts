@@ -91,7 +91,7 @@ export type DemoModalIntent = 'demo' | 'piloto' | 'sector-nuevo' | 'plan';
                   name="notes"
                   rows="2"
                   [(ngModel)]="notes"
-                  placeholder="Ej: Órdenes de servicio en campo, preventivos de equipos o informes en PDF."
+                  placeholder="Ej: Órdenes de servicio, contratos, recepción de vehículos, costos o seguimiento."
                 ></textarea>
               </label>
 
@@ -178,7 +178,7 @@ export class DemoModalComponent implements OnChanges {
   badgeText(): string {
     switch (this.intent) {
       case 'piloto':
-        return 'PROGRAMA PILOTO · HVAC/R';
+        return 'PROGRAMA PILOTO SECTORIAL';
       case 'sector-nuevo':
         return 'VERTICAL A LA MEDIDA';
       case 'plan':
@@ -191,7 +191,7 @@ export class DemoModalComponent implements OnChanges {
   modalTitle(): string {
     switch (this.intent) {
       case 'piloto':
-        return 'Postula al Piloto de Mantenimiento y Climatización';
+        return 'Postula al Piloto de tu sector';
       case 'sector-nuevo':
         return 'Cuéntanos cómo opera tu sector';
       case 'plan':
@@ -206,7 +206,7 @@ export class DemoModalComponent implements OnChanges {
       case 'sector-nuevo':
         return 'Evaluamos tu flujo operativo real para estructurar el módulo vertical que necesita tu empresa.';
       case 'piloto':
-        return 'En 20 minutos revisamos tus equipos, técnicos y formatos actuales para arrancar sin fricción.';
+        return 'En 20 minutos revisamos tus procesos, equipo y formatos actuales para arrancar sin fricción.';
       default:
         return 'Te mostramos la plataforma funcionando con ejemplos reales de tu industria. Sin compromiso.';
     }

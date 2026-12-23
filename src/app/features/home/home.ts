@@ -116,7 +116,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
           <div class="hero-content">
             <span class="hero-badge reveal revealed">
               <span class="badge-dot"></span>
-              Software operativo diseñado para tu sector
+              Módulos diseñados para cada sector empresarial
             </span>
 
             <h1 class="hero-title">
@@ -126,7 +126,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             </h1>
 
             <p class="hero-subtitle reveal revealed delay-1">
-              Deja atrás los Excels sueltos y el desorden en WhatsApp. En ActuaYa diseñamos módulos específicos para la operación real de tu industria —empezando por mantenimiento y climatización—, conectados con finanzas, marketing y proyectos en una sola plataforma.
+              Deja atrás el software genérico, los Excels sueltos y el desorden en WhatsApp. En ActuaYa creamos módulos operativos exclusivos para cada nicho y sector empresarial, conectados con finanzas, marketing y proyectos en una sola plataforma.
             </p>
 
             <div class="hero-actions reveal revealed delay-2">
@@ -142,16 +142,16 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
 
             <div class="hero-proof reveal revealed delay-3">
               <div class="proof-chip">
-                <span class="material-symbols-rounded">qr_code_2</span>
-                <span>Hojas de vida con QR</span>
+                <span class="material-symbols-rounded">category</span>
+                <span>Módulos exclusivos por nicho</span>
               </div>
               <div class="proof-chip">
-                <span class="material-symbols-rounded">smartphone</span>
-                <span>App técnicos en campo</span>
+                <span class="material-symbols-rounded">devices</span>
+                <span>Operación web y móvil</span>
               </div>
               <div class="proof-chip">
-                <span class="material-symbols-rounded">picture_as_pdf</span>
-                <span>PDF automático por WhatsApp</span>
+                <span class="material-symbols-rounded">hub</span>
+                <span>Conectado con finanzas y ventas</span>
               </div>
             </div>
           </div>
@@ -168,7 +168,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                 (click)="heroVisualMode.set('board')"
               >
                 <span class="material-symbols-rounded">dashboard</span>
-                Tablero operativo en vivo
+                Explorar por sector
               </button>
               <button
                 type="button"
@@ -179,7 +179,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                 (click)="heroVisualMode.set('scene')"
               >
                 <span class="material-symbols-rounded">view_in_ar</span>
-                Operación HVAC/R + QR
+                Ecosistema modular 3D
               </button>
             </div>
 
@@ -193,22 +193,22 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             } @else {
               <div class="scene-stage parallax-card">
                 <img
-                  src="/assets/images/actuaya-hero-hvac.jpg"
-                  alt="Equipo de climatización HVAC con código QR y reporte técnico móvil ActuaYa"
+                  src="/assets/images/actuaya-architecture-hub.jpg"
+                  alt="Ecosistema modular ActuaYa: módulos exclusivos por sector conectados con finanzas, marketing y proyectos"
                   class="scene-img"
                 />
                 <div class="glass-float float-top">
                   <span class="float-dot"></span>
                   <div>
-                    <strong>QR #EQ-084 escaneado</strong>
-                    <span>Hoja de vida y último preventivo al día</span>
+                    <strong>Módulos exclusivos por nicho</strong>
+                    <span>Cada sector opera con sus propios flujos</span>
                   </div>
                 </div>
                 <div class="glass-float float-bottom">
-                  <span class="material-symbols-rounded">picture_as_pdf</span>
+                  <span class="material-symbols-rounded">hub</span>
                   <div>
-                    <strong>Informe PDF enviado</strong>
-                    <span>Fotos antes/después + firma del cliente</span>
+                    <strong>Suite conectada en vivo</strong>
+                    <span>Finanzas, marketing, proyectos y equipo</span>
                   </div>
                 </div>
               </div>
@@ -223,12 +223,12 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
       <section class="section section-porcelain" id="sectores">
         <div class="container">
           <div class="section-header reveal">
-            <span class="section-badge orange">SOLUCIONES POR SECTOR EMPRESARIAL</span>
+            <span class="section-badge orange">MÓDULOS EXCLUSIVOS POR SECTOR Y NICHO</span>
             <h2 class="reveal-heading">
-              <span class="line-mask"><span>El software que habla el idioma real de tu industria.</span></span>
+              <span class="line-mask"><span>Un módulo diseñado exactamente para cómo opera tu sector.</span></span>
             </h2>
             <p>
-              Arrancamos con nuestro módulo operativo para climatización y mantenimiento técnico —disponible hoy— y escalamos nuevos verticales conectados al mismo ecosistema.
+              No forzamos software genérico sobre tu negocio. Desarrollamos módulos verticales exclusivos para distintos nichos de mercado y seguimos sumando nuevos sectores empresariales dentro del mismo ecosistema.
             </p>
           </div>
 
@@ -392,16 +392,16 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             </div>
             <div class="arch-core-overlay">
               <span class="layer-step">CAPA 1 · EL CORAZÓN DE TU NEGOCIO</span>
-              <h3>Módulo Sectorial (Operación diaria en campo y oficina)</h3>
+              <h3>Módulo Sectorial (Diseñado exclusivamente para tu nicho)</h3>
               <p>
-                Opera el día a día exacto de tu industria con tu mismo lenguaje y flujos: órdenes de servicio, técnicos en campo, hojas de vida de equipos, contratos y actas de entrega.
+                Cada industria tiene reglas propias. Construimos módulos específicos para la operación real de cada nicho empresarial: órdenes de servicio, contratos, recepción de vehículos, obras, costos o entregas con evidencia.
               </p>
               <div class="layer-pills">
-                <span>Órdenes de servicio</span>
-                <span>Equipos con QR</span>
-                <span>Preventivos automáticos</span>
-                <span>Informes PDF</span>
-                <span>Técnicos y garantías</span>
+                <span>Flujos propios de tu nicho</span>
+                <span>Operación en tiempo real</span>
+                <span>App móvil para tu equipo</span>
+                <span>Reportes y actas automáticas</span>
+                <span>Trazabilidad de clientes y activos</span>
               </div>
             </div>
           </div>
@@ -672,7 +672,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             <span class="closing-eyebrow">DIAGNÓSTICO OPERATIVO GRATUITO</span>
             <h2>Ordena la operación de tu empresa con tecnología diseñada para tu sector.</h2>
             <p>
-              Revisamos tus órdenes, equipos, formatos y oportunidades de control en una sesión práctica de 20 minutos.
+              Revisamos tus procesos, formatos actuales y oportunidades de control en una sesión práctica de 20 minutos —ya sea sobre un módulo activo o diseñando el vertical de tu nicho.
             </p>
             <div class="closing-actions">
               <button
