@@ -40,6 +40,10 @@ export interface SectorConfig {
   name: string;
   shortName: string;
   icon: string;
+  illustration: string;
+  illustrationAlt: string;
+  illustrationCaption: string;
+  illustrationIcon: string;
   status: SectorStatus;
   statusLabel: string;
   focus: string;
@@ -125,6 +129,10 @@ export const SECTORS_DATA: SectorConfig[] = [
     name: 'Mantenimiento de Equipos y Servicio Técnico',
     shortName: 'Mantenimiento de Equipos',
     icon: 'build_circle',
+    illustration: '/assets/images/actuaya-hero-hvac.jpg',
+    illustrationAlt: 'Módulo vertical de mantenimiento de equipos y servicio técnico ActuaYa',
+    illustrationCaption: 'Trazabilidad por equipo desde el primer servicio',
+    illustrationIcon: 'qr_code_scanner',
     status: 'disponible',
     statusLabel: 'Disponible ahora',
     focus: 'Empresas de mantenimiento industrial y comercial, maquinaria, equipos técnicos, plantas eléctricas, climatización y servicio técnico en campo.',
@@ -196,6 +204,10 @@ export const SECTORS_DATA: SectorConfig[] = [
     name: 'Restaurantes y Gastronomía',
     shortName: 'Restaurantes',
     icon: 'restaurant',
+    illustration: '/assets/images/actuaya-sector-restaurantes.jpg',
+    illustrationAlt: 'Módulo vertical de restaurantes: POS de mesas, menú digital QR y comandas ActuaYa',
+    illustrationCaption: 'Mesas, menú QR y comandas sincronizados en vivo',
+    illustrationIcon: 'restaurant_menu',
     status: 'disponible',
     statusLabel: 'Disponible ahora',
     focus: 'Restaurantes, cafés, bares y negocios gastronómicos que necesitan agilizar mesas, menú y operación diaria.',
@@ -263,6 +275,10 @@ export const SECTORS_DATA: SectorConfig[] = [
     name: 'Comercio y Retail',
     shortName: 'Comercio y Retail',
     icon: 'storefront',
+    illustration: '/assets/images/actuaya-sector-retail.jpg',
+    illustrationAlt: 'Módulo vertical de comercio y retail: POS rápido e inventario en tiempo real ActuaYa',
+    illustrationCaption: 'Cada venta descuenta stock y actualiza tus reportes',
+    illustrationIcon: 'point_of_sale',
     status: 'disponible',
     statusLabel: 'Disponible ahora',
     focus: 'Tiendas físicas, minimarkets, distribuidoras y comercios con punto de venta e inventario activo.',
@@ -330,6 +346,10 @@ export const SECTORS_DATA: SectorConfig[] = [
     name: 'Inmobiliarias y Administración de Propiedades',
     shortName: 'Inmobiliarias',
     icon: 'apartment',
+    illustration: '/assets/images/actuaya-sector-inmobiliarias.jpg',
+    illustrationAlt: 'Módulo vertical de inmobiliarias: portafolio de propiedades, contratos y vencimientos ActuaYa',
+    illustrationCaption: 'Contratos, vencimientos y liquidaciones centralizados',
+    illustrationIcon: 'domain_verification',
     status: 'en-despliegue',
     statusLabel: 'Próximamente / Acceso anticipado',
     focus: 'Inmobiliarias, administradores de arriendos y gestores de portafolios de inmuebles.',
@@ -401,6 +421,10 @@ export const SECTORS_DATA: SectorConfig[] = [
     name: 'Talleres Automotrices y Servitecas',
     shortName: 'Talleres Automotrices',
     icon: 'directions_car',
+    illustration: '/assets/images/actuaya-sector-talleres.jpg',
+    illustrationAlt: 'Módulo vertical de talleres automotrices: recepción por placa, control en patio y posventa ActuaYa',
+    illustrationCaption: 'Recepción fotográfica, patio y alertas por kilometraje',
+    illustrationIcon: 'car_repair',
     status: 'proximamente',
     statusLabel: 'Próximamente',
     focus: 'Talleres mecánicos, servitecas, centros de diagnóstico y mantenimiento de flotas.',
@@ -461,6 +485,10 @@ export const SECTORS_DATA: SectorConfig[] = [
     name: 'Instalaciones y Obra Menor',
     shortName: 'Instalaciones y Obra',
     icon: 'engineering',
+    illustration: '/assets/images/actuaya-sector-instalaciones.jpg',
+    illustrationAlt: 'Módulo vertical de instalaciones y obra menor: fases, cronogramas y actas de entrega ActuaYa',
+    illustrationCaption: 'Avance por fases, materiales y actas con evidencia',
+    illustrationIcon: 'architecture',
     status: 'proximamente',
     statusLabel: 'Próximamente',
     focus: 'Empresas de instalaciones eléctricas, redes, seguridad electrónica, drywall, vidrio y remodelaciones.',

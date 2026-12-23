@@ -133,10 +133,6 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                 Explorar soluciones por sector
                 <span class="material-symbols-rounded">arrow_downward</span>
               </a>
-              <button type="button" class="btn-neu-lg" (click)="openDemoModal('demo')">
-                <span class="material-symbols-rounded">calendar_month</span>
-                Agendar demostración
-              </button>
             </div>
           </div>
 
@@ -248,19 +244,17 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
               </div>
 
               <aside class="spotlight-side">
-                @if (sec.slug === 'mantenimiento-de-equipos') {
-                  <div class="side-illustration-card">
-                    <img
-                      src="/assets/images/actuaya-hero-hvac.jpg"
-                      alt="Módulo vertical de mantenimiento de equipos y servicio técnico ActuaYa"
-                      loading="lazy"
-                    />
-                    <div class="side-caption">
-                      <span class="material-symbols-rounded">qr_code_scanner</span>
-                      <span>Trazabilidad por equipo desde el primer servicio</span>
-                    </div>
+                <div class="side-illustration-card">
+                  <img
+                    [src]="sec.illustration"
+                    [alt]="sec.illustrationAlt"
+                    loading="lazy"
+                  />
+                  <div class="side-caption">
+                    <span class="material-symbols-rounded">{{ sec.illustrationIcon }}</span>
+                    <span>{{ sec.illustrationCaption }}</span>
                   </div>
-                }
+                </div>
 
                 <div class="side-card">
                   <span class="side-eyebrow">Conexión automática con la Suite</span>
