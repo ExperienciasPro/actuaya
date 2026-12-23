@@ -128,6 +128,15 @@ $max-width: 1220px;
   padding: 96px 0;
   scroll-margin-top: 80px;
 
+  &#sectores {
+    padding-top: 44px;
+    background: linear-gradient(180deg, rgba(236, 241, 249, 0.45) 0%, #ECF1F9 96px);
+
+    @media (max-width: 768px) {
+      padding-top: 32px;
+    }
+  }
+
   &.section-porcelain {
     background: #ECF1F9;
   }
@@ -644,10 +653,10 @@ $max-width: 1220px;
 .hero {
   position: relative;
   z-index: 2;
-  padding: 40px 0 72px;
+  padding: 40px 0 28px;
 
   @media (max-width: 768px) {
-    padding: 28px 0 48px;
+    padding: 28px 0 20px;
   }
 }
 
