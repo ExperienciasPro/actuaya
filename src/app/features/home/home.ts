@@ -220,13 +220,6 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                       {{ sec.ctaPrimary }}
                       <span class="material-symbols-rounded">arrow_forward</span>
                     </a>
-                    <button
-                      type="button"
-                      class="btn-action-outline-lg"
-                      (click)="openDemoModal('piloto', sec.name, sec.ctaSecondary)"
-                    >
-                      {{ sec.ctaSecondary }}
-                    </button>
                   } @else {
                     <button
                       type="button"

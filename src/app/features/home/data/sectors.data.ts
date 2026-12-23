@@ -161,9 +161,9 @@ export const SECTORS_DATA: SectorConfig[] = [
       },
     ],
     ctaPrimary: 'Ver solución para Mantenimiento de Equipos',
-    ctaSecondary: 'Postular al Piloto',
+    ctaSecondary: 'Solicitar demo',
     whatsappMessage:
-      'Hola equipo de ActuaYa, tengo una empresa de mantenimiento de equipos / servicio técnico y quiero postular al piloto y ver una demo.',
+      'Hola equipo de ActuaYa, tengo una empresa de mantenimiento de equipos / servicio técnico y quiero ver una demo.',
     heroPreview: {
       boardTitle: 'Operación en campo · Mantenimiento de Equipos',
       boardSubtitle: 'Tablero en vivo · Órdenes de trabajo y activos QR',

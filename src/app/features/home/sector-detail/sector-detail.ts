@@ -65,8 +65,8 @@ import { DemoModalComponent, DemoModalIntent } from '../components/demo-modal/de
               <p class="hero-focus"><strong>Enfoque:</strong> {{ sec.focus }}</p>
 
               <div class="hero-actions">
-                <button type="button" class="btn-primary" (click)="openDemo(sec.status === 'disponible' ? 'piloto' : 'demo')">
-                  {{ sec.status === 'disponible' ? 'Postular al Piloto' : sec.ctaPrimary }}
+                <button type="button" class="btn-primary" (click)="openDemo('demo')">
+                  {{ sec.status === 'disponible' ? 'Solicitar demo' : sec.ctaPrimary }}
                   <span class="material-symbols-rounded">arrow_forward</span>
                 </button>
                 <a class="btn-outline" [href]="whatsappUrl(sec)" target="_blank" rel="noopener noreferrer">
