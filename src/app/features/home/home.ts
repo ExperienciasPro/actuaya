@@ -156,13 +156,6 @@ interface PresentationSlide {
 
               <h1 class="hero-title">{{ hero.title }}</h1>
               <p class="hero-subtitle">{{ hero.subtitle }}</p>
-
-              <div class="hero-ctas">
-                <button type="button" class="btn-cta-orange" (click)="scrollToClosing()">
-                  <span>{{ hero.ctaPrimary }}</span>
-                  <span class="material-symbols-rounded">arrow_forward</span>
-                </button>
-              </div>
             </div>
 
             <div class="hero-visual">
