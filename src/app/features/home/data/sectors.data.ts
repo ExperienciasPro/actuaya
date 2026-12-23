@@ -49,6 +49,7 @@ export interface SectorConfig {
   focus: string;
   headline: string;
   operationalProblem: string;
+  quickHighlights: string[];
   features: string[];
   suiteConnections: SectorSuiteConnection[];
   ctaPrimary: string;
@@ -139,6 +140,12 @@ export const SECTORS_DATA: SectorConfig[] = [
     headline: 'Control total de tus técnicos en campo, hojas de vida con QR y mantenimientos preventivos.',
     operationalProblem:
       'Cuando cada técnico lleva el historial en su WhatsApp y los preventivos viven en hojas de Excel, se pierden contratos, se repiten fallas y entregar un informe técnico toma horas.',
+    quickHighlights: [
+      'Hoja de vida por equipo con QR',
+      'Alertas automáticas de preventivos',
+      'Órdenes móviles con fotos y firma',
+      'Informe PDF listo para WhatsApp',
+    ],
     features: [
       'Hoja de vida por equipo con código QR e historial completo de intervenciones.',
       'Programación automática de mantenimientos preventivos para no perder renovaciones.',
@@ -214,6 +221,12 @@ export const SECTORS_DATA: SectorConfig[] = [
     headline: 'POS Restaurante, menú digital con QR, turnos de personal y reportes operativos en un solo lugar.',
     operationalProblem:
       'Operar un restaurante entre comandas sueltas, cartas desactualizadas, turnos desordenados y cierres manuales genera demoras en salón y fugas de margen.',
+    quickHighlights: [
+      'POS con plano de mesas y propinas',
+      'Menú digital QR en tiempo real',
+      'Turnos de cocina y salón sin cruces',
+      'Insumos, caja y ventas del día',
+    ],
     features: [
       'POS Restaurante con plano de mesas interactivo, cuentas abiertas, pedidos y control de propinas.',
       'Menú Digital público con código QR para actualizar platos, precios y disponibilidad al instante.',
@@ -285,6 +298,12 @@ export const SECTORS_DATA: SectorConfig[] = [
     headline: 'POS Retail ágil, control de inventario en tiempo real y reportes de rotación conectados a tu caja.',
     operationalProblem:
       'Vender en mostrador sin descontar inventario automáticamente ni medir rotación real genera quiebres de stock, descuadres de caja y compras a ciegas.',
+    quickHighlights: [
+      'POS ágil de mostrador y caja',
+      'Inventario en vivo y alertas de mínimo',
+      'Catálogo y cotizador por WhatsApp',
+      'Ranking de rotación y ticket diario',
+    ],
     features: [
       'POS Retail rápido para caja registradora, ventas de mostrador y múltiples medios de pago.',
       'Control de inventario en tiempo real con entradas, salidas y alertas automáticas de stock mínimo.',
@@ -356,6 +375,12 @@ export const SECTORS_DATA: SectorConfig[] = [
     headline: 'Centraliza contratos, vencimientos, propietarios y arreglos locativos sin planillas paralelas.',
     operationalProblem:
       'Administrar decenas o cientos de inmuebles entre Excel, correos y chats genera olvidos en incrementos de canon, demoras en liquidaciones y reclamos sin seguimiento.',
+    quickHighlights: [
+      'Ficha e inventario de inmuebles',
+      'Contratos, vencimientos e IPC',
+      'Liquidaciones a propietarios',
+      'Tickets de arreglos locativos',
+    ],
     features: [
       'Inventario estructurado de inmuebles con ficha técnica, fotografías y estado de ocupación.',
       'Gestión centralizada de propietarios, inquilinos y codeudores con historial documental.',
@@ -431,6 +456,12 @@ export const SECTORS_DATA: SectorConfig[] = [
     headline: 'Recepción digital por placa, trazabilidad en patio y alertas que hacen volver al cliente.',
     operationalProblem:
       'Órdenes en papel, cotizaciones que tardan en aprobarse y clientes que no saben en qué estado va su vehículo frenan la rotación del patio y la recompra.',
+    quickHighlights: [
+      'Recepción fotográfica por placa',
+      'Cotizaciones aprobadas por WhatsApp',
+      'Estado en vivo de vehículos en patio',
+      'Alertas por fecha o kilometraje',
+    ],
     features: [
       'Recepción fotográfica del vehículo en celular para evitar reclamos por daños previos.',
       'Historial técnico completo por placa, kilometraje y servicios realizados.',
@@ -495,6 +526,12 @@ export const SECTORS_DATA: SectorConfig[] = [
     headline: 'Cotiza con precisión, controla cada fase en obra y cierra con actas de entrega respaldadas.',
     operationalProblem:
       'Sin control entre lo cotizado y lo ejecutado en campo, los sobrecostos en materiales, retrasos en cuadrillas y entregas sin acta firmada se comen la utilidad del proyecto.',
+    quickHighlights: [
+      'Cotización por materiales y medidas',
+      'Cronograma de obra por fases',
+      'Actas digitales con fotos y firma',
+      'Seguimiento de garantías y posventa',
+    ],
     features: [
       'Cotizaciones ágiles por materiales, medidas y mano de obra con margen visible.',
       'Cronogramas de ejecución por fases, hitos y cuadrillas en campo.',

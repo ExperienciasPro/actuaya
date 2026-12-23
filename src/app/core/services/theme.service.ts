@@ -99,7 +99,12 @@ export class ThemeService {
   private readonly ICONS_KEY = 'um_icon_pack';
   private readonly TEXT_SIZE_KEY = 'um_text_size';
 
-  private themeSignal = signal<AppTheme>('auto');
+  // Estilo predeterminado para todos los clientes (si no lo cambian manualmente):
+  //   • Modo: Claro ('light')
+  //   • Paleta: ActuaYa Oficial (Cobalto + Naranja) ('default')
+  //   • Iconos: Circular Plano ('circles')
+  //   • Texto: Normal ('medium')
+  private themeSignal = signal<AppTheme>('light');
   private paletteSignal = signal<string>('default');
   private iconPackSignal = signal<string>('circles');
   private textSizeSignal = signal<AppTextSize>('medium');
@@ -114,7 +119,11 @@ export class ThemeService {
     if (saved) this.themeSignal.set(saved);
 
     const savedPalette = this.storage.get<string>(this.PALETTE_KEY);
-    if (savedPalette) this.paletteSignal.set(savedPalette);
+    if (savedPalette && COLOR_PALETTES.some(p => p.id === savedPalette)) {
+      this.paletteSignal.set(savedPalette);
+    } else {
+      this.paletteSignal.set('default');
+    }
 
     const savedIcons = this.storage.get<string>(this.ICONS_KEY);
     if (savedIcons) this.iconPackSignal.set(savedIcons);

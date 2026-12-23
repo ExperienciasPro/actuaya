@@ -218,22 +218,28 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                         }
                         {{ sec.statusLabel }}
                       </span>
-                      <span class="spotlight-focus">{{ sec.focus }}</span>
                     </div>
 
                     <h3>{{ sec.name }}</h3>
-                    <p class="spotlight-problem">{{ sec.operationalProblem }}</p>
+                    <p class="spotlight-headline">{{ sec.headline }}</p>
 
-                    <div class="spotlight-features">
-                      <h4>Qué resuelve en tu operación diaria:</h4>
-                      <ul>
-                        @for (feat of sec.features; track feat) {
-                          <li>
-                            <span class="feat-check material-symbols-rounded">check_circle</span>
-                            <span>{{ feat }}</span>
-                          </li>
-                        }
-                      </ul>
+                    <ul class="spotlight-quick-grid">
+                      @for (item of sec.quickHighlights; track item) {
+                        <li>
+                          <span class="feat-check material-symbols-rounded">check_circle</span>
+                          <span>{{ item }}</span>
+                        </li>
+                      }
+                    </ul>
+
+                    <div class="spotlight-suite-strip">
+                      <span class="suite-strip-label">
+                        <span class="material-symbols-rounded">hub</span>
+                        Conectado con:
+                      </span>
+                      @for (conn of sec.suiteConnections; track conn.moduleName) {
+                        <span class="suite-chip">{{ conn.moduleName }}</span>
+                      }
                     </div>
 
                     <div class="spotlight-actions">
@@ -243,17 +249,17 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                           <span class="material-symbols-rounded">arrow_forward</span>
                         </a>
                       } @else {
+                        <a class="btn-navy-lg" [routerLink]="['/sectores', sec.slug]">
+                          Ver alcance completo
+                          <span class="material-symbols-rounded">arrow_forward</span>
+                        </a>
                         <button
                           type="button"
-                          class="btn-action-lg"
+                          class="btn-action-outline-lg"
                           (click)="openDemoModal('demo', sec.name, sec.ctaPrimary)"
                         >
                           {{ sec.ctaPrimary }}
-                          <span class="material-symbols-rounded">arrow_forward</span>
                         </button>
-                        <a class="btn-neu-lg" [routerLink]="['/sectores', sec.slug]">
-                          Ver alcance del módulo
-                        </a>
                       }
                     </div>
                   </div>
@@ -268,22 +274,6 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                       <div class="side-caption">
                         <span class="material-symbols-rounded">{{ sec.illustrationIcon }}</span>
                         <span>{{ sec.illustrationCaption }}</span>
-                      </div>
-                    </div>
-
-                    <div class="side-card">
-                      <span class="side-eyebrow">Conexión automática con la Suite</span>
-                      <h4>Cómo se integra con tus áreas de gestión</h4>
-                      <div class="side-connections">
-                        @for (conn of sec.suiteConnections; track conn.moduleName) {
-                          <div class="side-conn-item">
-                            <span class="material-symbols-rounded">hub</span>
-                            <div>
-                              <strong>{{ conn.moduleName }}</strong>
-                              <p>{{ conn.benefit }}</p>
-                            </div>
-                          </div>
-                        }
                       </div>
                     </div>
                   </aside>

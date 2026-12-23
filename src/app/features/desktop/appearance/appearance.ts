@@ -141,8 +141,8 @@ import { ThemeService, COLOR_PALETTES, ICON_PACKS, AppTheme, AppTextSize } from 
       background: #fff; cursor: pointer; display: flex; flex-direction: column;
       align-items: center; gap: 8px; transition: all 0.2s;
     }
-    .theme-btn:hover { border-color: #a29bfe; }
-    .theme-btn.active { border-color: #6c5ce7; background: #f0ecff; }
+    .theme-btn:hover { border-color: rgba(var(--accent-rgb, 26, 49, 140), 0.45); }
+    .theme-btn.active { border-color: var(--accent, #1A318C); background: var(--accent-light, #E8EEFF); }
     .theme-icon { font-size: 28px; }
     .theme-label { font-size: 0.85rem; font-weight: 600; color: #334155; }
 
@@ -153,12 +153,12 @@ import { ThemeService, COLOR_PALETTES, ICON_PACKS, AppTheme, AppTextSize } from 
       background: #fff; cursor: pointer; display: flex; flex-direction: column;
       gap: 10px; transition: all 0.2s; position: relative;
     }
-    .palette-card:hover { border-color: #a29bfe; transform: translateY(-2px); }
-    .palette-card.active { border-color: #6c5ce7; box-shadow: 0 4px 16px rgba(108,92,231,0.18); }
+    .palette-card:hover { border-color: rgba(var(--accent-rgb, 26, 49, 140), 0.45); transform: translateY(-2px); }
+    .palette-card.active { border-color: var(--accent, #1A318C); box-shadow: 0 6px 18px rgba(var(--accent-rgb, 26, 49, 140), 0.16); }
     .palette-preview { display: flex; gap: 6px; }
     .color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
     .palette-name { font-size: 0.88rem; font-weight: 600; color: #334155; }
-    .check-mark { position: absolute; top: 10px; right: 12px; background: #6c5ce7; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+    .check-mark { position: absolute; top: 10px; right: 12px; background: var(--accent, #1A318C); color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
 
     /* Icon Packs */
     .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
@@ -167,8 +167,8 @@ import { ThemeService, COLOR_PALETTES, ICON_PACKS, AppTheme, AppTextSize } from 
       background: #fff; cursor: pointer; display: flex; flex-direction: column;
       align-items: center; gap: 10px; transition: all 0.2s; position: relative;
     }
-    .icon-card:hover { border-color: #a29bfe; transform: translateY(-2px); }
-    .icon-card.active { border-color: #6c5ce7; box-shadow: 0 4px 16px rgba(108,92,231,0.18); }
+    .icon-card:hover { border-color: rgba(var(--accent-rgb, 26, 49, 140), 0.45); transform: translateY(-2px); }
+    .icon-card.active { border-color: var(--accent, #1A318C); box-shadow: 0 6px 18px rgba(var(--accent-rgb, 26, 49, 140), 0.16); }
     .icon-preview { font-size: 24px; letter-spacing: 4px; }
     .font-preview { display: flex; gap: 8px; letter-spacing: 0; }
     .msym {
@@ -191,10 +191,10 @@ import { ThemeService, COLOR_PALETTES, ICON_PACKS, AppTheme, AppTextSize } from 
       justify-content: center;
       font-size: 20px;
     }
-    .msym-circle:nth-child(1) { background: #26a69a; }
-    .msym-circle:nth-child(2) { background: #5c6bc0; }
-    .msym-circle:nth-child(3) { background: #ef5350; }
-    .msym-circle:nth-child(4) { background: #ffa726; }
+    .msym-circle:nth-child(1) { background: #1A318C; }
+    .msym-circle:nth-child(2) { background: #F4790F; }
+    .msym-circle:nth-child(3) { background: #2E4FC4; }
+    .msym-circle:nth-child(4) { background: #109E6B; }
     .msym-glass {
       font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
       color: transparent;
