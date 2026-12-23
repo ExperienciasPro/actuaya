@@ -129,7 +129,7 @@ $max-width: 1220px;
   scroll-margin-top: 80px;
 
   &.section-porcelain {
-    background: rgba(244, 246, 251, 0.78);
+    background: #ECF1F9;
   }
 
   &.section-white {
@@ -839,13 +839,13 @@ $max-width: 1220px;
 .sector-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: 22px;
+  margin-bottom: 36px;
 
   @media (max-width: 1040px) {
     display: flex;
     overflow-x: auto;
-    padding: 4px 2px 12px;
+    padding: 12px 6px 18px;
     scrollbar-width: thin;
   }
 }
@@ -853,35 +853,40 @@ $max-width: 1220px;
 .sector-tab {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   text-align: left;
-  padding: 18px 18px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  background: linear-gradient(145deg, #ffffff 0%, #eff3fa 100%);
-  box-shadow: $neu-soft;
+  padding: 20px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(145deg, #F4F7FC 0%, #E4EBF6 100%);
+  box-shadow:
+    10px 10px 22px rgba(14, 29, 86, 0.14),
+    -9px -9px 20px rgba(255, 255, 255, 0.98),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.85);
   color: $c-navy-ink;
   font-family: inherit;
   cursor: pointer;
-  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, background 220ms ease;
   min-width: 0;
 
   @media (max-width: 1040px) {
     flex: 0 0 auto;
-    min-width: 248px;
+    min-width: 256px;
   }
 
   .tab-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: #F4F6FB;
-    box-shadow: $neu-inset;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #E8EEF8;
+    box-shadow:
+      inset 4px 4px 8px rgba(14, 29, 86, 0.14),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.96);
     color: $c-navy;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 21px;
+    font-size: 22px;
     flex-shrink: 0;
   }
 
@@ -894,13 +899,13 @@ $max-width: 1220px;
   }
 
   .tab-name {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.25;
   }
 
   .tab-status {
-    font-size: 0.7rem;
+    font-size: 0.71rem;
     font-weight: 700;
 
     &.st-disponible { color: $c-orange-deep; }
@@ -909,10 +914,20 @@ $max-width: 1220px;
   }
 
   .tab-arrow {
-    font-size: 20px;
-    color: $c-text-muted;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #E8EEF8;
+    box-shadow:
+      3px 3px 6px rgba(14, 29, 86, 0.12),
+      -3px -3px 6px rgba(255, 255, 255, 0.95);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    color: $c-navy;
     flex-shrink: 0;
-    transition: transform 220ms ease, color 200ms ease;
+    transition: transform 220ms ease, color 200ms ease, box-shadow 200ms ease;
   }
 
   &.is-available .tab-icon {
@@ -920,31 +935,52 @@ $max-width: 1220px;
   }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: $neu-raised;
+    transform: translateY(-3px);
+    box-shadow:
+      14px 14px 28px rgba(14, 29, 86, 0.18),
+      -10px -10px 22px rgba(255, 255, 255, 1),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.95);
 
     .tab-arrow {
       color: $c-orange;
     }
   }
 
+  &:active:not(.active) {
+    transform: translateY(0);
+    background: #E6EDF7;
+    box-shadow:
+      inset 6px 6px 12px rgba(14, 29, 86, 0.16),
+      inset -6px -6px 12px rgba(255, 255, 255, 0.95);
+  }
+
   &.active {
-    background: linear-gradient(135deg, $c-navy-deep 0%, $c-navy 100%);
-    border-color: transparent;
+    background: linear-gradient(145deg, #1E389E 0%, $c-navy-deep 100%);
+    border-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
-    box-shadow: 0 14px 30px rgba(14, 29, 86, 0.24);
+    box-shadow:
+      10px 12px 26px rgba(14, 29, 86, 0.34),
+      -6px -6px 16px rgba(255, 255, 255, 0.85),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.18),
+      inset -3px -3px 8px rgba(7, 15, 48, 0.45);
 
     .tab-name {
       color: #ffffff;
     }
 
     .tab-icon {
-      background: rgba(255, 255, 255, 0.14);
-      box-shadow: none;
+      background: rgba(9, 19, 58, 0.55);
+      box-shadow:
+        inset 3px 3px 6px rgba(5, 11, 36, 0.65),
+        inset -2px -2px 5px rgba(255, 255, 255, 0.12);
       color: $c-orange-light;
     }
 
     .tab-arrow {
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 2px 2px 4px rgba(5, 11, 36, 0.4),
+        inset -2px -2px 4px rgba(255, 255, 255, 0.12);
       color: $c-orange-light;
     }
 
