@@ -774,16 +774,33 @@ $max-width: 1220px;
 // ═══════════════════════════════════════════
 // 3. SOLUCIONES POR SECTOR EMPRESARIAL
 // ═══════════════════════════════════════════
+.sector-tabs-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: $c-text-muted;
+
+  .material-symbols-rounded {
+    font-size: 18px;
+    color: $c-orange;
+  }
+}
+
 .sector-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: 16px;
+  margin-bottom: 32px;
 
   @media (max-width: 1040px) {
     display: flex;
     overflow-x: auto;
-    padding: 4px 2px 10px;
+    padding: 4px 2px 12px;
     scrollbar-width: thin;
   }
 }
@@ -791,58 +808,66 @@ $max-width: 1220px;
 .sector-tab {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: left;
-  padding: 14px;
-  border-radius: 16px;
+  padding: 18px 18px;
+  border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.92);
   background: linear-gradient(145deg, #ffffff 0%, #eff3fa 100%);
   box-shadow: $neu-soft;
   color: $c-navy-ink;
   font-family: inherit;
   cursor: pointer;
-  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
   min-width: 0;
 
   @media (max-width: 1040px) {
     flex: 0 0 auto;
-    min-width: 226px;
+    min-width: 248px;
   }
 
   .tab-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     background: #F4F6FB;
     box-shadow: $neu-inset;
     color: $c-navy;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 21px;
     flex-shrink: 0;
   }
 
   .tab-copy {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     min-width: 0;
+    flex: 1;
   }
 
   .tab-name {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     font-weight: 700;
     line-height: 1.25;
   }
 
   .tab-status {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 700;
 
     &.st-disponible { color: $c-orange-deep; }
     &.st-en-despliegue { color: $c-navy; }
     &.st-proximamente { color: $c-text-muted; }
+  }
+
+  .tab-arrow {
+    font-size: 20px;
+    color: $c-text-muted;
+    flex-shrink: 0;
+    transition: transform 220ms ease, color 200ms ease;
   }
 
   &.is-available .tab-icon {
@@ -852,6 +877,10 @@ $max-width: 1220px;
   &:hover {
     transform: translateY(-2px);
     box-shadow: $neu-raised;
+
+    .tab-arrow {
+      color: $c-orange;
+    }
   }
 
   &.active {
@@ -870,6 +899,10 @@ $max-width: 1220px;
       color: $c-orange-light;
     }
 
+    .tab-arrow {
+      color: $c-orange-light;
+    }
+
     .tab-status {
       &.st-disponible { color: $c-orange-light; }
       &.st-en-despliegue { color: #B5C8FF; }
@@ -878,21 +911,85 @@ $max-width: 1220px;
   }
 }
 
-.sector-spotlight {
+// Contenedor expandible fluido para el Bloque 3
+.spotlight-expand-wrap {
   display: grid;
-  grid-template-columns: 1.28fr 0.92fr;
-  gap: 28px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  transition:
+    grid-template-rows 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease,
+    margin-bottom 360ms ease;
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-bottom: 36px;
+  }
+}
+
+.spotlight-expand-inner {
+  overflow: hidden;
+  padding: 4px 2px 10px;
+}
+
+@keyframes spotlightEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.spotlight-animate-in {
+  animation: spotlightEnter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sector-spotlight {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.24fr 0.96fr;
+  gap: 36px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   border-radius: 26px;
-  padding: 36px;
+  padding: 40px 38px;
   box-shadow: $neu-raised;
-  margin-bottom: 24px;
 
   @media (max-width: 960px) {
     grid-template-columns: 1fr;
-    padding: 24px 18px;
+    padding: 28px 20px;
+    gap: 24px;
+  }
+}
+
+.spotlight-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid $c-border;
+  background: #F4F6FB;
+  box-shadow: $neu-soft;
+  color: $c-text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 180ms ease;
+
+  &:hover {
+    background: $c-navy;
+    color: #ffffff;
+    border-color: $c-navy;
   }
 }
 

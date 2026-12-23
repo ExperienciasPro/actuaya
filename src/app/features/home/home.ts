@@ -164,7 +164,12 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             </p>
           </div>
 
-          <!-- Selector neumórfico por pestañas -->
+          <!-- Selector neumórfico por pestañas (Bloque 2 con aire visual) -->
+          <div class="sector-tabs-hint reveal delay-1">
+            <span class="material-symbols-rounded">touch_app</span>
+            <span>Selecciona un sector para desplegar su módulo y ver cómo funciona</span>
+          </div>
+
           <div class="sector-tabs reveal delay-1" role="tablist" aria-label="Sectores empresariales">
             @for (sec of sectors; track sec.slug) {
               <button
@@ -181,92 +186,108 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                   <span class="tab-name">{{ sec.shortName }}</span>
                   <span class="tab-status" [class]="'st-' + sec.status">{{ sec.statusLabel }}</span>
                 </span>
+                <span class="material-symbols-rounded tab-arrow">
+                  {{ activeSectorSlug() === sec.slug ? 'expand_less' : 'expand_more' }}
+                </span>
               </button>
             }
           </div>
 
-          <!-- Panel protagonista con Glass + Neumorphism + Ilustración HVAC -->
-          @if (activeSector(); as sec) {
-            <div class="sector-spotlight reveal delay-2" role="tabpanel">
-              <div class="spotlight-main">
-                <div class="spotlight-top">
-                  <span class="status-pill" [class]="'status-' + sec.status">
-                    @if (sec.status === 'disponible') {
-                      <span class="pulse-dot"></span>
-                    }
-                    {{ sec.statusLabel }}
-                  </span>
-                  <span class="spotlight-focus">{{ sec.focus }}</span>
-                </div>
+          <!-- Bloque 3: Se despliega con animación de entrada al seleccionar un sector en el Bloque 2 -->
+          <div class="spotlight-expand-wrap" [class.is-open]="!!activeSector()" id="sector-detail-panel">
+            <div class="spotlight-expand-inner">
+              @for (sec of selectedSectorList(); track sec.slug) {
+                <div class="sector-spotlight spotlight-animate-in" role="tabpanel">
+                  <button
+                    type="button"
+                    class="spotlight-close"
+                    aria-label="Cerrar detalle del sector"
+                    (click)="closeSector()"
+                  >
+                    <span class="material-symbols-rounded">close</span>
+                  </button>
 
-                <h3>{{ sec.name }}</h3>
-                <p class="spotlight-problem">{{ sec.operationalProblem }}</p>
+                  <div class="spotlight-main">
+                    <div class="spotlight-top">
+                      <span class="status-pill" [class]="'status-' + sec.status">
+                        @if (sec.status === 'disponible') {
+                          <span class="pulse-dot"></span>
+                        }
+                        {{ sec.statusLabel }}
+                      </span>
+                      <span class="spotlight-focus">{{ sec.focus }}</span>
+                    </div>
 
-                <div class="spotlight-features">
-                  <h4>Qué resuelve en tu operación diaria:</h4>
-                  <ul>
-                    @for (feat of sec.features; track feat) {
-                      <li>
-                        <span class="feat-check material-symbols-rounded">check_circle</span>
-                        <span>{{ feat }}</span>
-                      </li>
-                    }
-                  </ul>
-                </div>
+                    <h3>{{ sec.name }}</h3>
+                    <p class="spotlight-problem">{{ sec.operationalProblem }}</p>
 
-                <div class="spotlight-actions">
-                  @if (sec.status === 'disponible') {
-                    <a class="btn-navy-lg" [routerLink]="['/sectores', sec.slug]">
-                      {{ sec.ctaPrimary }}
-                      <span class="material-symbols-rounded">arrow_forward</span>
-                    </a>
-                  } @else {
-                    <button
-                      type="button"
-                      class="btn-action-lg"
-                      (click)="openDemoModal('demo', sec.name, sec.ctaPrimary)"
-                    >
-                      {{ sec.ctaPrimary }}
-                      <span class="material-symbols-rounded">arrow_forward</span>
-                    </button>
-                    <a class="btn-neu-lg" [routerLink]="['/sectores', sec.slug]">
-                      Ver alcance del módulo
-                    </a>
-                  }
-                </div>
-              </div>
+                    <div class="spotlight-features">
+                      <h4>Qué resuelve en tu operación diaria:</h4>
+                      <ul>
+                        @for (feat of sec.features; track feat) {
+                          <li>
+                            <span class="feat-check material-symbols-rounded">check_circle</span>
+                            <span>{{ feat }}</span>
+                          </li>
+                        }
+                      </ul>
+                    </div>
 
-              <aside class="spotlight-side">
-                <div class="side-illustration-card">
-                  <img
-                    [src]="sec.illustration"
-                    [alt]="sec.illustrationAlt"
-                    loading="lazy"
-                  />
-                  <div class="side-caption">
-                    <span class="material-symbols-rounded">{{ sec.illustrationIcon }}</span>
-                    <span>{{ sec.illustrationCaption }}</span>
+                    <div class="spotlight-actions">
+                      @if (sec.status === 'disponible') {
+                        <a class="btn-navy-lg" [routerLink]="['/sectores', sec.slug]">
+                          {{ sec.ctaPrimary }}
+                          <span class="material-symbols-rounded">arrow_forward</span>
+                        </a>
+                      } @else {
+                        <button
+                          type="button"
+                          class="btn-action-lg"
+                          (click)="openDemoModal('demo', sec.name, sec.ctaPrimary)"
+                        >
+                          {{ sec.ctaPrimary }}
+                          <span class="material-symbols-rounded">arrow_forward</span>
+                        </button>
+                        <a class="btn-neu-lg" [routerLink]="['/sectores', sec.slug]">
+                          Ver alcance del módulo
+                        </a>
+                      }
+                    </div>
                   </div>
-                </div>
 
-                <div class="side-card">
-                  <span class="side-eyebrow">Conexión automática con la Suite</span>
-                  <h4>Cómo se integra con tus áreas de gestión</h4>
-                  <div class="side-connections">
-                    @for (conn of sec.suiteConnections; track conn.moduleName) {
-                      <div class="side-conn-item">
-                        <span class="material-symbols-rounded">hub</span>
-                        <div>
-                          <strong>{{ conn.moduleName }}</strong>
-                          <p>{{ conn.benefit }}</p>
-                        </div>
+                  <aside class="spotlight-side">
+                    <div class="side-illustration-card">
+                      <img
+                        [src]="sec.illustration"
+                        [alt]="sec.illustrationAlt"
+                        loading="lazy"
+                      />
+                      <div class="side-caption">
+                        <span class="material-symbols-rounded">{{ sec.illustrationIcon }}</span>
+                        <span>{{ sec.illustrationCaption }}</span>
                       </div>
-                    }
-                  </div>
+                    </div>
+
+                    <div class="side-card">
+                      <span class="side-eyebrow">Conexión automática con la Suite</span>
+                      <h4>Cómo se integra con tus áreas de gestión</h4>
+                      <div class="side-connections">
+                        @for (conn of sec.suiteConnections; track conn.moduleName) {
+                          <div class="side-conn-item">
+                            <span class="material-symbols-rounded">hub</span>
+                            <div>
+                              <strong>{{ conn.moduleName }}</strong>
+                              <p>{{ conn.benefit }}</p>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </aside>
                 </div>
-              </aside>
+              }
             </div>
-          }
+          </div>
 
           <!-- Tarjeta final «¿Tu sector tiene una operación específica?» -->
           <div class="custom-sector-banner reveal delay-3">
@@ -601,7 +622,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
               <button
                 type="button"
                 class="btn-action-xl"
-                (click)="openDemoModal('demo', activeSector().name, 'Diagnóstico gratuito')"
+                (click)="openDemoModal('demo', activeSector()?.name ?? sectors[0].name, 'Diagnóstico gratuito')"
               >
                 Agendar diagnóstico gratuito
                 <span class="material-symbols-rounded">arrow_forward</span>
@@ -718,7 +739,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   /** Estado reactivo */
   isScrolled = signal(false);
   mobileMenuOpen = signal(false);
-  activeSectorSlug = signal<string>(SECTORS_DATA[0].slug);
+  activeSectorSlug = signal<string | null>(null);
   expandedSuiteId = signal<string | null>('finanzas');
   openFaqIndex = signal<number | null>(0);
 
@@ -728,12 +749,33 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   demoModalSector = signal<string>(SECTORS_DATA[0].name);
   demoModalContext = signal<string>('');
 
-  readonly activeSector = computed<SectorConfig>(() => {
-    return this.sectors.find((s) => s.slug === this.activeSectorSlug()) ?? this.sectors[0];
+  readonly activeSector = computed<SectorConfig | null>(() => {
+    const slug = this.activeSectorSlug();
+    if (!slug) return null;
+    return this.sectors.find((s) => s.slug === slug) ?? null;
+  });
+
+  readonly selectedSectorList = computed<SectorConfig[]>(() => {
+    const sec = this.activeSector();
+    return sec ? [sec] : [];
   });
 
   selectSector(slug: string): void {
+    if (this.activeSectorSlug() === slug) {
+      this.activeSectorSlug.set(null);
+      return;
+    }
     this.activeSectorSlug.set(slug);
+    setTimeout(() => {
+      const panel = document.getElementById('sector-detail-panel');
+      if (panel) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 90);
+  }
+
+  closeSector(): void {
+    this.activeSectorSlug.set(null);
   }
 
   toggleSuiteExpand(id: string): void {
@@ -763,13 +805,13 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   openDemoModal(intent: DemoModalIntent, sectorName?: string, contextLabel = ''): void {
     this.demoModalIntent.set(intent);
-    this.demoModalSector.set(sectorName ?? this.activeSector().name);
+    this.demoModalSector.set(sectorName ?? this.activeSector()?.name ?? this.sectors[0].name);
     this.demoModalContext.set(contextLabel);
     this.demoModalOpen.set(true);
   }
 
   openPlanModal(plan: PlanConfig): void {
-    this.openDemoModal('plan', this.activeSector().name, plan.name);
+    this.openDemoModal('plan', this.activeSector()?.name ?? this.sectors[0].name, plan.name);
   }
 
   ngAfterViewInit(): void {
