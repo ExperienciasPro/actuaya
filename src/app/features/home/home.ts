@@ -138,21 +138,6 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
                 Agendar demostración
               </button>
             </div>
-
-            <div class="hero-proof reveal revealed delay-3">
-              <div class="proof-chip">
-                <span class="material-symbols-rounded">category</span>
-                <span>Módulos exclusivos por nicho</span>
-              </div>
-              <div class="proof-chip">
-                <span class="material-symbols-rounded">devices</span>
-                <span>Operación web y móvil</span>
-              </div>
-              <div class="proof-chip">
-                <span class="material-symbols-rounded">hub</span>
-                <span>Conectado con finanzas y ventas</span>
-              </div>
-            </div>
           </div>
 
           <!-- Visual derecho: Ilustración editorial 3D multi-sector -->

@@ -729,7 +729,6 @@ $max-width: 1220px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 22px;
 
   @media (max-width: 480px) {
     flex-direction: column;
@@ -738,30 +737,6 @@ $max-width: 1220px;
     .btn-neu-lg {
       width: 100%;
     }
-  }
-}
-
-.hero-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.proof-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: $radius-pill;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(14, 29, 86, 0.08);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: $c-navy-deep;
-
-  .material-symbols-rounded {
-    font-size: 17px;
-    color: $c-orange;
   }
 }
 
