@@ -125,7 +125,7 @@ import { DemoModalComponent, DemoModalIntent } from './components/demo-modal/dem
             </h1>
 
             <p class="hero-subtitle reveal revealed delay-1">
-              Deja atrás el software genérico, los Excels sueltos y el desorden en WhatsApp. En ActuaYa creamos módulos operativos exclusivos para cada nicho y sector empresarial, conectados con finanzas, marketing y proyectos en una sola plataforma.
+              Deja atrás el software genérico, los Excels sueltos y el desorden de archivos. En ActuaYa creamos módulos operativos exclusivos para cada sector empresarial.
             </p>
 
             <div class="hero-actions reveal revealed delay-2">
